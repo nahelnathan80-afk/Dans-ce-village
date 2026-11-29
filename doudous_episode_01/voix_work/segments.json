@@ -1,0 +1,283 @@
+{
+ "sample_rate": 44100,
+ "duration": 113.88174603174603,
+ "segments": [
+  {
+   "text": "Dans mon village…",
+   "style": "whispers",
+   "start": 0.3,
+   "end": 1.597
+  },
+  {
+   "text": "les doudous se réveillent à minuit.",
+   "style": "whispers",
+   "start": 2.009,
+   "end": 4.098
+  },
+  {
+   "text": "Et cette nuit-là…",
+   "style": "serious",
+   "start": 4.886,
+   "end": 6.1
+  },
+  {
+   "text": "j'ai vu ce qu'ils font vraiment.",
+   "style": "serious",
+   "start": 6.513,
+   "end": 8.143
+  },
+  {
+   "text": "Mon village s'appelle Clairmoulin.",
+   "style": null,
+   "start": 8.743,
+   "end": 10.502
+  },
+  {
+   "text": "Ici, chaque enfant reçoit un doudou le jour de sa naissance.",
+   "style": null,
+   "start": 10.839,
+   "end": 14.837
+  },
+  {
+   "text": "Le mien, c'est Pompon.",
+   "style": null,
+   "start": 15.174,
+   "end": 16.654
+  },
+  {
+   "text": "Un lapin gris, avec un bouton à la place de l'œil gauche.",
+   "style": null,
+   "start": 16.991,
+   "end": 20.692
+  },
+  {
+   "text": "Les grands disent que, la nuit, les doudous nous protègent des cauchemars.",
+   "style": "softly",
+   "start": 21.292,
+   "end": 25.33
+  },
+  {
+   "text": "Mais il y a une règle que personne n'a le droit d'oublier : ne jamais rester éveillé à minuit.",
+   "style": "softly",
+   "start": 26.118,
+   "end": 31.992
+  },
+  {
+   "text": "Personne ne sait pourquoi.",
+   "style": null,
+   "start": 32.592,
+   "end": 33.982
+  },
+  {
+   "text": "Et personne n'a jamais posé la question.",
+   "style": null,
+   "start": 34.32,
+   "end": 36.5
+  },
+  {
+   "text": "Moi, j'ai voulu savoir.",
+   "style": null,
+   "start": 37.1,
+   "end": 39.413
+  },
+  {
+   "text": "Cette nuit-là, j'ai fait semblant de dormir.",
+   "style": null,
+   "start": 40.013,
+   "end": 43.525
+  },
+  {
+   "text": "Les yeux presque fermés.",
+   "style": null,
+   "start": 43.863,
+   "end": 45.412
+  },
+  {
+   "text": "Pompon contre moi.",
+   "style": null,
+   "start": 45.749,
+   "end": 46.902
+  },
+  {
+   "text": "Onze heures cinquante-neuf…",
+   "style": "whispers",
+   "start": 47.502,
+   "end": 49.103
+  },
+  {
+   "text": "Minuit.",
+   "style": null,
+   "start": 50.228,
+   "end": 50.783,
+   "silence_after": 1.0
+  },
+  {
+   "text": "Pompon a bougé.",
+   "style": "nervous",
+   "start": 52.383,
+   "end": 53.345
+  },
+  {
+   "text": "Doucement.",
+   "style": "nervous",
+   "start": 53.683,
+   "end": 54.29
+  },
+  {
+   "text": "Il s'est levé…",
+   "style": "nervous",
+   "start": 54.627,
+   "end": 55.474
+  },
+  {
+   "text": "il a regardé si je dormais…",
+   "style": "nervous",
+   "start": 55.887,
+   "end": 57.578
+  },
+  {
+   "text": "et il a sauté par la fenêtre.",
+   "style": "nervous",
+   "start": 57.991,
+   "end": 59.984
+  },
+  {
+   "text": "Je l'ai suivi.",
+   "style": null,
+   "start": 60.584,
+   "end": 61.515
+  },
+  {
+   "text": "Pieds nus, dans la forêt.",
+   "style": null,
+   "start": 61.853,
+   "end": 63.295
+  },
+  {
+   "text": "Et là…",
+   "style": null,
+   "start": 63.895,
+   "end": 64.29
+  },
+  {
+   "text": "j'ai vu tous les doudous du village.",
+   "style": null,
+   "start": 65.153,
+   "end": 67.567
+  },
+  {
+   "text": "Des centaines.",
+   "style": null,
+   "start": 67.904,
+   "end": 68.83
+  },
+  {
+   "text": "En cercle, autour du vieux puits.",
+   "style": null,
+   "start": 69.168,
+   "end": 71.418
+  },
+  {
+   "text": "Au milieu, il y avait un ours immense, tout recousu.",
+   "style": null,
+   "start": 72.018,
+   "end": 75.875
+  },
+  {
+   "text": "Le Grand Ours.",
+   "style": "serious",
+   "start": 76.213,
+   "end": 77.56
+  },
+  {
+   "text": "Il tenait un carnet.",
+   "style": null,
+   "start": 78.16,
+   "end": 79.472
+  },
+  {
+   "text": "Il appelait les prénoms des enfants, un par un.",
+   "style": null,
+   "start": 79.809,
+   "end": 82.402
+  },
+  {
+   "text": "Et chaque doudou répondait : « Il dort. »",
+   "style": null,
+   "start": 82.74,
+   "end": 85.36
+  },
+  {
+   "text": "Quand il est arrivé à mon prénom…",
+   "style": null,
+   "start": 85.96,
+   "end": 87.659
+  },
+  {
+   "text": "Pompon n'a rien dit.",
+   "style": null,
+   "start": 88.521,
+   "end": 89.761
+  },
+  {
+   "text": "Le Grand Ours a refermé le carnet.",
+   "style": "whispers",
+   "start": 90.361,
+   "end": 92.59
+  },
+  {
+   "text": "Et il a dit : « Il en manque un. »",
+   "style": "whispers",
+   "start": 92.928,
+   "end": 94.779
+  },
+  {
+   "text": "Tous les doudous se sont tournés vers les buissons.",
+   "style": null,
+   "start": 95.379,
+   "end": 97.549
+  },
+  {
+   "text": "Vers moi.",
+   "style": null,
+   "start": 97.887,
+   "end": 98.574
+  },
+  {
+   "text": "Et Pompon…",
+   "style": "serious",
+   "start": 99.624,
+   "end": 100.351
+  },
+  {
+   "text": "a souri.",
+   "style": "serious",
+   "start": 100.763,
+   "end": 101.401
+  },
+  {
+   "text": "Demain soir…",
+   "style": "whispers",
+   "start": 102.001,
+   "end": 103.181
+  },
+  {
+   "text": "est-ce que je reste éveillé, ou est-ce que je fais semblant de dormir ?",
+   "style": "whispers",
+   "start": 103.593,
+   "end": 107.731
+  },
+  {
+   "text": "Dis-le-moi en commentaire.",
+   "style": "whispers",
+   "start": 108.143,
+   "end": 110.171
+  },
+  {
+   "text": "La partie 2 arrive très vite.",
+   "style": "whispers",
+   "start": 110.509,
+   "end": 112.782
+  }
+ ]
+}

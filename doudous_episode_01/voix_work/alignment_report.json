@@ -1,0 +1,232 @@
+[
+ {
+  "text": "Dans mon village…",
+  "heard": "dans mon village.",
+  "match": 1.0
+ },
+ {
+  "text": "les doudous se réveillent à minuit.",
+  "heard": "Les doudous se réveillent à minuit.",
+  "match": 1.0
+ },
+ {
+  "text": "Et cette nuit-là…",
+  "heard": "Et cette nuit -là...",
+  "match": 1.0
+ },
+ {
+  "text": "j'ai vu ce qu'ils font vraiment.",
+  "heard": "J 'ai vu ce qu 'ils font vraiment.",
+  "match": 1.0
+ },
+ {
+  "text": "Mon village s'appelle Clairmoulin.",
+  "heard": "Mon village s 'appelle Clermoulin.",
+  "match": 0.95
+ },
+ {
+  "text": "Ici, chaque enfant reçoit un doudou le jour de sa naissance.",
+  "heard": "Ici, chaque enfant reçoit un doudou le jour de sa naissance.",
+  "match": 1.0
+ },
+ {
+  "text": "Le mien, c'est Pompon.",
+  "heard": "Le mien, c 'est Pompon.",
+  "match": 1.0
+ },
+ {
+  "text": "Un lapin gris, avec un bouton à la place de l'œil gauche.",
+  "heard": "Un lapin gris, avec un bouton à la place de l 'œil gauche.",
+  "match": 1.0
+ },
+ {
+  "text": "Les grands disent que, la nuit, les doudous nous protègent des cauchemars.",
+  "heard": "Les grands disent que, la nuit, les doudous nous protègent des cauchemars.",
+  "match": 1.0
+ },
+ {
+  "text": "Mais il y a une règle que personne n'a le droit d'oublier : ne jamais rester éveillé à minuit.",
+  "heard": "Mais il y a une règle que personne n 'a le droit d 'oublier, ne jamais rester éveillé à minuit.",
+  "match": 1.0
+ },
+ {
+  "text": "Personne ne sait pourquoi.",
+  "heard": "Personne ne sait pourquoi.",
+  "match": 1.0
+ },
+ {
+  "text": "Et personne n'a jamais posé la question.",
+  "heard": "et personne n 'a jamais posé la question.",
+  "match": 1.0
+ },
+ {
+  "text": "Moi, j'ai voulu savoir.",
+  "heard": "Moi, j 'ai voulu savoir.",
+  "match": 1.0
+ },
+ {
+  "text": "Cette nuit-là, j'ai fait semblant de dormir.",
+  "heard": "Cette nuit -là, j 'ai fait semblant de dormir.",
+  "match": 1.0
+ },
+ {
+  "text": "Les yeux presque fermés.",
+  "heard": "Les yeux presque fermés.",
+  "match": 1.0
+ },
+ {
+  "text": "Pompon contre moi.",
+  "heard": "Pompons contre moi !",
+  "match": 0.97
+ },
+ {
+  "text": "Onze heures cinquante-neuf…",
+  "heard": "11h59",
+  "match": 0.07
+ },
+ {
+  "text": "Minuit.",
+  "heard": "Minuit.",
+  "match": 1.0
+ },
+ {
+  "text": "Pompon a bougé.",
+  "heard": "Pompon a bougé.",
+  "match": 1.0
+ },
+ {
+  "text": "Doucement.",
+  "heard": "doucement",
+  "match": 1.0
+ },
+ {
+  "text": "Il s'est levé…",
+  "heard": "Il s 'est levé.",
+  "match": 1.0
+ },
+ {
+  "text": "il a regardé si je dormais…",
+  "heard": "Il a regardé si je dormais.",
+  "match": 1.0
+ },
+ {
+  "text": "et il a sauté par la fenêtre.",
+  "heard": "et il l 'a sauté par la fenêtre.",
+  "match": 0.98
+ },
+ {
+  "text": "Je l'ai suivi.",
+  "heard": "Je l 'ai suivi.",
+  "match": 1.0
+ },
+ {
+  "text": "Pieds nus, dans la forêt.",
+  "heard": "pieds nus dans la forêt.",
+  "match": 1.0
+ },
+ {
+  "text": "Et là…",
+  "heard": "Et là.",
+  "match": 1.0
+ },
+ {
+  "text": "j'ai vu tous les doudous du village.",
+  "heard": "J 'ai vu tous les doudous du village.",
+  "match": 1.0
+ },
+ {
+  "text": "Des centaines.",
+  "heard": "des centaines.",
+  "match": 1.0
+ },
+ {
+  "text": "En cercle, autour du vieux puits.",
+  "heard": "en cercle autour du vieux cuit.",
+  "match": 0.94
+ },
+ {
+  "text": "Au milieu, il y avait un ours immense, tout recousu.",
+  "heard": "Au milieu, il y avait un ours immense, tout recoussus.",
+  "match": 0.98
+ },
+ {
+  "text": "Le Grand Ours.",
+  "heard": "Le grand ours.",
+  "match": 1.0
+ },
+ {
+  "text": "Il tenait un carnet.",
+  "heard": "Il tenait un carnet.",
+  "match": 1.0
+ },
+ {
+  "text": "Il appelait les prénoms des enfants, un par un.",
+  "heard": "Il appelait les prénoms des enfants, à part un.",
+  "match": 0.95
+ },
+ {
+  "text": "Et chaque doudou répondait : « Il dort. »",
+  "heard": "Et chaque doudou répondait, il dort.",
+  "match": 1.0
+ },
+ {
+  "text": "Quand il est arrivé à mon prénom…",
+  "heard": "quand il est arrivé à mon prénom.",
+  "match": 1.0
+ },
+ {
+  "text": "Pompon n'a rien dit.",
+  "heard": "Pompon n 'a rien dit.",
+  "match": 1.0
+ },
+ {
+  "text": "Le Grand Ours a refermé le carnet.",
+  "heard": "Le grand ours a refermé le carnet.",
+  "match": 1.0
+ },
+ {
+  "text": "Et il a dit : « Il en manque un. »",
+  "heard": "Et il a dit, il en manque un.",
+  "match": 1.0
+ },
+ {
+  "text": "Tous les doudous se sont tournés vers les buissons.",
+  "heard": "Tous les doudous se sont tournés vers les puissants.",
+  "match": 0.94
+ },
+ {
+  "text": "Vers moi.",
+  "heard": "Vers moi !",
+  "match": 1.0
+ },
+ {
+  "text": "Et Pompon…",
+  "heard": "et pom -pom.",
+  "match": 0.88
+ },
+ {
+  "text": "a souri.",
+  "heard": "à souris.",
+  "match": 0.92
+ },
+ {
+  "text": "Demain soir…",
+  "heard": "Demain soir.",
+  "match": 1.0
+ },
+ {
+  "text": "est-ce que je reste éveillé, ou est-ce que je fais semblant de dormir ?",
+  "heard": "Est -ce que je reste éveillé ou est -ce que je fais semblant de dormir ?",
+  "match": 1.0
+ },
+ {
+  "text": "Dis-le-moi en commentaire.",
+  "heard": "Dis -le moi en commentaire !",
+  "match": 1.0
+ },
+ {
+  "text": "La partie 2 arrive très vite.",
+  "heard": "La partie 2 arrive très vite.",
+  "match": 1.0
+ }
+]
