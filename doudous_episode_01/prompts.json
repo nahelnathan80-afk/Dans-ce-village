@@ -1,0 +1,290 @@
+{
+ "style": "3D animated feature film style, stylized proportions, soft cinematic lighting, rich textures (felt, fabric, wood), shallow depth of field, gentle film grain, vertical 9:16 composition, highly detailed, sharp focus. No text, no letters, no watermark, no logo.",
+ "ambiances": {
+  "A": "Lighting: warm golden lantern light, cosy amber and peach tones, dusk.",
+  "B": "Lighting: soft moonlight through the window, cool blue tones with a small warm night-light.",
+  "C": "Lighting: deep blue night, silver moonlight, light mist, faint cold glow, high contrast, mysterious but not gory, cute plush toys."
+ },
+ "characters": {
+  "J": "JULES: an 8-year-old boy, small and slim, messy tousled chestnut-brown hair sticking up, big round hazel eyes, a few light freckles on the nose, soft round face, wearing plain soft-blue long-sleeved cotton pajamas (top and trousers) with thin white piping on the collar and cuffs.",
+  "P": "POMPON: a small grey plush rabbit toy (about 35 cm), slightly worn and faded felt with a few pilled spots, long floppy ears with the left ear bent at the tip, a small stitched pink nose, a short stitched mouth line, a round shiny black bead for the RIGHT eye, and a black four-hole sewing button sewn on with white cross-stitch IN PLACE OF THE LEFT EYE. Cute, soft, handmade-looking.",
+  "O": "THE GREAT BEAR: a gigantic teddy bear (about three times the height of a child), honey-brown plush fur covered in mismatched patches (red tartan, green velvet, faded floral cotton, blue corduroy), thick visible cross-stitched seams all over, one ear in a different fabric, round amber glass eyes, calm and solemn expression, holding a small worn brown leather notebook with a ribbon bookmark. Plush and gentle-looking, never scary or gory."
+ },
+ "refs": {
+  "J": "Character reference sheet. Full-body view, standing, three-quarter front view, gentle curious smile, plain soft warm-grey studio background, soft even lighting. Barefoot. Hands relaxed with five fingers each.",
+  "P": "Character reference sheet. Full view of the toy sitting upright, front view, plain soft warm-grey studio background, soft even lighting.",
+  "O": "Character reference sheet. Full-body view, standing, three-quarter front view, plain soft warm-grey studio background, soft even lighting, notebook closed in one paw."
+ },
+ "shots": [
+  {
+   "id": "01",
+   "ambiance": "C",
+   "chars": "P",
+   "desc": "Extreme close-up of POMPON in near-total darkness, only the black sewing-button eye catches a faint cold glint of moonlight, soft fabric texture barely visible."
+  },
+  {
+   "id": "02",
+   "ambiance": "B",
+   "chars": "P",
+   "desc": "A dark child's bedroom at night, POMPON sitting upright on the pillow, silhouetted against a moonlit window, long soft shadows."
+  },
+  {
+   "id": "03",
+   "ambiance": "C",
+   "chars": "",
+   "desc": "Misty night forest, between dark trees in the distance, the silhouettes of many plush toys standing in a ring, faint glow, seen from far away."
+  },
+  {
+   "id": "04",
+   "ambiance": "A",
+   "chars": "",
+   "desc": "Aerial wide view of a small fairy-tale village at dusk: wooden houses with round thatched roofs, a little windmill, warm glowing lanterns along winding paths, a dense forest all around."
+  },
+  {
+   "id": "05",
+   "ambiance": "A",
+   "chars": "",
+   "desc": "Street level in the village: cobblestone lane, round-roofed wooden houses, hanging lanterns, chimney smoke, purple-orange dusk sky."
+  },
+  {
+   "id": "06",
+   "ambiance": "A",
+   "chars": "",
+   "desc": "A row of cosy round-roofed house windows glowing warm; on the sill of one DARK window, a small white plush cat toy sits all alone, abandoned, no child around."
+  },
+  {
+   "id": "07",
+   "ambiance": "A",
+   "chars": "",
+   "desc": "Inside a warm wooden cottage, a smiling mother holds a newborn baby wrapped in a cream blanket while a grandmother gently places a small new plush toy next to the baby."
+  },
+  {
+   "id": "08",
+   "ambiance": "A",
+   "chars": "",
+   "desc": "Close-up of a newborn's tiny hand gripping the soft ear of a new plush toy, warm lantern bokeh."
+  },
+  {
+   "id": "09",
+   "ambiance": "A",
+   "chars": "JP",
+   "desc": "JULES in his cosy wooden bedroom with a round window, sitting on his bed and hugging POMPON, toys and children's drawings around, warm lamp."
+  },
+  {
+   "id": "10",
+   "ambiance": "A",
+   "chars": "JP",
+   "desc": "JULES holding POMPON up in front of him at arm's length, smiling, POMPON facing the camera."
+  },
+  {
+   "id": "11",
+   "ambiance": "A",
+   "chars": "P",
+   "desc": "Macro close-up of POMPON's face, the black four-hole button sewn in place of the left eye with white cross-stitch, worn grey felt."
+  },
+  {
+   "id": "12",
+   "ambiance": "B",
+   "chars": "",
+   "desc": "Night view of the fairy-tale village, round-roofed houses with windows softly lit by night-lights; through one window, a child sleeping with a plush toy."
+  },
+  {
+   "id": "13",
+   "ambiance": "B",
+   "chars": "",
+   "desc": "A little girl asleep in bed hugging a plush bear; the plush bear's glass eyes seem open and watchful, turned toward the window."
+  },
+  {
+   "id": "14",
+   "ambiance": "B",
+   "chars": "",
+   "desc": "Two parents standing in a child's bedroom doorway, backlit by a warm hallway lantern, the father raising one index finger in warning, kind but serious faces, anatomically correct hands."
+  },
+  {
+   "id": "15",
+   "ambiance": "B",
+   "chars": "",
+   "desc": "Close-up of an adult's raised index finger (anatomically correct hand, five fingers) in front of a softly blurred dark window and the moon."
+  },
+  {
+   "id": "16",
+   "ambiance": "B",
+   "chars": "",
+   "desc": "The village square at night, the windows of the round-roofed houses going dark one by one, lanterns dimming, empty cobblestones."
+  },
+  {
+   "id": "17",
+   "ambiance": "B",
+   "chars": "J",
+   "desc": "Close-up of JULES lying in bed in the dark, eyes wide open, curious and determined, moonlight across his face."
+  },
+  {
+   "id": "18",
+   "ambiance": "B",
+   "chars": "JP",
+   "desc": "JULES's wooden bedroom at night, JULES lying in bed under a patchwork quilt with POMPON in his arms, moonlight through the round window."
+  },
+  {
+   "id": "19",
+   "ambiance": "B",
+   "chars": "JP",
+   "desc": "Close-up of JULES's face on the pillow, eyes almost closed, peeking through his lashes, POMPON pressed against his cheek."
+  },
+  {
+   "id": "20",
+   "ambiance": "B",
+   "chars": "",
+   "desc": "A round wooden wall clock in a dark child's bedroom, clean white face with only four large numerals 12, 3, 6, 9 and dot markers, the hour hand almost on 12 and the minute hand exactly one minute before 12 (time 11:59)."
+  },
+  {
+   "id": "21",
+   "ambiance": "C",
+   "chars": "",
+   "desc": "The same round wooden wall clock, clean white face with only four large numerals 12, 3, 6, 9, both hands pointing straight up at 12 (midnight), cold moonlight hitting the clock face."
+  },
+  {
+   "id": "22",
+   "ambiance": "B",
+   "chars": "P",
+   "desc": "Close-up of POMPON lying on a patchwork quilt, its soft paw slightly lifting as if waking up."
+  },
+  {
+   "id": "23",
+   "ambiance": "B",
+   "chars": "JP",
+   "desc": "POMPON standing up on its own on the bed, silhouetted against the moonlit round window, JULES apparently asleep beside it."
+  },
+  {
+   "id": "24",
+   "ambiance": "B",
+   "chars": "JP",
+   "desc": "POMPON leaning over JULES's face on the pillow, peering closely at him, JULES's eyes almost closed."
+  },
+  {
+   "id": "25",
+   "ambiance": "C",
+   "chars": "P",
+   "desc": "POMPON leaping out of the open bedroom window into the blue night, curtains blowing; on the dusty windowsill, a trail of tiny round plush paw prints."
+  },
+  {
+   "id": "26",
+   "ambiance": "C",
+   "chars": "J",
+   "desc": "Close-up of JULES's bare feet stepping on cold mossy ground and tree roots, the hems of his blue pajama trousers."
+  },
+  {
+   "id": "27",
+   "ambiance": "C",
+   "chars": "JP",
+   "desc": "JULES tiny between huge dark trees in a misty blue forest, following a small grey plush rabbit shape far ahead on the path."
+  },
+  {
+   "id": "28",
+   "ambiance": "C",
+   "chars": "J",
+   "desc": "Over-the-shoulder view of JULES hidden behind leafy bushes, a faint glow from a forest clearing beyond."
+  },
+  {
+   "id": "29",
+   "ambiance": "C",
+   "chars": "",
+   "desc": "High wide view of a moonlit forest clearing: hundreds of plush toys (rabbits, bears, ducks, elephants, cats) standing in a perfect ring around an old mossy stone well."
+  },
+  {
+   "id": "30",
+   "ambiance": "C",
+   "chars": "",
+   "desc": "Low angle along the ring of plush toys standing still, the old stone well in the middle, mist on the ground."
+  },
+  {
+   "id": "31",
+   "ambiance": "C",
+   "chars": "O",
+   "desc": "THE GREAT BEAR towering in the middle of the ring of small plush toys beside the old stone well, the small plush toys looking up at him."
+  },
+  {
+   "id": "32",
+   "ambiance": "C",
+   "chars": "O",
+   "desc": "Close-up of THE GREAT BEAR's face and chest, patches and thick stitches, amber eyes reflecting moonlight."
+  },
+  {
+   "id": "33",
+   "ambiance": "C",
+   "chars": "O",
+   "desc": "Close-up of an open worn leather notebook held in THE GREAT BEAR's plush paw, a handwritten list of children's first names in ink on cream paper. One name, 'Élise', is crossed out with a red ink line, and the name directly below it reads 'Jules'. The other names are neat handwriting. The names 'Élise' and 'Jules' must be spelled exactly."
+  },
+  {
+   "id": "34",
+   "ambiance": "C",
+   "chars": "O",
+   "desc": "THE GREAT BEAR reading from the open notebook, looking down at the ring of plush toys."
+  },
+  {
+   "id": "35",
+   "ambiance": "C",
+   "chars": "",
+   "desc": "A small yellow plush duck in the ring of plush toys raising one wing, answering, moonlit clearing."
+  },
+  {
+   "id": "36",
+   "ambiance": "C",
+   "chars": "",
+   "desc": "A plush elephant and a small plush bear in the ring raising their paws in turn, moonlit clearing."
+  },
+  {
+   "id": "37",
+   "ambiance": "C",
+   "chars": "O",
+   "desc": "THE GREAT BEAR looking down over the notebook toward one spot in the ring of plush toys."
+  },
+  {
+   "id": "38",
+   "ambiance": "C",
+   "chars": "P",
+   "desc": "POMPON standing silent in the ring of plush toys, paws down, motionless, the other plush toys around it with raised paws, softly blurred."
+  },
+  {
+   "id": "39",
+   "ambiance": "C",
+   "chars": "O",
+   "desc": "Close-up of THE GREAT BEAR's plush paws closing the leather notebook."
+  },
+  {
+   "id": "40",
+   "ambiance": "C",
+   "chars": "O",
+   "desc": "THE GREAT BEAR's face, slightly lowered, amber eyes glinting, solemn."
+  },
+  {
+   "id": "41",
+   "ambiance": "C",
+   "chars": "",
+   "desc": "Wide view: every plush toy in the ring around the old well turning its head at once toward the camera, toward the bushes, moonlit mist."
+  },
+  {
+   "id": "42",
+   "ambiance": "C",
+   "chars": "J",
+   "desc": "JULES crouched in leafy bushes, hands over his mouth, eyes wide with fear, leaves around his face, moonlight."
+  },
+  {
+   "id": "43",
+   "ambiance": "C",
+   "chars": "P",
+   "desc": "Close-up of POMPON in the moonlit clearing, its stitched mouth curved into a small, unsettling smile, the button eye glinting. Cute but eerie."
+  },
+  {
+   "id": "44",
+   "ambiance": "B",
+   "chars": "JP",
+   "desc": "The next evening: JULES sitting up in bed in his bedroom at dusk, glancing sideways, worried, at POMPON sitting innocently on the pillow next to him."
+  },
+  {
+   "id": "45",
+   "ambiance": "B",
+   "chars": "P",
+   "desc": "POMPON sitting on JULES's pillow in the dark bedroom, facing the camera, a tiny unsettling smile, the black button eye catching the moonlight. Medium close-up, empty upper area of the frame (dark wall) for text."
+  }
+ ]
+}

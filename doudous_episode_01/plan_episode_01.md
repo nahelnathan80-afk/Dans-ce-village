@@ -90,7 +90,9 @@ Les prompts sont en anglais : les modèles d'image le respectent mieux. Ces fich
 
 ---
 
-## 4. Liste des images (43 plans) et prompts
+## 4. Liste des images (45 plans) et prompts
+
+Ajout de 2 plans (44, 45) pour l'appel à commenter, qui dure environ 15 s : sinon une seule image resterait à l'écran trop longtemps. Prompts complets : `prompts.json`.
 
 Pour chaque prompt : `[STYLE] + [ambiance] + description du plan + [fiches des personnages présents]`. Les images des personnages servent de références. LP = plan large, GP = gros plan.
 
@@ -138,7 +140,9 @@ Pour chaque prompt : `[STYLE] + [ambiance] + description du plan + [fiches des p
 | 40 | « « Il en manque un. » » | GP | THE GREAT BEAR's face, slightly lowered, eyes glinting, solemn. Ambiance C. + THE GREAT BEAR |
 | 41 | « Tous les doudous se sont tournés vers les buissons. » | LP | Wide view: every plush toy in the ring turning its head toward the camera / the bushes at once. Ambiance C. |
 | 42 | « Vers moi. » | GP | JULES crouched in the bushes, hands over his mouth, eyes wide with fear, leaves around his face. Ambiance C. + JULES |
-| 43 | « Et Pompon… a souri. » + appel à commenter + texte final | GP | Close-up of POMPON in the moonlit clearing, its stitched mouth curved into a small, unsettling smile, the button eye glinting. Cute but eerie. Ambiance C. + POMPON |
+| 43 | « Et Pompon… a souri. » | GP | Close-up of POMPON in the moonlit clearing, its stitched mouth curved into a small, unsettling smile, the button eye glinting. Cute but eerie. Ambiance C. + POMPON |
+| 44 | « Demain soir… est-ce que je reste éveillé… » | moyen | The next evening: JULES sitting up in bed at dusk, glancing worried at POMPON sitting innocently on the pillow. Ambiance B. + JULES + POMPON |
+| 45 | « Dis-le-moi en commentaire… » + texte final | GP | POMPON on JULES's pillow in the dark bedroom, tiny unsettling smile, button eye catching the moonlight, dark wall above for the end text. Ambiance B. + POMPON |
 
 Chaque plan dure environ 2 à 3 s (le plan 43 reste plus longtemps, avec le texte final). Les plans sont calés sur les timestamps : chaque image commence au premier mot de son texte.
 
