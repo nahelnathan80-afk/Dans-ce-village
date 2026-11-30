@@ -1,0 +1,121 @@
+"""Génération locale des images (SDXL DreamShaper Lightning, CPU) + IP-Adapter pour la cohérence des personnages.
+
+Pipeline par image : base 768x1344 -> « hires fix » img2img à 1152x2048 (détails régénérés, pas un simple agrandissement)
+-> réduction (INTER_AREA) à 1080x1920.
+Usage : python gen_images.py OUT_DIR ID [ID ...]  (IDs des plans de shots.py, ou REF_LINO, REF_MERE, REF_GARDIENNE, REF_DOUBLE)
+        options : --seed N  --ref CHAR=path  (référence IP-Adapter)
+"""
+import sys, os, time, json, argparse
+import torch, numpy as np
+from PIL import Image
+from diffusers import StableDiffusionXLPipeline, StableDiffusionXLImg2ImgPipeline, DPMSolverMultistepScheduler
+from compel import CompelForSDXL
+
+torch.set_num_threads(4)
+M = "/home/user/models/dsxl"
+
+STYLE = ("3d animated feature film still, pixar style render, stylized cute proportions, expressive big eyes, "
+         "soft volumetric lighting, highly detailed, sharp focus, masterpiece")
+MOOD = {
+    1: "magical cozy fairy tale night, deep blue and violet night sky, twinkling golden stars, warm golden lantern glow",
+    2: "night, colder blue moonlight, deep blue and violet tones, fewer warm lights, soft long shadows, quiet uneasy atmosphere",
+    3: "cold mysterious night, icy blue and violet tones, dim light, suspenseful quiet atmosphere, eerie but gentle",
+}
+CH = {
+    "LINO": "9 year old boy Lino, curly brown hair, brown eyes, (bright mustard yellow knitted scarf)1.3, (plain dark blue sweater)1.1, (tiny gold star pendant necklace)0.8, brown trousers",
+    "MERE": "gentle young mother, kind soft face, brown hair tied back in a low bun, long pale cream nightgown",
+    "GARDIENNE": "(very old grandmother, 80 years old, wrinkled kind face)1.4, (long silver white hair in a single long braid)1.3, round wire glasses, (large flowing midnight blue cape embroidered with small golden stars)1.4",
+    "DOUBLE": "9 year old boy, curly brown hair, (ash grey knitted scarf)1.4, (plain solid dark navy blue sweater without any pattern)1.4, tiny golden star pendant on a thin chain, brown trousers, (eyes with a tiny cold silver glint of starlight)1.2",
+    "AMI": "9 year old boy, short ginger hair, freckles, red wool cap, green coat",
+    "CHIEN": "small fluffy brown and white dog with floppy ears",
+    "CHAT": "sleek black cat with big round golden eyes",
+}
+NEG = ("text, letters, words, watermark, signature, logo, blurry, lowres, jpeg artifacts, deformed, disfigured, bad anatomy, "
+       "extra fingers, missing fingers, fused fingers, extra limbs, extra arms, mutated hands, bad hands, cross-eyed, "
+       "photo, photorealistic, horror, scary, gore, ugly, duplicate, cropped head, (stars on sweater)1.4, (pattern on sweater)1.2, multiple pendants, colorful lanyard, (yellow sleeves)1.3, beige sweater")
+NEG_EXTRA = {"DOUBLE": "9 year old boy, curly brown hair, (ash grey knitted scarf)1.4, (plain solid dark navy blue sweater without any pattern)1.4, tiny golden star pendant on a thin chain, brown trousers, (eyes with a tiny cold silver glint of starlight)1.2", "LINO": "9 year old boy Lino, curly brown hair, brown eyes, (bright mustard yellow knitted scarf)1.3, (plain dark blue sweater)1.1, (tiny gold star pendant necklace)0.8, brown trousers"}
+
+REFS = {
+    "REF_LINO": (1, ["LINO"], "character portrait, full body, standing, front view, smiling softly, plain dark blue background, studio lighting, character sheet"),
+    "REF_MERE": (1, ["MERE"], "character portrait, full body, standing, front view, gentle smile, plain dark blue background, studio lighting, character sheet"),
+    "REF_GARDIENNE": (1, ["GARDIENNE"], "character portrait, full body, standing, front view, holding a small brass lantern, plain dark blue background, studio lighting, character sheet"),
+    "REF_DOUBLE": (3, ["DOUBLE"], "character portrait, full body, standing, front view, faint calm smile, plain dark blue background, cold lighting, character sheet"),
+}
+
+def sd_prompt(acte, chars, desc):
+    who = ". ".join(CH[c] for c in chars)
+    return f"{desc}. {who}. {STYLE}, {MOOD[acte]}"
+
+class Gen:
+    def __init__(self):
+        self.base = StableDiffusionXLPipeline.from_pretrained(M, torch_dtype=torch.bfloat16, variant="fp16", use_safetensors=True)
+        self.base.vae.config.force_upcast = False
+        self.base.vae.enable_tiling()
+        self.base.scheduler = DPMSolverMultistepScheduler.from_config(self.base.scheduler.config, algorithm_type="sde-dpmsolver++", use_karras_sigmas=True)
+        self.i2i = StableDiffusionXLImg2ImgPipeline(**self.base.components)
+        self.compel = CompelForSDXL(self.base)
+        self.ip = False
+
+    def load_ip(self):
+        if self.ip: return
+        from transformers import CLIPVisionModelWithProjection
+        enc = CLIPVisionModelWithProjection.from_pretrained("/home/user/models/ipa/models/image_encoder", torch_dtype=torch.bfloat16)
+        self.base.image_encoder = enc
+        self.base.load_ip_adapter("/home/user/models/ipa", subfolder="sdxl_models", weight_name="ip-adapter-plus_sdxl_vit-h.safetensors",
+                                  image_encoder_folder=None)
+        self.i2i = StableDiffusionXLImg2ImgPipeline(**self.base.components)
+        self.ip = True
+
+    def run(self, prompt, seed, out, refs=None, ip_scale=0.45, steps=6, hires_strength=0.42, neg_extra=""):
+        t = time.time()
+        c = self.compel(prompt, negative_prompt=NEG + neg_extra)
+        kw = dict(prompt_embeds=c.embeds, pooled_prompt_embeds=c.pooled_embeds,
+                  negative_prompt_embeds=c.negative_embeds, negative_pooled_prompt_embeds=c.negative_pooled_embeds,
+                  guidance_scale=2.0)
+        if refs:
+            self.load_ip(); self.base.set_ip_adapter_scale(ip_scale)
+            kw["ip_adapter_image"] = refs if len(refs) == 1 else [refs]
+        elif self.ip:
+            self.base.set_ip_adapter_scale(0.0)
+            kw["ip_adapter_image"] = Image.new("RGB", (224, 224))
+        g = torch.Generator().manual_seed(seed)
+        img = self.base(width=768, height=1344, num_inference_steps=steps, generator=g, **kw).images[0]
+        img.save(out.replace(".png", "_base.png"))
+        up = img.resize((1152, 2048), Image.LANCZOS)
+        g = torch.Generator().manual_seed(seed + 1)
+        if refs: self.base.set_ip_adapter_scale(ip_scale * 0.6)
+        hi = self.i2i(image=up, strength=hires_strength, num_inference_steps=max(steps, int(round(3 / hires_strength))),
+                      generator=g, **kw).images[0]
+        hi.save(out.replace(".png", "_2k.png"))
+        hi.resize((1080, 1920), Image.LANCZOS).save(out)
+        print(f"{os.path.basename(out)} seed={seed} {time.time()-t:.0f}s", flush=True)
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out"); ap.add_argument("ids", nargs="+")
+    ap.add_argument("--seed", type=int, default=None); ap.add_argument("--noip", action="store_true")
+    a = ap.parse_args()
+    sys.path.insert(0, os.path.dirname(__file__))
+    from shots import SHOTS
+    os.makedirs(a.out, exist_ok=True)
+    G = Gen()
+    refdir = "/home/user/Dans-ce-village/etoiles_episode_01/images/references"
+    for id_ in a.ids:
+        id_, _, sfx = id_.partition(":")
+        seed = a.seed if a.seed is not None else (abs(hash(id_)) % 10**6 if False else 1234 + sum(map(ord, id_)) * 7)
+        if sfx: seed += int(sfx) * 1000
+        if id_ in REFS:
+            acte, chars, desc = REFS[id_]
+            G.run(sd_prompt(acte, chars, desc), seed, f"{a.out}/{id_}.png" if not sfx else f"{a.out}/{id_}_{sfx}.png",
+                  neg_extra="".join(NEG_EXTRA.get(c, "") for c in chars))
+            continue
+        s = next(x for x in SHOTS if x[0] == id_)
+        sid, acte, plan, chars, cue, desc, _ = s
+        planw = {"large": "wide shot", "moyen": "medium shot", "gros plan": "close-up shot"}[plan]
+        prompt = sd_prompt(acte, chars, f"{planw}, {desc}")
+        main_chars = [c for c in chars if c in ("LINO", "MERE", "GARDIENNE", "DOUBLE")]
+        refs = None
+        if not a.noip and len(main_chars) == 1 and os.path.exists(f"{refdir}/REF_{main_chars[0]}.png"):
+            refs = [Image.open(f"{refdir}/REF_{main_chars[0]}.png").convert("RGB")]
+        neg = "" if "DOUBLE" in chars and "LINO" in chars else "".join(NEG_EXTRA.get(c, "") for c in chars)
+        G.run(prompt, seed, f"{a.out}/{sid}.png" if not sfx else f"{a.out}/{sid}_{sfx}.png", refs=refs, neg_extra=neg)
