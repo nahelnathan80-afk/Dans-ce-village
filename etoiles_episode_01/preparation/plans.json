@@ -1,0 +1,453 @@
+[
+ {
+  "id": "01",
+  "acte": 1,
+  "plan": "large",
+  "personnages": [],
+  "cue": "Dans mon village… chaque enfant",
+  "indice": "étoile éteinte n°2",
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Shot (wide shot): Vast night sky above snowy mountain peaks, full of twinkling golden stars, a thin crescent moon; just to the right of the moon a small star is flickering weakly. Far in the upper left of the sky, one tiny star is already dark and grey, a barely visible extinguished star among the bright ones."
+ },
+ {
+  "id": "02",
+  "acte": 1,
+  "plan": "gros plan",
+  "personnages": [],
+  "cue": "Et cette nuit… la mienne",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Shot (close-up): Close-up of the crescent moon and the small star just to its right, the star dimming, its golden light dissolving into faint sparkling wisps."
+ },
+ {
+  "id": "03",
+  "acte": 1,
+  "plan": "large",
+  "personnages": [],
+  "cue": "Mon village s'appelle Hautelune",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Shot (wide shot): Aerial wide view of Hautelune, a village perched on a mountainside at night: pointed slate roofs, winding cobblestone alleys, glowing golden lanterns, and at the very top an old stone observation tower with a brass dome."
+ },
+ {
+  "id": "04",
+  "acte": 1,
+  "plan": "moyen",
+  "personnages": [],
+  "cue": "Quand un bébé naît",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Shot (medium shot): A narrow cobblestone alley of Hautelune at night, golden lanterns hanging from wooden beams, warm glowing windows, a starry violet sky above the pointed roofs."
+ },
+ {
+  "id": "05",
+  "acte": 1,
+  "plan": "large",
+  "personnages": [
+   "GARDIENNE",
+   "CHAT"
+  ],
+  "cue": "la Gardienne des Étoiles monte",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. The Star Keeper's cat: a sleek black cat with big round golden eyes. Shot (wide shot): Low-angle wide shot inside the old observation tower: the Star Keeper climbs a spiral stone staircase holding a small brass lantern, her cat trotting behind her, starlight through narrow windows."
+ },
+ {
+  "id": "06",
+  "acte": 1,
+  "plan": "moyen",
+  "personnages": [
+   "GARDIENNE"
+  ],
+  "cue": "et elle allume une étoile",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. Shot (medium shot): On the tower's open balcony, the Star Keeper raises both hands toward the sky; a tiny golden spark rises from her palms into the night. Far below, one cozy window glows where a baby has just been born."
+ },
+ {
+  "id": "07",
+  "acte": 1,
+  "plan": "gros plan",
+  "personnages": [
+   "GARDIENNE"
+  ],
+  "cue": "rien que pour lui",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. Shot (close-up): Close-up of the Star Keeper's wrinkled kind face, lit from below by a tiny golden star of light floating between her cupped hands, a tender smile, reflections in her round glasses."
+ },
+ {
+  "id": "08",
+  "acte": 1,
+  "plan": "large",
+  "personnages": [],
+  "cue": "Chaque soir, avant de dormir",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Shot (wide shot): Wide view of a row of village houses at night, several small children in pyjamas leaning at glowing windows waving up at the stars, lanterns along the street."
+ },
+ {
+  "id": "09",
+  "acte": 1,
+  "plan": "gros plan",
+  "personnages": [],
+  "cue": "on dit bonne nuit à notre étoile",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Shot (close-up): Close-up of two small children (a girl with braids and a little boy) at a wooden windowsill, eyes closed, softly blowing a goodnight toward the sky, warm candlelight."
+ },
+ {
+  "id": "10",
+  "acte": 1,
+  "plan": "moyen",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "La mienne, c'est la petite",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (medium shot): Lino stands at his bedroom window, smiling, pointing up at the crescent moon and the small golden star just to its right."
+ },
+ {
+  "id": "11",
+  "acte": 1,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "juste à droite de la lune",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (close-up): Close-up of Lino's face looking up in wonder, the tiny star reflected in his eyes, one hand holding his golden star pendant."
+ },
+ {
+  "id": "12",
+  "acte": 1,
+  "plan": "moyen",
+  "personnages": [
+   "LINO",
+   "MERE"
+  ],
+  "cue": "Les grands nous l'ont toujours promis",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Lino's mother: a gentle woman in her mid-thirties with a soft kind face, brown hair tied back in a low bun, wearing a long pale cream nightgown. Shot (medium shot): Cozy bedroom: Lino's mother tucks Lino into bed, smiling, the window behind them showing the moon and his small star."
+ },
+ {
+  "id": "13",
+  "acte": 1,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO",
+   "MERE"
+  ],
+  "cue": "une étoile, ça ne s'éteint jamais",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Magical cozy fairy-tale mood: deep blue and violet night sky, twinkling golden stars, warm golden lantern light. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Lino's mother: a gentle woman in her mid-thirties with a soft kind face, brown hair tied back in a low bun, wearing a long pale cream nightgown. Shot (close-up): Close-up of the mother's hand gently closing Lino's small hand around his glowing golden star pendant, warm light."
+ },
+ {
+  "id": "14",
+  "acte": 2,
+  "plan": "large",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Hier soir, je me suis penché",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (wide shot): Exterior wide shot of Lino's small stone house at night, Lino leaning out of the upstairs window, tiny under the immense starry sky."
+ },
+ {
+  "id": "15",
+  "acte": 2,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "J'ai dit bonne nuit",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (close-up): Close-up from outside: Lino leaning on the windowsill, chin on his arms, whispering goodnight to the sky, moonlight on his face."
+ },
+ {
+  "id": "16",
+  "acte": 2,
+  "plan": "gros plan",
+  "personnages": [],
+  "cue": "Elle a clignoté",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Shot (close-up): Close-up of the small star to the right of the crescent moon, flickering unsteadily, its glow trembling."
+ },
+ {
+  "id": "17",
+  "acte": 2,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Une fois. Deux fois",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (close-up): Close-up of Lino's worried face at the window, eyes wide, a flickering pale light on his face."
+ },
+ {
+  "id": "18",
+  "acte": 2,
+  "plan": "large",
+  "personnages": [],
+  "cue": "Et elle s'est éteinte",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Shot (wide shot): The night sky with the crescent moon; just to its right there is now only an empty dark patch of sky where a star used to be. Cold and silent."
+ },
+ {
+  "id": "19",
+  "acte": 2,
+  "plan": "large",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "J'ai couru dans la chambre",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (wide shot): Lino running barefoot down a dark wooden hallway, streaks of cold moonlight from windows, his yellow scarf flying."
+ },
+ {
+  "id": "20",
+  "acte": 2,
+  "plan": "moyen",
+  "personnages": [
+   "LINO",
+   "MERE"
+  ],
+  "cue": "Je l'ai réveillée",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Lino's mother: a gentle woman in her mid-thirties with a soft kind face, brown hair tied back in a low bun, wearing a long pale cream nightgown. Shot (medium shot): Lino at his mother's bedside shaking her shoulder; she is waking up in bed, blinking, a candle on the nightstand."
+ },
+ {
+  "id": "21",
+  "acte": 2,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Maman, mon étoile",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (close-up): Close-up of Lino pleading, tears in his eyes, mouth open as if calling out, pendant visible."
+ },
+ {
+  "id": "22",
+  "acte": 2,
+  "plan": "gros plan",
+  "personnages": [
+   "MERE"
+  ],
+  "cue": "Elle m'a regardé",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino's mother: a gentle woman in her mid-thirties with a soft kind face, brown hair tied back in a low bun, wearing a long pale cream nightgown. Shot (close-up): Close-up of the mother sitting up in bed, looking straight ahead with a blank, puzzled, distant expression, as if seeing a stranger; cold blue light."
+ },
+ {
+  "id": "23",
+  "acte": 2,
+  "plan": "moyen",
+  "personnages": [
+   "LINO",
+   "MERE"
+  ],
+  "cue": "Qui es-tu",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Lino's mother: a gentle woman in her mid-thirties with a soft kind face, brown hair tied back in a low bun, wearing a long pale cream nightgown. Shot (medium shot): Over-the-shoulder shot from behind the mother: she draws her blanket back, wary; Lino stands small and lost in the doorway, cold blue moonlight."
+ },
+ {
+  "id": "24",
+  "acte": 2,
+  "plan": "large",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Je suis sorti dans la rue",
+  "indice": "écharpe grise au fond de la rue",
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (wide shot): Lino alone in an empty cobblestone street at night, lanterns dimmer than before. Far in the background, at the very end of the alley, a tiny silhouette of a boy with an ash-grey scarf is disappearing around a corner, barely noticeable."
+ },
+ {
+  "id": "25",
+  "acte": 2,
+  "plan": "moyen",
+  "personnages": [
+   "LINO",
+   "AMI"
+  ],
+  "cue": "Mon meilleur ami est passé",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Lino's best friend: a 9-year-old boy with short ginger hair, freckles, a red wool cap and a green coat. Shot (medium shot): Lino reaching out a hand toward his best friend, who walks past him looking straight through him as if he were invisible."
+ },
+ {
+  "id": "26",
+  "acte": 2,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO",
+   "CHIEN"
+  ],
+  "cue": "Même mon chien a grogné",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Lino's dog: a small fluffy brown-and-white mixed-breed dog with floppy ears. Shot (close-up): Close-up of Lino's dog with ears back, lips slightly lifted in a wary growl (not scary), Lino's hand frozen mid-air in the foreground."
+ },
+ {
+  "id": "27",
+  "acte": 2,
+  "plan": "large",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Alors j'ai couru jusqu'à la tour",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Mood turning colder and uneasy: deep blue and violet night, fewer warm lights, cool moonlight, long soft shadows, still fairy-tale and child-friendly. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (wide shot): Lino running up long winding stone steps through the village toward the old observation tower at the summit, the tower dark against the violet sky."
+ },
+ {
+  "id": "28",
+  "acte": 3,
+  "plan": "large",
+  "personnages": [
+   "LINO",
+   "GARDIENNE",
+   "CHAT"
+  ],
+  "cue": "Elle m'attendait",
+  "indice": "le chat fixe Lino",
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. The Star Keeper's cat: a sleek black cat with big round golden eyes. Shot (wide shot): Low-angle view up a spiral stone staircase: the Star Keeper stands at the top holding a lantern, waiting calmly; her black cat sits at her feet staring intensely down at Lino, who is small at the bottom of the stairs."
+ },
+ {
+  "id": "29",
+  "acte": 3,
+  "plan": "gros plan",
+  "personnages": [
+   "GARDIENNE"
+  ],
+  "cue": "Elle n'avait pas l'air surprise",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. Shot (close-up): Close-up of the Star Keeper's calm, knowing face, candlelight reflected in her round glasses, not surprised at all."
+ },
+ {
+  "id": "30",
+  "acte": 3,
+  "plan": "moyen",
+  "personnages": [
+   "GARDIENNE"
+  ],
+  "cue": "Elle a ouvert un immense livre",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. Shot (medium shot): The Star Keeper opening an enormous ancient leather book on a wooden lectern; the pages are filled with rows of tiny illegible golden handwriting-like marks, glowing softly."
+ },
+ {
+  "id": "31",
+  "acte": 3,
+  "plan": "gros plan",
+  "personnages": [],
+  "cue": "Et j'ai vu le mien",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. No other text than the name Lino, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Shot (close-up): Extreme close-up of an old parchment page: the handwritten name \"Lino\" in elegant golden ink, its last letters crumbling into floating golden dust. The name \"Lino\" is the only readable word."
+ },
+ {
+  "id": "32",
+  "acte": 3,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "qui s'effaçait",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (close-up): Close-up of Lino staring down at the book in shock, golden dust floating in front of his face."
+ },
+ {
+  "id": "33",
+  "acte": 3,
+  "plan": "moyen",
+  "personnages": [
+   "LINO",
+   "GARDIENNE"
+  ],
+  "cue": "Tu as jusqu'au lever du soleil",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. Shot (medium shot): The Star Keeper leans toward Lino, one finger raised, speaking gravely; Lino looks up at her, in the candlelit tower room."
+ },
+ {
+  "id": "34",
+  "acte": 3,
+  "plan": "large",
+  "personnages": [
+   "LINO",
+   "GARDIENNE",
+   "CHAT"
+  ],
+  "cue": "Puis elle m'a fait regarder",
+  "indice": "le chat fixe Lino",
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. The Star Keeper: a very old woman with a long silver braid reaching her waist, round wire-rimmed glasses, wrapped in a large midnight-blue cape embroidered with small golden stars. The Star Keeper's cat: a sleek black cat with big round golden eyes. Shot (wide shot): Inside the observatory dome: a huge brass telescope pointed through the open roof slit at the night sky, Lino on tiptoe looking into the eyepiece, the Star Keeper beside him; on a shelf the black cat stares at Lino."
+ },
+ {
+  "id": "35",
+  "acte": 3,
+  "plan": "gros plan",
+  "personnages": [],
+  "cue": "une nouvelle étoile venait de s'allumer",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Shot (close-up): View through a telescope eyepiece (circular vignette): the crescent moon, and just to its right a brand-new star igniting with a cold silver-white light."
+ },
+ {
+  "id": "36",
+  "acte": 3,
+  "plan": "large",
+  "personnages": [],
+  "cue": "Et en bas, dans le village",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Shot (wide shot): Steep top-down view from the top of the tower onto the sleeping village, pointed roofs and dim lanterns, one small house with a single lit upstairs window."
+ },
+ {
+  "id": "37",
+  "acte": 3,
+  "plan": "moyen",
+  "personnages": [
+   "DOUBLE"
+  ],
+  "cue": "il y avait un garçon",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. The double: a boy exactly identical to Lino (same 9-year-old face, same curly brown hair, same dark navy sweater, same golden star pendant) BUT his knitted scarf is ash-grey, not yellow, and his eyes hold a tiny cold glint of starlight. Shot (medium shot): Seen from outside, the double stands at Lino's bedroom window, a faint calm smile, a tiny cold glint of starlight in his eyes."
+ },
+ {
+  "id": "38",
+  "acte": 3,
+  "plan": "moyen",
+  "personnages": [
+   "DOUBLE",
+   "MERE"
+  ],
+  "cue": "Et ma mère le serrait",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. The double: a boy exactly identical to Lino (same 9-year-old face, same curly brown hair, same dark navy sweater, same golden star pendant) BUT his knitted scarf is ash-grey, not yellow, and his eyes hold a tiny cold glint of starlight. Lino's mother: a gentle woman in her mid-thirties with a soft kind face, brown hair tied back in a low bun, wearing a long pale cream nightgown. Shot (medium shot): At the lit window, Lino's mother hugs the double tenderly, eyes closed; over her shoulder the double glances up toward the tower with starlit eyes."
+ },
+ {
+  "id": "39",
+  "acte": 3,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Quelqu'un a pris ma place",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (close-up): Close-up of Lino at the telescope, a single tear on his cheek, cold blue light, his yellow scarf the only warm colour."
+ },
+ {
+  "id": "40",
+  "acte": 3,
+  "plan": "large",
+  "personnages": [],
+  "cue": "Et il me reste jusqu'au lever",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Shot (wide shot): Wide view of the mountain horizon with the very first faint pale glow of dawn appearing behind the peaks, the sky still deep violet, the village below."
+ },
+ {
+  "id": "41",
+  "acte": 3,
+  "plan": "gros plan",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Est-ce que je cours chez moi",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (close-up): Extreme close-up of Lino's golden star pendant in his trembling hand, its glow fading."
+ },
+ {
+  "id": "42",
+  "acte": 3,
+  "plan": "large",
+  "personnages": [
+   "LINO"
+  ],
+  "cue": "Dis-le-moi en commentaire",
+  "indice": null,
+  "prompt": "3D animated feature film style, stylized but highly detailed, soft volumetric lighting, cinematic composition, vertical 9:16 portrait frame, ultra sharp, high quality render. Absolutely no text, no letters, no words, no watermark, no signature. Cold, mysterious, unsettling mood: icy blue and violet tones, warm lights almost gone, quiet suspense, still fairy-tale and child-friendly, never horror. Lino: a 9-year-old boy with curly brown hair and warm brown eyes, wearing a bright mustard-yellow knitted scarf, a small golden star-shaped pendant on a cord around his neck, a dark navy wool sweater and brown trousers. Shot (wide shot): From behind: Lino alone on the top balcony of the tower, small figure facing the immense cold violet sky; next to the moon, the empty spot where his star was. Final, unsettling, quiet."
+ }
+]
