@@ -32,7 +32,7 @@ CH = {
 }
 NEG = ("text, letters, words, watermark, signature, logo, blurry, lowres, jpeg artifacts, deformed, disfigured, bad anatomy, "
        "extra fingers, missing fingers, fused fingers, extra limbs, extra arms, mutated hands, bad hands, cross-eyed, "
-       "photo, photorealistic, horror, scary, gore, ugly, duplicate, cropped head, (stars on sweater)1.4, (pattern on sweater)1.2, multiple pendants, colorful lanyard, (yellow sleeves)1.3, beige sweater")
+       "photo, photorealistic, horror, scary, gore, ugly, duplicate, cropped head, (star inside the moon)1.3, (stars on sweater)1.4, (pattern on sweater)1.2, multiple pendants, colorful lanyard, (yellow sleeves)1.3, beige sweater")
 NEG_EXTRA = {"DOUBLE": "9 year old boy, curly brown hair, (ash grey knitted scarf)1.4, (plain solid dark navy blue sweater without any pattern)1.4, tiny golden star pendant on a thin chain, brown trousers, (eyes with a tiny cold silver glint of starlight)1.2", "LINO": "9 year old boy Lino, curly brown hair, brown eyes, (bright mustard yellow knitted scarf)1.3, (plain dark blue sweater)1.1, (tiny gold star pendant necklace)0.8, brown trousers"}
 
 REFS = {
@@ -40,6 +40,16 @@ REFS = {
     "REF_MERE": (1, ["MERE"], "character portrait, full body, standing, front view, gentle smile, plain dark blue background, studio lighting, character sheet"),
     "REF_GARDIENNE": (1, ["GARDIENNE"], "character portrait, full body, standing, front view, holding a small brass lantern, plain dark blue background, studio lighting, character sheet"),
     "REF_DOUBLE": (3, ["DOUBLE"], "character portrait, full body, standing, front view, faint calm smile, plain dark blue background, cold lighting, character sheet"),
+}
+
+SKIES = {
+    "SKY_WIDE": "wide shot, stylized 3d animated night sky, deep blue and violet gradient sky, scattered tiny twinkling golden stars, "
+                "(one single thin golden crescent moon)1.4 high in the sky slightly left of center, empty dark sky around the moon, "
+                "snowy mountain peaks at the bottom, cozy village roofs with warm lights far below, painterly clouds",
+    "SKY_CLOSE": "(one single golden crescent moon)1.4, medium size, in the upper left part of a deep blue and violet night sky, "
+                 "empty dark sky on the right of the moon, a few tiny distant stars, soft violet clouds at the bottom, stylized 3d animated film look",
+    "SKY_DAWN": "wide shot, mountain horizon at the end of the night, the very first faint pale glow of dawn behind dark snowy peaks, "
+                "upper sky still deep violet with a few fading stars, a sleeping mountain village with pointed roofs below, cold blue tones",
 }
 
 def sd_prompt(acte, chars, desc):
@@ -83,7 +93,7 @@ class Gen:
         img.save(out.replace(".png", "_base.png"))
         up = img.resize((1152, 2048), Image.LANCZOS)
         g = torch.Generator().manual_seed(seed + 1)
-        if refs: self.base.set_ip_adapter_scale(ip_scale * 0.6)
+        if refs: self.base.set_ip_adapter_scale(ip_scale * 0.3)
         hi = self.i2i(image=up, strength=hires_strength, num_inference_steps=max(steps, int(round(3 / hires_strength))),
                       generator=g, **kw).images[0]
         hi.save(out.replace(".png", "_2k.png"))
@@ -93,7 +103,7 @@ class Gen:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("out"); ap.add_argument("ids", nargs="+")
-    ap.add_argument("--seed", type=int, default=None); ap.add_argument("--noip", action="store_true")
+    ap.add_argument("--seed", type=int, default=None); ap.add_argument("--noip", action="store_true"); ap.add_argument("--ip", type=float, default=0.25)
     a = ap.parse_args()
     sys.path.insert(0, os.path.dirname(__file__))
     from shots import SHOTS
@@ -104,6 +114,10 @@ if __name__ == "__main__":
         id_, _, sfx = id_.partition(":")
         seed = a.seed if a.seed is not None else (abs(hash(id_)) % 10**6 if False else 1234 + sum(map(ord, id_)) * 7)
         if sfx: seed += int(sfx) * 1000
+        if id_ in SKIES:
+            G.run(f"{SKIES[id_]}. {STYLE}", seed, f"{a.out}/{id_}.png" if not sfx else f"{a.out}/{id_}_{sfx}.png",
+                  neg_extra=", (milky way)1.4, astrophotography, nebula, animal, cat, person, character, sun, (stars near the moon)1.2, (full moon)1.3, (two moons)1.4, ring, eclipse")
+            continue
         if id_ in REFS:
             acte, chars, desc = REFS[id_]
             G.run(sd_prompt(acte, chars, desc), seed, f"{a.out}/{id_}.png" if not sfx else f"{a.out}/{id_}_{sfx}.png",
@@ -111,6 +125,10 @@ if __name__ == "__main__":
             continue
         s = next(x for x in SHOTS if x[0] == id_)
         sid, acte, plan, chars, cue, desc, _ = s
+        double = "DOUBLE" in chars
+        if double:  # généré comme Lino puis écharpe recolorée en gris (même garçon trait pour trait)
+            chars = ["LINO" if c == "DOUBLE" else c for c in chars]
+            desc = desc.replace("the double", "the boy").replace("The double", "The boy")
         planw = {"large": "wide shot", "moyen": "medium shot", "gros plan": "close-up shot"}[plan]
         prompt = sd_prompt(acte, chars, f"{planw}, {desc}")
         main_chars = [c for c in chars if c in ("LINO", "MERE", "GARDIENNE", "DOUBLE")]
@@ -118,4 +136,10 @@ if __name__ == "__main__":
         if not a.noip and len(main_chars) == 1 and os.path.exists(f"{refdir}/REF_{main_chars[0]}.png"):
             refs = [Image.open(f"{refdir}/REF_{main_chars[0]}.png").convert("RGB")]
         neg = "" if "DOUBLE" in chars and "LINO" in chars else "".join(NEG_EXTRA.get(c, "") for c in chars)
-        G.run(prompt, seed, f"{a.out}/{sid}.png" if not sfx else f"{a.out}/{sid}_{sfx}.png", refs=refs, neg_extra=neg)
+        if not chars and not any(k in desc for k in ("children", "child")): neg += ", (animal, cat, dog, person, character)1.3"
+        outp = f"{a.out}/{sid}.png" if not sfx else f"{a.out}/{sid}_{sfx}.png"
+        G.run(prompt, seed, outp, refs=refs, neg_extra=neg, ip_scale=a.ip)
+        if double:
+            import shutil, subprocess
+            shutil.copy(outp, outp.replace(".png", "_lino.png"))
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "make_double.py"), outp.replace(".png", "_lino.png"), outp])
