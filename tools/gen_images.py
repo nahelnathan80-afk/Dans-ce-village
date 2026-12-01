@@ -22,7 +22,7 @@ MOOD = {
     3: "cold mysterious night, icy blue and violet tones, dim light, suspenseful quiet atmosphere, eerie but gentle",
 }
 CH = {
-    "LINO": "9 year old boy Lino, curly brown hair, brown eyes, (bright mustard yellow knitted scarf)1.3, (plain dark blue sweater)1.1, (tiny gold star pendant necklace)0.8, brown trousers",
+    "LINO": "(9 year old boy)1.2 Lino, curly brown hair, brown eyes, (bright mustard yellow knitted scarf)1.3, (plain dark blue sweater)1.1, (tiny gold star pendant necklace)0.8, brown trousers",
     "MERE": "gentle young mother, kind soft face, brown hair tied back in a low bun, long pale cream nightgown",
     "GARDIENNE": "(very old grandmother, 80 years old, wrinkled kind face)1.4, (long silver white hair in a single long braid)1.3, round wire glasses, (large flowing midnight blue cape embroidered with small golden stars)1.4",
     "DOUBLE": "9 year old boy, curly brown hair, (ash grey knitted scarf)1.4, (plain solid dark navy blue sweater without any pattern)1.4, tiny golden star pendant on a thin chain, brown trousers, (eyes with a tiny cold silver glint of starlight)1.2",
@@ -33,7 +33,7 @@ CH = {
 NEG = ("text, letters, words, watermark, signature, logo, blurry, lowres, jpeg artifacts, deformed, disfigured, bad anatomy, "
        "extra fingers, missing fingers, fused fingers, extra limbs, extra arms, mutated hands, bad hands, cross-eyed, "
        "photo, photorealistic, horror, scary, gore, ugly, duplicate, cropped head, (star inside the moon)1.3, (stars on sweater)1.4, (pattern on sweater)1.2, multiple pendants, colorful lanyard, (yellow sleeves)1.3, beige sweater")
-NEG_EXTRA = {"DOUBLE": "9 year old boy, curly brown hair, (ash grey knitted scarf)1.4, (plain solid dark navy blue sweater without any pattern)1.4, tiny golden star pendant on a thin chain, brown trousers, (eyes with a tiny cold silver glint of starlight)1.2", "LINO": "9 year old boy Lino, curly brown hair, brown eyes, (bright mustard yellow knitted scarf)1.3, (plain dark blue sweater)1.1, (tiny gold star pendant necklace)0.8, brown trousers"}
+NEG_EXTRA = {"DOUBLE": "9 year old boy, curly brown hair, (ash grey knitted scarf)1.4, (plain solid dark navy blue sweater without any pattern)1.4, tiny golden star pendant on a thin chain, brown trousers, (eyes with a tiny cold silver glint of starlight)1.2", "LINO": "(9 year old boy)1.2 Lino, curly brown hair, brown eyes, (bright mustard yellow knitted scarf)1.3, (plain dark blue sweater)1.1, (tiny gold star pendant necklace)0.8, brown trousers"}
 
 REFS = {
     "REF_LINO": (1, ["LINO"], "character portrait, full body, standing, front view, smiling softly, plain dark blue background, studio lighting, character sheet"),
@@ -50,6 +50,14 @@ SKIES = {
                  "empty dark sky on the right of the moon, a few tiny distant stars, soft violet clouds at the bottom, stylized 3d animated film look",
     "SKY_DAWN": "wide shot, mountain horizon at the end of the night, the very first faint pale glow of dawn behind dark snowy peaks, "
                 "upper sky still deep violet with a few fading stars, a sleeping mountain village with pointed roofs below, cold blue tones",
+}
+
+# Descriptions simplifiées pour le modèle local (une seule action claire, pas de mains en gros plan)
+SD_OVERRIDE = {
+    "12": (["MERE"], "cozy bedroom at night, the gentle mother sits on the edge of a small bed and pulls the blanket up over a sleeping (boy)1.3 with curly brown hair, a window shows the crescent moon and stars"),
+    "13": ([], "extreme close-up of a small glowing golden star-shaped pendant resting on a mustard yellow knitted scarf, warm bedtime candle light, shallow depth of field"),
+    "17": (["LINO"], "close-up of the (boy)1.3 at his window at night, worried wide eyes, pale flickering light on his face"),
+    "20": (["MERE"], "medium shot, the mother lying in her bed under the covers just waking up, eyes half open, blinking, a candle on the nightstand, dark bedroom, cold moonlight"),
 }
 
 def sd_prompt(acte, chars, desc):
@@ -125,6 +133,7 @@ if __name__ == "__main__":
             continue
         s = next(x for x in SHOTS if x[0] == id_)
         sid, acte, plan, chars, cue, desc, _ = s
+        if sid in SD_OVERRIDE: chars, desc = SD_OVERRIDE[sid]
         double = "DOUBLE" in chars
         if double:  # généré comme Lino puis écharpe recolorée en gris (même garçon trait pour trait)
             chars = ["LINO" if c == "DOUBLE" else c for c in chars]
