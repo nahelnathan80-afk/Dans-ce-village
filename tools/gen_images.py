@@ -63,6 +63,11 @@ SD_OVERRIDE = {
                      "(far away at the very end of the street, a tiny distant child silhouette with a grey scarf turning a corner)1.2"),
     "25": (["AMI"], "medium shot, the boy walking past in a cobblestone street at night, looking straight ahead with an indifferent blank expression, ignoring someone, cold moonlight"),
     "26": (["CHIEN"], "close-up of the dog in a cobblestone street at night, ears pulled back, wary, (growling, showing a few teeth)1.2, not wearing anything, cold moonlight"),
+    "28": (["GARDIENNE"], "low angle view up a spiral stone staircase inside an old tower, the old woman stands at the top holding a lantern, waiting calmly; "
+                          "(a sleek black cat with big round golden eyes sits at her feet staring directly at the viewer)1.3"),
+    "31": ([], "extreme close-up of a blank page of an enormous ancient open book, (empty aged parchment, no writing)1.3, warm golden candlelight, floating golden dust particles, shallow depth of field"),
+    "34": (["LINO"], "wide shot inside an observatory dome at night, a huge brass telescope pointed through the open roof slit at the starry sky, "
+                     "the (boy)1.3 standing on tiptoe looking into the telescope eyepiece; (a black cat with golden eyes on a wooden shelf staring at the boy)1.2"),
 }
 
 def sd_prompt(acte, chars, desc):
