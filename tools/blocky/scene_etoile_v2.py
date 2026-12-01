@@ -23,6 +23,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
 ap.add_argument("--frames", default=None)
 ap.add_argument("--samples", type=int, default=10)
+ap.add_argument("--bounces", type=int, default=2)
+ap.add_argument("--fastgi", action="store_true")
+ap.add_argument("--threshold", type=float, default=0.08)
 args = ap.parse_args(sys.argv[1:])
 
 random.seed(3)
@@ -412,8 +415,10 @@ for _m in bpy.data.materials:
             pass
 r = sc.render
 r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = args.samples
-sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.08
-sc.cycles.use_denoising = True; sc.cycles.max_bounces = 2; sc.cycles.diffuse_bounces = 1
+sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = args.threshold
+sc.cycles.use_denoising = True; sc.cycles.max_bounces = args.bounces; sc.cycles.diffuse_bounces = min(1, args.bounces)
+if args.fastgi:
+    sc.cycles.use_fast_gi = True; sc.world.light_settings.ao_factor = 1.0 if hasattr(sc.world, "light_settings") else 0; sc.cycles.ao_bounces_render = 1
 sc.cycles.glossy_bounces = 1; sc.cycles.transmission_bounces = 0
 sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 r.use_persistent_data = True
