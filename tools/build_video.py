@@ -33,15 +33,17 @@ def cue_times(tl):
     return out
 
 def load(path):
+    """Recadrage 9:16 puis, si l'image est plus grande que 1152 px de large, réduction (INTER_AREA).
+    Jamais d'agrandissement préalable : les sources font 1152x2048 (ou 1080x1920 pour les plans composés)."""
     im = cv2.imread(path, cv2.IMREAD_COLOR)
     h, w = im.shape[:2]
-    # recadrage 9:16 centré puis réduction (INTER_AREA) à 1.15x la sortie : marge pour le mouvement
     tw = min(w, h * 9 / 16); th = tw * 16 / 9
     x0, y0 = (w - tw) / 2, (h - th) / 2
     im = im[int(y0):int(y0 + th), int(x0):int(x0 + tw)]
-    S = 1.15
-    assert im.shape[1] >= W, f"{path}: image trop petite ({im.shape[1]}px), jamais d'agrandissement"
-    return cv2.resize(im, (round(W * S), round(H * S)), interpolation=cv2.INTER_AREA)
+    assert im.shape[1] >= W, f"{path}: image trop petite ({im.shape[1]}px)"
+    if im.shape[1] > 1152:
+        im = cv2.resize(im, (1152, 2048), interpolation=cv2.INTER_AREA)
+    return im
 
 MOVES = ["in", "out", "left", "right", "up", "in", "down", "out"]
 
@@ -51,9 +53,9 @@ def frame(src, move, p):
     sh, sw = src.shape[:2]
     base = W / sw  # échelle pour que la largeur source = sortie
     z0, z1, dx, dy = 1.0, 1.0, 0.0, 0.0
-    if move == "in": z0, z1 = 1.04, 1.12
-    elif move == "out": z0, z1 = 1.12, 1.04
-    else: z0 = z1 = 1.08
+    if move == "in": z0, z1 = 1.0, 1.06
+    elif move == "out": z0, z1 = 1.06, 1.0
+    else: z0 = z1 = 1.05
     z = (z0 + (z1 - z0) * e) * base
     vis_w, vis_h = W / z, H / z
     mx, my = (sw - vis_w) / 2, (sh - vis_h) / 2
@@ -63,7 +65,7 @@ def frame(src, move, p):
     if move == "up": cy += my * (0.8 - 1.6 * e)
     if move == "down": cy += my * (-0.8 + 1.6 * e)
     M = np.array([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]], dtype=np.float64)
-    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_AREA if z < 0.999 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 def end_card(text_lines):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -120,7 +122,7 @@ def main(work, imgdir, out):
                     "-filter_complex", f"[0:v]ass={work}/sous_titres.ass:fontsdir=/home/user/fonts[v];"
                     f"[1:a]apad=whole_dur={T:.3f},aresample=48000[a]",
                     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
-                    "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{T:.3f}", out], check=True)
+                    "-r", "30", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{T:.3f}", out], check=True)
     json.dump([dict(id=SHOTS[i][0], start=round(starts[i], 2), end=round(ends[i], 2)) for i in range(len(SHOTS))],
               open(work + "/montage_plans.json", "w"), indent=1)
     print("ok", out)
