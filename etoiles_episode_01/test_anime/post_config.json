@@ -1,0 +1,10 @@
+{
+ "frames_dir": "/home/user/render_test_v2",
+ "words": "/home/user/Dans-ce-village/etoiles_episode_01/voix_work/words.json",
+ "voice": "/home/user/Dans-ce-village/etoiles_episode_01/voix_work/voix.wav",
+ "t0": 30.3, "t1": 42.9,
+ "cuts": [33.7, 36.0, 39.5, 40.35],
+ "banner": [[30.3, "ÉTOILE : ALLUMÉE", "blue"], [41.4, "ÉTOILE : ÉTEINTE", "red"]],
+ "out": "/home/user/Dans-ce-village/etoiles_episode_01/test_anime/test_10s.mp4",
+ "srt": "/home/user/Dans-ce-village/etoiles_episode_01/test_anime/test_10s.srt"
+}
