@@ -80,7 +80,7 @@ class Subs:
         return out
 
 
-def banner(text, style):
+def banner(text, style, icon="star"):
     f = ImageFont.truetype(FONT, 62)
     d = ImageDraw.Draw(Image.new("L", (1, 1)))
     tw = d.textlength(text, font=f)
@@ -93,7 +93,11 @@ def banner(text, style):
     import math
     pts = [(cx + (R if k % 2 == 0 else r) * math.cos(-math.pi / 2 + k * math.pi / 5),
             cy + (R if k % 2 == 0 else r) * math.sin(-math.pi / 2 + k * math.pi / 5)) for k in range(10)]
-    dr.polygon(pts, fill=(255, 255, 255) if style != "red" else (255, 255, 255))
+    if icon == "moon":  # croissant de lune
+        dr.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(255, 255, 255))
+        dr.ellipse((cx - R + 16, cy - R - 6, cx + R + 16, cy + R - 6), fill=fill)
+    else:
+        dr.polygon(pts, fill=(255, 255, 255))
     dr.text((115, 10 + h // 2), text, font=f, fill=(255, 255, 255), anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
     return im
 
@@ -181,7 +185,7 @@ def main():
     Path(cfg["srt"]).write_text("\n".join(srt), encoding="utf-8")
     subs = Subs(words)
     cuts = [c - t0 for c in cfg.get("cuts", [])]
-    banners = [(t - t0, banner(txt, st)) for t, txt, st in cfg.get("banner", [])]
+    banners = [(t - t0, banner(txt, st, cfg.get("banner_icon", "star"))) for t, txt, st in cfg.get("banner", [])]
     fd = Path(cfg["frames_dir"])
     global SCOPE, REWIND, END
     SCOPE = scope_mask()

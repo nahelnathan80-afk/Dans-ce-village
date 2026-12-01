@@ -3,6 +3,7 @@
 Temps : t en secondes de la voix. Frame Blender = round(t*30) + 1 ; image globale g = round(t*30).
 """
 import math
+import os
 import random
 import time
 from pathlib import Path
@@ -87,18 +88,38 @@ def assign(o, m):
     return o
 
 
+def _world(o):
+    """Matrice monde calculée à la main (matrix_world n'est à jour qu'après une mise à jour du depsgraph)."""
+    m = o.matrix_basis.copy()
+    if o.parent:
+        m = _world(o.parent) @ o.matrix_parent_inverse @ m
+    return m
+
+
 def _parent(o, p):
     if p:
         o.parent = p
-        o.matrix_parent_inverse = p.matrix_world.inverted()
+        o.matrix_parent_inverse = _world(p).inverted()
+
+
+_CUBE_F = [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
 
 
 def box(name, size, loc, m, parent=None, rot=(0, 0, 0), bev=0.015):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
-    o = bpy.context.object
-    o.name = name
-    o.scale = size
-    bpy.ops.object.transform_apply(scale=True)
+    """Cube créé directement en données (bien plus rapide que bpy.ops sur une grosse scène)."""
+    x, y, z = (size[0] / 2, size[1] / 2, size[2] / 2)
+    v = [(-x, -y, -z), (x, -y, -z), (x, y, -z), (-x, y, -z), (-x, -y, z), (x, -y, z), (x, y, z), (-x, y, z)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], _CUBE_F)
+    uv = me.uv_layers.new(name="UVMap")
+    for poly in me.polygons:
+        for k, li in enumerate(poly.loop_indices):
+            uv.data[li].uv = [(0, 0), (1, 0), (1, 1), (0, 1)][k]
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    sc.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
     assign(o, m)
     if bev:
         md = o.modifiers.new("b", "BEVEL"); md.width = bev; md.segments = 1
@@ -202,12 +223,13 @@ def linear_all():
 
 # ------------------------------------------------------------------ personnages
 STATES = ["neutral", "blink", "talk", "up", "up_blink", "up_talk", "worried", "worried_blink",
-          "smile", "blank", "shock", "kiss", "growl", "sleep"]
+          "smile", "blank", "shock", "kiss", "growl", "sleep", "peek", "glint"]
 
 PAL = {
     "skin_lino": (236, 190, 150), "skin_double": (228, 186, 152), "skin_mother": (240, 198, 162),
     "skin_keeper": (232, 196, 170), "skin_friend": (190, 135, 95), "skin_girl": (245, 205, 170),
     "skin_kid2": (225, 175, 135), "skin_baby": (250, 210, 180),
+    "skin_jules": (238, 196, 160), "skin_father": (226, 180, 140),
 }
 
 
@@ -306,7 +328,7 @@ def _face_planes(name, prefix, hc, size, neck, front=-1):
 
 
 def kid(name, pos, face="lino", sweater=(40, 62, 130), pants=(80, 55, 40), scarf=(240, 190, 30),
-        hair=(70, 42, 26), hair_style="curly", cap=None, pendant=True, scale=1.0):
+        hair=(70, 42, 26), hair_style="curly", cap=None, pendant=True, scale=1.0, shoes=None):
     L = Vector(pos)
     root = empty(name, L)
     holder = empty(name + "_s", L, root)
@@ -316,7 +338,8 @@ def kid(name, pos, face="lino", sweater=(40, 62, 130), pants=(80, 55, 40), scarf
     for sx in (-1, 1):
         hip = empty(f"{name}_hip{sx}", L + Vector((0.21 * sx, 0, 0.9)), holder)
         box(f"{name}_leg{sx}", (0.36, 0.4, 0.9), L + Vector((0.21 * sx, 0, 0.45)), mat(f"pants_{name}", pants), hip)
-        box(f"{name}_shoe{sx}", (0.38, 0.5, 0.14), L + Vector((0.21 * sx, -0.05, 0.07)), mat("shoe", (60, 40, 30)), hip)
+        box(f"{name}_shoe{sx}", (0.38, 0.5, 0.14), L + Vector((0.21 * sx, -0.05, 0.07)),
+            mat(f"shoe_{name}", shoes) if shoes else mat("shoe", (60, 40, 30)), hip)
         legs[sx] = hip
     box(name + "_torso", (0.92, 0.52, 0.95), L + Vector((0, 0, 1.37)), mat(f"sw_{name}", sweater), waist)
     neck = empty(name + "_neck", L + Vector((0, 0, 1.86)), waist)
@@ -457,7 +480,8 @@ def baby(name, pos, parent=None):
 MOON_DIR = Vector((0.05, -0.74, 0.67)).normalized()
 
 
-def sky(center=(0, 0, 0), radius=160, stars=520, moon=True, dead_star=True, seed=3):
+def sky(center=(0, 0, 0), radius=160, stars=520, moon=True, dead_star=True, seed=3,
+        colors=((120, 80, 170), (55, 55, 140), (18, 28, 80))):
     """Dôme dégradé violet→bleu nuit, étoiles (un seul maillage, scintillement par îlot), lune."""
     C = Vector(center)
     random.seed(seed)
@@ -472,9 +496,9 @@ def sky(center=(0, 0, 0), radius=160, stars=520, moon=True, dead_star=True, seed
     mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -10
     mr.inputs["From Max"].default_value = radius * 0.75
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].color = (*srgb(120, 80, 170), 1)
-    cr.color_ramp.elements[1].color = (*srgb(18, 28, 80), 1)
-    e = cr.color_ramp.elements.new(0.3); e.color = (*srgb(55, 55, 140), 1)
+    cr.color_ramp.elements[0].color = (*srgb(*colors[0]), 1)
+    cr.color_ramp.elements[1].color = (*srgb(*colors[2]), 1)
+    e = cr.color_ramp.elements.new(0.3); e.color = (*srgb(*colors[1]), 1)
     nt.links.new(tc.outputs["Object"], sp.inputs[0]); nt.links.new(sp.outputs["Z"], mr.inputs["Value"])
     nt.links.new(mr.outputs["Result"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], em.inputs["Color"])
     nt.links.new(em.outputs[0], o_.inputs["Surface"])
@@ -809,7 +833,7 @@ def render(out_dir, t0, t1, samples=4, only=None):
         if p.exists():
             continue
         sc.frame_set(g + 1)
-        r.filepath = str(out / f"g{g:05d}.tmp.png")
+        r.filepath = str(out / f"g{g:05d}.{os.getpid()}.tmp.png")
         t = time.time()
         bpy.ops.render.render(write_still=True)
         Path(r.filepath).rename(p)
