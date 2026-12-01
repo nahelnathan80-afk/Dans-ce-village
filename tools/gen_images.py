@@ -58,6 +58,11 @@ SD_OVERRIDE = {
     "13": ([], "extreme close-up of a small glowing golden star-shaped pendant resting on a mustard yellow knitted scarf, warm bedtime candle light, shallow depth of field"),
     "17": (["LINO"], "close-up of the (boy)1.3 at his window at night, worried wide eyes, pale flickering light on his face"),
     "20": (["MERE"], "medium shot, the mother lying in her bed under the covers just waking up, eyes half open, blinking, a candle on the nightstand, dark bedroom, cold moonlight"),
+    "23": (["MERE"], "medium shot, the mother sitting up in her bed clutching her blanket to her chest, looking warily toward the open bedroom door, cold blue moonlight, dark bedroom"),
+    "24": (["LINO"], "wide shot, the (boy)1.3 standing alone in the middle of an empty cobblestone street at night, dim lanterns, "
+                     "(far away at the very end of the street, a tiny distant child silhouette with a grey scarf turning a corner)1.2"),
+    "25": (["AMI"], "medium shot, the boy walking past in a cobblestone street at night, looking straight ahead with an indifferent blank expression, ignoring someone, cold moonlight"),
+    "26": (["CHIEN"], "close-up of the dog in a cobblestone street at night, ears pulled back, wary, (growling, showing a few teeth)1.2, not wearing anything, cold moonlight"),
 }
 
 def sd_prompt(acte, chars, desc):
