@@ -1,1272 +1,1272 @@
 [
  {
   "word": "Dans",
-  "start": 0.3,
-  "end": 0.61
+  "start": 0.23,
+  "end": 0.39
  },
  {
   "word": "mon",
-  "start": 0.61,
-  "end": 0.85
+  "start": 0.47,
+  "end": 0.55
  },
  {
   "word": "village…",
-  "start": 0.85,
-  "end": 1.39
+  "start": 0.59,
+  "end": 1.11
  },
  {
   "word": "les",
-  "start": 2.009,
-  "end": 2.399
+  "start": 1.96,
+  "end": 2.08
  },
  {
   "word": "doudous",
-  "start": 2.399,
-  "end": 2.719
+  "start": 2.16,
+  "end": 2.4
  },
  {
   "word": "se",
-  "start": 2.719,
-  "end": 2.979
+  "start": 2.48,
+  "end": 2.56
  },
  {
   "word": "réveillent",
-  "start": 2.979,
-  "end": 3.559
+  "start": 2.64,
+  "end": 2.96
  },
  {
   "word": "à",
-  "start": 3.559,
-  "end": 3.719
+  "start": 3.04,
+  "end": 3.12
  },
  {
   "word": "minuit.",
-  "start": 3.719,
-  "end": 3.979
+  "start": 3.2,
+  "end": 3.44
  },
  {
   "word": "Et",
-  "start": 4.886,
-  "end": 5.256
+  "start": 5.145,
+  "end": 5.163
  },
  {
   "word": "cette",
-  "start": 5.256,
-  "end": 5.516
+  "start": 5.203,
+  "end": 5.403
  },
  {
   "word": "nuit-là…",
-  "start": 5.516,
-  "end": 6.116
+  "start": 5.443,
+  "end": 5.803
  },
  {
   "word": "j'ai",
-  "start": 6.513,
-  "end": 7.003
+  "start": 6.653,
+  "end": 6.853
  },
  {
   "word": "vu",
-  "start": 7.003,
-  "end": 7.163
+  "start": 6.933,
+  "end": 7.013
  },
  {
   "word": "ce",
-  "start": 7.163,
-  "end": 7.363
+  "start": 7.093,
+  "end": 7.173
  },
  {
   "word": "qu'ils",
-  "start": 7.363,
-  "end": 7.543
+  "start": 7.213,
+  "end": 7.413
  },
  {
   "word": "font",
-  "start": 7.543,
-  "end": 7.763
+  "start": 7.493,
+  "end": 7.573
  },
  {
   "word": "vraiment.",
-  "start": 7.763,
-  "end": 8.083
+  "start": 7.653,
+  "end": 7.973
  },
  {
   "word": "Mon",
-  "start": 8.743,
-  "end": 9.013
+  "start": 9.123,
+  "end": 9.283
  },
  {
   "word": "village",
-  "start": 9.013,
-  "end": 9.393
+  "start": 9.416,
+  "end": 9.683
  },
  {
   "word": "s'appelle",
-  "start": 9.393,
-  "end": 9.873
+  "start": 9.723,
+  "end": 10.003
  },
  {
   "word": "Clairmoulin.",
-  "start": 9.873,
-  "end": 10.513
+  "start": 10.083,
+  "end": 10.643
  },
  {
   "word": "Ici,",
-  "start": 10.839,
-  "end": 11.409
+  "start": 11.593,
+  "end": 11.913
  },
  {
   "word": "chaque",
-  "start": 11.869,
-  "end": 11.949
+  "start": 12.263,
+  "end": 12.423
  },
  {
   "word": "enfant",
-  "start": 11.949,
-  "end": 12.349
+  "start": 12.503,
+  "end": 12.743
  },
  {
   "word": "reçoit",
-  "start": 12.349,
-  "end": 12.929
+  "start": 12.823,
+  "end": 13.063
  },
  {
   "word": "un",
-  "start": 12.929,
-  "end": 13.169
+  "start": 13.143,
+  "end": 13.223
  },
  {
   "word": "doudou",
-  "start": 13.169,
-  "end": 13.449
+  "start": 13.263,
+  "end": 13.543
  },
  {
   "word": "le",
-  "start": 13.449,
-  "end": 13.649
+  "start": 13.583,
+  "end": 13.623
  },
  {
   "word": "jour",
-  "start": 13.649,
-  "end": 13.829
+  "start": 13.783,
+  "end": 13.863
  },
  {
   "word": "de",
-  "start": 13.829,
-  "end": 14.069
+  "start": 13.943,
+  "end": 14.023
  },
  {
   "word": "sa",
-  "start": 14.069,
-  "end": 14.169
+  "start": 14.103,
+  "end": 14.183
  },
  {
   "word": "naissance.",
-  "start": 14.169,
-  "end": 14.669
+  "start": 14.423,
+  "end": 14.663
  },
  {
   "word": "Le",
-  "start": 15.174,
-  "end": 15.524
+  "start": 15.413,
+  "end": 15.493
  },
  {
   "word": "mien,",
-  "start": 15.524,
-  "end": 15.844
+  "start": 15.573,
+  "end": 15.733
  },
  {
   "word": "c'est",
-  "start": 16.084,
-  "end": 16.324
+  "start": 16.013,
+  "end": 16.133
  },
  {
   "word": "Pompon.",
-  "start": 16.324,
-  "end": 16.624
+  "start": 16.213,
+  "end": 16.533
  },
  {
   "word": "Un",
-  "start": 16.991,
-  "end": 17.301
+  "start": 17.183,
+  "end": 17.223
  },
  {
   "word": "lapin",
-  "start": 17.301,
-  "end": 17.701
+  "start": 17.303,
+  "end": 17.623
  },
  {
   "word": "gris,",
-  "start": 17.701,
-  "end": 18.261
+  "start": 17.663,
+  "end": 17.863
  },
  {
   "word": "avec",
-  "start": 18.441,
-  "end": 18.581
+  "start": 18.313,
+  "end": 18.433
  },
  {
   "word": "un",
-  "start": 18.581,
-  "end": 18.781
+  "start": 18.513,
+  "end": 18.593
  },
  {
   "word": "bouton",
-  "start": 18.781,
-  "end": 19.121
+  "start": 18.713,
+  "end": 18.913
  },
  {
   "word": "à",
-  "start": 19.121,
-  "end": 19.281
+  "start": 18.953,
+  "end": 18.993
  },
  {
   "word": "la",
-  "start": 19.281,
-  "end": 19.541
+  "start": 19.033,
+  "end": 19.073
  },
  {
   "word": "place",
-  "start": 19.541,
-  "end": 19.721
+  "start": 19.153,
+  "end": 19.393
  },
  {
   "word": "de",
-  "start": 19.721,
-  "end": 19.881
+  "start": 19.433,
+  "end": 19.473
  },
  {
   "word": "l'œil",
-  "start": 19.881,
-  "end": 20.161
+  "start": 19.5,
+  "end": 19.633
  },
  {
   "word": "gauche.",
-  "start": 20.161,
-  "end": 20.481
+  "start": 19.713,
+  "end": 20.033
  },
  {
   "word": "Les",
-  "start": 21.292,
-  "end": 21.602
+  "start": 21.115,
+  "end": 21.142
  },
  {
   "word": "grands",
-  "start": 21.602,
-  "end": 21.782
+  "start": 21.222,
+  "end": 21.462
  },
  {
   "word": "disent",
-  "start": 21.782,
-  "end": 22.082
+  "start": 21.542,
+  "end": 21.862
  },
  {
   "word": "que,",
-  "start": 22.082,
+  "start": 21.982,
+  "end": 22.102
+ },
+ {
+  "word": "la",
+  "start": 22.382,
   "end": 22.422
  },
  {
-  "word": "la",
-  "start": 22.582,
+  "word": "nuit,",
+  "start": 22.502,
   "end": 22.742
  },
  {
-  "word": "nuit,",
-  "start": 22.742,
-  "end": 23.042
- },
- {
   "word": "les",
-  "start": 23.322,
-  "end": 23.502
+  "start": 23.492,
+  "end": 23.572
  },
  {
   "word": "doudous",
-  "start": 23.502,
-  "end": 23.762
+  "start": 23.612,
+  "end": 23.892
  },
  {
   "word": "nous",
-  "start": 23.762,
-  "end": 23.982
+  "start": 23.945,
+  "end": 24.052
  },
  {
   "word": "protègent",
-  "start": 23.982,
-  "end": 24.402
+  "start": 24.172,
+  "end": 24.452
  },
  {
   "word": "des",
-  "start": 24.402,
-  "end": 24.622
+  "start": 24.492,
+  "end": 24.532
  },
  {
   "word": "cauchemars.",
-  "start": 24.622,
-  "end": 25.222
+  "start": 24.612,
+  "end": 25.092
  },
  {
   "word": "Mais",
-  "start": 26.118,
-  "end": 26.608
+  "start": 26.362,
+  "end": 26.394
  },
  {
   "word": "il",
-  "start": 26.608,
-  "end": 26.808
+  "start": 26.434,
+  "end": 26.474
  },
  {
   "word": "y",
-  "start": 26.808,
-  "end": 26.948
+  "start": 26.554,
+  "end": 26.581
  },
  {
   "word": "a",
-  "start": 26.948,
-  "end": 27.048
+  "start": 26.607,
+  "end": 26.634
  },
  {
   "word": "une",
-  "start": 27.048,
-  "end": 27.268
+  "start": 26.714,
+  "end": 26.794
  },
  {
   "word": "règle",
-  "start": 27.268,
-  "end": 27.608
+  "start": 26.874,
+  "end": 27.194
  },
  {
   "word": "que",
-  "start": 27.608,
-  "end": 27.888
+  "start": 27.314,
+  "end": 27.434
  },
  {
   "word": "personne",
-  "start": 27.888,
-  "end": 28.308
+  "start": 27.594,
+  "end": 27.834
  },
  {
   "word": "n'a",
-  "start": 28.308,
-  "end": 28.548
+  "start": 27.874,
+  "end": 27.994
  },
  {
   "word": "le",
-  "start": 28.548,
-  "end": 28.768
+  "start": 28.034,
+  "end": 28.074
  },
  {
   "word": "droit",
-  "start": 28.768,
-  "end": 28.948
+  "start": 28.154,
+  "end": 28.314
  },
  {
   "word": "d'oublier :",
-  "start": 28.948,
-  "end": 29.668
+  "start": 28.341,
+  "end": 28.794
  },
  {
   "word": "ne",
-  "start": 29.988,
-  "end": 30.128
+  "start": 29.844,
+  "end": 29.964
  },
  {
   "word": "jamais",
-  "start": 30.128,
-  "end": 30.488
+  "start": 30.044,
+  "end": 30.284
  },
  {
   "word": "rester",
-  "start": 30.488,
-  "end": 30.968
+  "start": 30.364,
+  "end": 30.684
  },
  {
   "word": "éveillé",
-  "start": 30.968,
-  "end": 31.528
+  "start": 30.724,
+  "end": 31.084
  },
  {
   "word": "à",
-  "start": 31.528,
-  "end": 31.708
+  "start": 31.124,
+  "end": 31.164
  },
  {
   "word": "minuit.",
-  "start": 31.708,
-  "end": 31.968
+  "start": 31.244,
+  "end": 31.564
  },
  {
   "word": "Personne",
-  "start": 32.902,
-  "end": 33.222
+  "start": 32.514,
+  "end": 32.754
  },
  {
   "word": "ne",
-  "start": 33.222,
-  "end": 33.362
+  "start": 32.794,
+  "end": 32.834
  },
  {
   "word": "sait",
-  "start": 33.362,
-  "end": 33.522
+  "start": 32.914,
+  "end": 33.074
  },
  {
   "word": "pourquoi.",
-  "start": 33.522,
-  "end": 33.902
+  "start": 33.154,
+  "end": 33.474
  },
  {
   "word": "Et",
-  "start": 34.32,
-  "end": 34.77
+  "start": 34.224,
+  "end": 34.304
  },
  {
   "word": "personne",
-  "start": 34.77,
-  "end": 35.03
+  "start": 34.384,
+  "end": 34.784
  },
  {
   "word": "n'a",
-  "start": 35.03,
-  "end": 35.27
+  "start": 34.824,
+  "end": 35.024
  },
  {
   "word": "jamais",
-  "start": 35.27,
-  "end": 35.63
+  "start": 35.104,
+  "end": 35.264
  },
  {
   "word": "posé",
-  "start": 35.63,
-  "end": 35.97
+  "start": 35.384,
+  "end": 35.504
  },
  {
   "word": "la",
-  "start": 35.97,
-  "end": 36.13
+  "start": 35.584,
+  "end": 35.664
  },
  {
   "word": "question.",
-  "start": 36.13,
-  "end": 36.47
+  "start": 35.864,
+  "end": 36.064
  },
  {
   "word": "Moi,",
-  "start": 37.1,
-  "end": 37.65
+  "start": 37.014,
+  "end": 37.254
  },
  {
   "word": "j'ai",
-  "start": 38.11,
-  "end": 38.37
+  "start": 37.604,
+  "end": 37.684
  },
  {
   "word": "voulu",
-  "start": 38.37,
-  "end": 38.61
+  "start": 37.764,
+  "end": 37.924
  },
  {
   "word": "savoir.",
-  "start": 38.61,
-  "end": 38.99
+  "start": 38.044,
+  "end": 38.404
  },
  {
   "word": "Cette",
-  "start": 40.013,
-  "end": 40.483
+  "start": 39.354,
+  "end": 39.514
  },
  {
   "word": "nuit-là,",
-  "start": 40.483,
-  "end": 41.303
+  "start": 39.594,
+  "end": 39.914
  },
  {
   "word": "j'ai",
-  "start": 41.643,
-  "end": 41.923
+  "start": 40.194,
+  "end": 40.314
  },
  {
   "word": "fait",
-  "start": 41.923,
-  "end": 42.083
+  "start": 40.394,
+  "end": 40.474
  },
  {
   "word": "semblant",
-  "start": 42.083,
-  "end": 42.563
+  "start": 40.594,
+  "end": 40.794
  },
  {
   "word": "de",
-  "start": 42.563,
-  "end": 42.783
+  "start": 40.834,
+  "end": 40.874
  },
  {
   "word": "dormir.",
-  "start": 42.783,
-  "end": 43.343
+  "start": 40.954,
+  "end": 41.434
  },
  {
   "word": "Les",
-  "start": 43.863,
-  "end": 44.213
+  "start": 41.984,
+  "end": 42.064
  },
  {
   "word": "yeux",
-  "start": 44.213,
-  "end": 44.453
+  "start": 42.144,
+  "end": 42.304
  },
  {
   "word": "presque",
-  "start": 44.453,
-  "end": 45.053
+  "start": 42.424,
+  "end": 42.704
  },
  {
   "word": "fermés.",
-  "start": 45.053,
-  "end": 45.433
+  "start": 42.784,
+  "end": 43.104
  },
  {
   "word": "Pompon",
-  "start": 45.749,
-  "end": 46.259
+  "start": 43.554,
+  "end": 43.834
  },
  {
   "word": "contre",
-  "start": 46.259,
-  "end": 46.599
+  "start": 43.914,
+  "end": 44.154
  },
  {
   "word": "moi.",
-  "start": 46.599,
-  "end": 46.839
+  "start": 44.234,
+  "end": 44.394
  },
  {
   "word": "Onze",
-  "start": 47.502,
-  "end": 47.552
+  "start": 45.477,
+  "end": 45.584
  },
  {
   "word": "heures",
-  "start": 47.502,
-  "end": 48.752
+  "start": 45.624,
+  "end": 45.824
  },
  {
   "word": "cinquante-neuf…",
-  "start": 48.752,
-  "end": 49.103
+  "start": 45.904,
+  "end": 46.544
  },
  {
   "word": "Minuit.",
-  "start": 50.228,
-  "end": 50.718
+  "start": 47.894,
+  "end": 48.294
  },
  {
   "word": "Pompon",
-  "start": 52.383,
-  "end": 52.873
+  "start": 50.211,
+  "end": 50.464
  },
  {
   "word": "a",
-  "start": 52.873,
-  "end": 53.073
+  "start": 50.504,
+  "end": 50.544
  },
  {
   "word": "bougé.",
-  "start": 53.073,
-  "end": 53.353
+  "start": 50.624,
+  "end": 50.944
  },
  {
   "word": "Doucement.",
-  "start": 53.683,
-  "end": 54.233
+  "start": 51.494,
+  "end": 51.974
  },
  {
   "word": "Il",
-  "start": 54.627,
-  "end": 54.957
+  "start": 52.724,
+  "end": 52.804
  },
  {
   "word": "s'est",
-  "start": 54.957,
-  "end": 55.237
+  "start": 52.884,
+  "end": 52.964
  },
  {
   "word": "levé…",
-  "start": 55.237,
-  "end": 55.417
+  "start": 53.084,
+  "end": 53.364
  },
  {
   "word": "il",
-  "start": 55.887,
-  "end": 56.137
+  "start": 54.014,
+  "end": 54.054
  },
  {
   "word": "a",
-  "start": 56.137,
-  "end": 56.317
+  "start": 54.134,
+  "end": 54.174
  },
  {
   "word": "regardé",
-  "start": 56.317,
-  "end": 56.837
+  "start": 54.214,
+  "end": 54.614
  },
  {
   "word": "si",
-  "start": 56.837,
-  "end": 56.977
+  "start": 54.694,
+  "end": 54.774
  },
  {
   "word": "je",
-  "start": 56.977,
-  "end": 57.217
+  "start": 54.814,
+  "end": 54.854
  },
  {
   "word": "dormais…",
-  "start": 57.217,
-  "end": 57.537
+  "start": 54.934,
+  "end": 55.334
  },
  {
   "word": "et",
-  "start": 57.991,
-  "end": 58.441
+  "start": 55.784,
+  "end": 55.824
  },
  {
   "word": "il",
-  "start": 58.441,
-  "end": 58.641
+  "start": 55.864,
+  "end": 55.904
  },
  {
   "word": "a",
-  "start": 58.641,
-  "end": 58.841
+  "start": 55.984,
+  "end": 56.064
  },
  {
   "word": "sauté",
-  "start": 58.841,
-  "end": 59.081
+  "start": 56.144,
+  "end": 56.384
  },
  {
   "word": "par",
-  "start": 59.081,
-  "end": 59.281
+  "start": 56.424,
+  "end": 56.464
  },
  {
   "word": "la",
-  "start": 59.281,
-  "end": 59.521
+  "start": 56.544,
+  "end": 56.624
  },
  {
   "word": "fenêtre.",
-  "start": 59.521,
-  "end": 59.861
+  "start": 56.704,
+  "end": 57.024
  },
  {
   "word": "Je",
-  "start": 60.584,
-  "end": 60.894
+  "start": 57.774,
+  "end": 57.854
  },
  {
   "word": "l'ai",
-  "start": 60.894,
-  "end": 61.234
+  "start": 57.894,
+  "end": 58.014
  },
  {
   "word": "suivi.",
-  "start": 61.234,
-  "end": 61.534
+  "start": 58.054,
+  "end": 58.414
  },
  {
   "word": "Pieds",
-  "start": 61.853,
-  "end": 62.343
+  "start": 58.864,
+  "end": 59.091
  },
  {
   "word": "nus,",
-  "start": 62.343,
-  "end": 62.623
+  "start": 59.117,
+  "end": 59.304
  },
  {
   "word": "dans",
-  "start": 62.623,
-  "end": 62.823
+  "start": 59.504,
+  "end": 59.624
  },
  {
   "word": "la",
-  "start": 62.823,
-  "end": 63.083
+  "start": 59.664,
+  "end": 59.704
  },
  {
   "word": "forêt.",
-  "start": 63.083,
-  "end": 63.263
+  "start": 59.784,
+  "end": 60.104
  },
  {
   "word": "Et",
-  "start": 63.895,
-  "end": 64.165
+  "start": 60.854,
+  "end": 60.934
  },
  {
   "word": "là…",
-  "start": 64.165,
-  "end": 64.305
+  "start": 61.054,
+  "end": 61.174
  },
  {
   "word": "j'ai",
-  "start": 65.153,
-  "end": 65.983
+  "start": 62.324,
+  "end": 62.484
  },
  {
   "word": "vu",
-  "start": 65.983,
-  "end": 66.183
+  "start": 62.604,
+  "end": 62.724
  },
  {
   "word": "tous",
-  "start": 66.183,
-  "end": 66.403
+  "start": 62.804,
+  "end": 62.884
  },
  {
   "word": "les",
-  "start": 66.403,
-  "end": 66.583
+  "start": 62.964,
+  "end": 63.044
  },
  {
   "word": "doudous",
-  "start": 66.583,
-  "end": 66.783
+  "start": 63.124,
+  "end": 63.364
  },
  {
   "word": "du",
-  "start": 66.783,
-  "end": 67.003
+  "start": 63.404,
+  "end": 63.444
  },
  {
   "word": "village.",
-  "start": 67.003,
-  "end": 67.363
+  "start": 63.524,
+  "end": 64.004
  },
  {
   "word": "Des",
-  "start": 67.904,
-  "end": 68.274
+  "start": 64.554,
+  "end": 64.634
  },
  {
   "word": "centaines.",
-  "start": 68.274,
-  "end": 68.694
+  "start": 64.714,
+  "end": 65.274
  },
  {
   "word": "En",
-  "start": 69.168,
-  "end": 69.778
+  "start": 65.824,
+  "end": 65.904
  },
  {
   "word": "cercle,",
-  "start": 69.778,
-  "end": 70.298
+  "start": 65.984,
+  "end": 66.304
  },
  {
   "word": "autour",
-  "start": 70.298,
-  "end": 70.718
+  "start": 66.654,
+  "end": 66.894
  },
  {
   "word": "du",
-  "start": 70.718,
-  "end": 70.938
+  "start": 66.934,
+  "end": 66.974
  },
  {
   "word": "vieux",
-  "start": 70.938,
-  "end": 71.218
+  "start": 67.054,
+  "end": 67.214
  },
  {
   "word": "puits.",
-  "start": 71.218,
-  "end": 71.338
+  "start": 67.294,
+  "end": 67.534
  },
  {
   "word": "Au",
-  "start": 72.018,
-  "end": 72.628
+  "start": 68.284,
+  "end": 68.364
  },
  {
   "word": "milieu,",
-  "start": 72.628,
-  "end": 72.948
+  "start": 68.444,
+  "end": 68.764
  },
  {
   "word": "il",
-  "start": 73.288,
-  "end": 73.388
+  "start": 69.044,
+  "end": 69.084
  },
  {
   "word": "y",
-  "start": 73.388,
-  "end": 73.438
+  "start": 69.164,
+  "end": 69.191
  },
  {
   "word": "avait",
-  "start": 73.408,
-  "end": 73.788
+  "start": 69.217,
+  "end": 69.404
  },
  {
   "word": "un",
-  "start": 73.788,
-  "end": 74.008
+  "start": 69.484,
+  "end": 69.564
  },
  {
   "word": "ours",
-  "start": 74.008,
-  "end": 74.388
+  "start": 69.724,
+  "end": 69.884
  },
  {
   "word": "immense,",
-  "start": 74.388,
-  "end": 75.008
+  "start": 70.004,
+  "end": 70.364
  },
  {
   "word": "tout",
-  "start": 75.308,
-  "end": 75.428
+  "start": 70.644,
+  "end": 70.684
  },
  {
   "word": "recousu.",
-  "start": 75.428,
-  "end": 75.888
+  "start": 70.764,
+  "end": 71.244
  },
  {
   "word": "Le",
-  "start": 76.213,
-  "end": 76.623
+  "start": 72.194,
+  "end": 72.274
  },
  {
   "word": "Grand",
-  "start": 76.623,
-  "end": 76.903
+  "start": 72.354,
+  "end": 72.594
  },
  {
   "word": "Ours.",
-  "start": 76.903,
-  "end": 77.363
+  "start": 72.674,
+  "end": 72.994
  },
  {
   "word": "Il",
-  "start": 78.16,
-  "end": 78.53
+  "start": 73.544,
+  "end": 73.704
  },
  {
   "word": "tenait",
-  "start": 78.53,
-  "end": 78.87
+  "start": 73.784,
+  "end": 73.944
  },
  {
   "word": "un",
-  "start": 78.87,
-  "end": 79.15
+  "start": 74.024,
+  "end": 74.104
  },
  {
   "word": "carnet.",
-  "start": 79.15,
-  "end": 79.39
+  "start": 74.144,
+  "end": 74.504
  },
  {
   "word": "Il",
-  "start": 79.809,
-  "end": 80.039
+  "start": 75.154,
+  "end": 75.194
  },
  {
   "word": "appelait",
-  "start": 80.039,
-  "end": 80.459
+  "start": 75.274,
+  "end": 75.514
  },
  {
   "word": "les",
-  "start": 80.459,
-  "end": 80.699
+  "start": 75.554,
+  "end": 75.594
  },
  {
   "word": "prénoms",
-  "start": 80.699,
-  "end": 80.999
+  "start": 75.674,
+  "end": 75.914
  },
  {
   "word": "des",
-  "start": 80.999,
-  "end": 81.299
+  "start": 75.994,
+  "end": 76.074
  },
  {
   "word": "enfants,",
-  "start": 81.299,
-  "end": 81.679
+  "start": 76.154,
+  "end": 76.474
  },
  {
   "word": "un",
-  "start": 81.679,
-  "end": 82.139
+  "start": 76.824,
+  "end": 76.904
  },
  {
   "word": "par",
-  "start": 82.139,
-  "end": 82.319
+  "start": 76.984,
+  "end": 77.064
  },
  {
   "word": "un.",
-  "start": 82.319,
-  "end": 82.419
+  "start": 77.144,
+  "end": 77.224
  },
  {
   "word": "Et",
-  "start": 82.74,
-  "end": 83.09
+  "start": 77.874,
+  "end": 77.994
  },
  {
   "word": "chaque",
-  "start": 83.09,
-  "end": 83.33
+  "start": 78.034,
+  "end": 78.234
  },
  {
   "word": "doudou",
-  "start": 83.33,
-  "end": 83.73
+  "start": 78.274,
+  "end": 78.554
  },
  {
   "word": "répondait :",
-  "start": 83.73,
-  "end": 84.55
+  "start": 78.634,
+  "end": 79.034
  },
  {
   "word": "« Il",
-  "start": 84.77,
-  "end": 85.01
+  "start": 79.904,
+  "end": 79.936
  },
  {
   "word": "dort. »",
-  "start": 85.01,
-  "end": 85.23
+  "start": 80.016,
+  "end": 80.336
  },
  {
   "word": "Quand",
-  "start": 85.96,
-  "end": 86.27
+  "start": 81.036,
+  "end": 81.136
  },
  {
   "word": "il",
-  "start": 86.27,
-  "end": 86.43
+  "start": 81.216,
+  "end": 81.256
  },
  {
   "word": "est",
-  "start": 86.43,
-  "end": 86.67
+  "start": 81.296,
+  "end": 81.376
  },
  {
   "word": "arrivé",
-  "start": 86.67,
-  "end": 86.97
+  "start": 81.456,
+  "end": 81.776
  },
  {
   "word": "à",
-  "start": 86.97,
-  "end": 87.19
+  "start": 81.816,
+  "end": 81.856
  },
  {
   "word": "mon",
-  "start": 87.19,
-  "end": 87.39
+  "start": 81.936,
+  "end": 82.016
  },
  {
   "word": "prénom…",
-  "start": 87.39,
-  "end": 87.59
+  "start": 82.056,
+  "end": 82.336
  },
  {
   "word": "Pompon",
-  "start": 88.521,
-  "end": 89.051
+  "start": 83.253,
+  "end": 83.506
  },
  {
   "word": "n'a",
-  "start": 89.051,
-  "end": 89.271
+  "start": 83.586,
+  "end": 83.666
  },
  {
   "word": "rien",
-  "start": 89.271,
-  "end": 89.491
+  "start": 83.746,
+  "end": 83.906
  },
  {
   "word": "dit.",
-  "start": 89.491,
-  "end": 89.711
+  "start": 83.986,
+  "end": 84.066
  },
  {
   "word": "Le",
-  "start": 90.361,
-  "end": 90.691
+  "start": 85.016,
+  "end": 85.096
  },
  {
   "word": "Grand",
-  "start": 90.691,
-  "end": 91.011
+  "start": 85.176,
+  "end": 85.336
  },
  {
   "word": "Ours",
-  "start": 91.011,
-  "end": 91.311
+  "start": 85.416,
+  "end": 85.736
  },
  {
   "word": "a",
-  "start": 91.311,
-  "end": 91.651
+  "start": 85.776,
+  "end": 85.816
  },
  {
   "word": "refermé",
-  "start": 91.651,
-  "end": 92.091
+  "start": 85.976,
+  "end": 86.216
  },
  {
   "word": "le",
-  "start": 92.091,
-  "end": 92.311
+  "start": 86.296,
+  "end": 86.376
  },
  {
   "word": "carnet.",
-  "start": 92.311,
-  "end": 92.531
+  "start": 86.456,
+  "end": 86.776
  },
  {
   "word": "Et",
-  "start": 92.928,
-  "end": 93.178
+  "start": 87.426,
+  "end": 87.466
  },
  {
   "word": "il",
-  "start": 93.178,
-  "end": 93.398
+  "start": 87.546,
+  "end": 87.626
  },
  {
   "word": "a",
-  "start": 93.398,
-  "end": 93.538
+  "start": 87.666,
+  "end": 87.706
  },
  {
   "word": "dit :",
-  "start": 93.538,
-  "end": 93.738
+  "start": 87.786,
+  "end": 87.946
  },
  {
   "word": "« Il",
-  "start": 94.078,
-  "end": 94.218
+  "start": 88.656,
+  "end": 88.672
  },
  {
   "word": "en",
-  "start": 94.218,
-  "end": 94.418
+  "start": 88.752,
+  "end": 88.832
  },
  {
   "word": "manque",
-  "start": 94.418,
-  "end": 94.658
+  "start": 88.872,
+  "end": 89.072
  },
  {
   "word": "un. »",
-  "start": 94.658,
-  "end": 94.798
+  "start": 89.152,
+  "end": 89.232
  },
  {
   "word": "Tous",
-  "start": 95.379,
-  "end": 95.629
+  "start": 89.982,
+  "end": 90.062
  },
  {
   "word": "les",
-  "start": 95.629,
-  "end": 95.849
+  "start": 90.142,
+  "end": 90.222
  },
  {
   "word": "doudous",
-  "start": 95.849,
-  "end": 96.129
+  "start": 90.275,
+  "end": 90.542
  },
  {
   "word": "se",
-  "start": 96.129,
-  "end": 96.349
+  "start": 90.622,
+  "end": 90.702
  },
  {
   "word": "sont",
-  "start": 96.349,
-  "end": 96.549
+  "start": 90.755,
+  "end": 90.862
  },
  {
   "word": "tournés",
-  "start": 96.549,
-  "end": 96.889
+  "start": 90.942,
+  "end": 91.182
  },
  {
   "word": "vers",
-  "start": 96.889,
-  "end": 97.089
+  "start": 91.262,
+  "end": 91.342
  },
  {
   "word": "les",
-  "start": 97.089,
-  "end": 97.249
+  "start": 91.382,
+  "end": 91.422
  },
  {
   "word": "buissons.",
-  "start": 97.249,
-  "end": 97.569
+  "start": 91.502,
+  "end": 91.822
  },
  {
   "word": "Vers",
-  "start": 97.887,
-  "end": 98.277
+  "start": 92.672,
+  "end": 92.792
  },
  {
   "word": "moi.",
-  "start": 98.277,
-  "end": 98.497
+  "start": 92.832,
+  "end": 93.032
  },
  {
   "word": "Et",
-  "start": 99.624,
-  "end": 99.974
+  "start": 93.982,
+  "end": 94.062
  },
  {
   "word": "Pompon…",
-  "start": 99.974,
-  "end": 100.334
+  "start": 94.142,
+  "end": 94.542
  },
  {
   "word": "a",
-  "start": 100.763,
-  "end": 101.113
+  "start": 94.992,
+  "end": 95.032
  },
  {
   "word": "souri.",
-  "start": 101.113,
-  "end": 101.413
+  "start": 95.112,
+  "end": 95.512
  },
  {
   "word": "Demain",
-  "start": 102.001,
-  "end": 102.631
+  "start": 96.462,
+  "end": 96.702
  },
  {
   "word": "soir…",
-  "start": 102.631,
-  "end": 103.031
+  "start": 96.782,
+  "end": 97.182
  },
  {
   "word": "est-ce",
-  "start": 103.593,
-  "end": 104.003
+  "start": 97.732,
+  "end": 97.892
  },
  {
   "word": "que",
-  "start": 104.003,
-  "end": 104.083
+  "start": 97.932,
+  "end": 97.972
  },
  {
   "word": "je",
-  "start": 104.083,
-  "end": 104.243
+  "start": 98.052,
+  "end": 98.132
  },
  {
   "word": "reste",
-  "start": 104.243,
-  "end": 104.563
+  "start": 98.292,
+  "end": 98.452
  },
  {
   "word": "éveillé,",
-  "start": 104.563,
-  "end": 105.423
+  "start": 98.492,
+  "end": 98.852
  },
  {
   "word": "ou",
-  "start": 105.423,
-  "end": 105.723
+  "start": 99.132,
+  "end": 99.172
  },
  {
   "word": "est-ce",
-  "start": 105.723,
-  "end": 105.963
+  "start": 99.252,
+  "end": 99.372
  },
  {
   "word": "que",
-  "start": 105.963,
-  "end": 106.043
+  "start": 99.412,
+  "end": 99.492
  },
  {
   "word": "je",
-  "start": 106.043,
-  "end": 106.203
+  "start": 99.532,
+  "end": 99.572
  },
  {
   "word": "fais",
-  "start": 106.203,
-  "end": 106.363
+  "start": 99.652,
+  "end": 99.812
  },
  {
   "word": "semblant",
-  "start": 106.363,
-  "end": 106.883
+  "start": 99.932,
+  "end": 100.132
  },
  {
   "word": "de",
-  "start": 106.883,
-  "end": 107.083
+  "start": 100.172,
+  "end": 100.212
  },
  {
   "word": "dormir ?",
-  "start": 107.083,
-  "end": 107.423
+  "start": 100.252,
+  "end": 100.692
  },
  {
   "word": "Dis-le-moi",
-  "start": 108.143,
-  "end": 108.973
+  "start": 101.442,
+  "end": 101.762
  },
  {
   "word": "en",
-  "start": 108.973,
-  "end": 109.353
+  "start": 101.842,
+  "end": 101.922
  },
  {
   "word": "commentaire.",
-  "start": 109.353,
-  "end": 110.073
+  "start": 102.082,
+  "end": 102.482
  },
  {
   "word": "La",
-  "start": 110.509,
-  "end": 110.859
+  "start": 103.132,
+  "end": 103.172
  },
  {
   "word": "partie",
-  "start": 110.859,
-  "end": 111.239
+  "start": 103.252,
+  "end": 103.572
  },
  {
   "word": "2",
-  "start": 111.239,
-  "end": 111.539
+  "start": 103.652,
+  "end": 103.892
  },
  {
   "word": "arrive",
-  "start": 111.539,
-  "end": 112.059
+  "start": 103.972,
+  "end": 104.212
  },
  {
   "word": "très",
-  "start": 112.059,
-  "end": 112.339
+  "start": 104.252,
+  "end": 104.372
  },
  {
   "word": "vite.",
-  "start": 112.339,
-  "end": 112.679
+  "start": 104.452,
+  "end": 104.692
  }
 ]
