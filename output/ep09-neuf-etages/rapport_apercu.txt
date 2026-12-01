@@ -1,0 +1,31 @@
+Épisode ep09-neuf-etages — mode apercu — 2026-12-01 23:58:38
+Durée : 79.6 s — fichier : output/ep09-neuf-etages/ep09-neuf-etages.mp4 (5.1 Mo) — son : -14.2 LUFS
+
+Plan     durée  cadrages  état      temps (dont rendu Blender)
+plan01    3.97s     3      rendu     1 min 05 s (1 min 01 s)
+plan02    6.30s     4      rendu     1 min 35 s (1 min 29 s)
+plan03    3.43s     3      rendu     54 s (51 s)
+plan03b   5.43s     3      rendu     1 min 21 s (1 min 16 s)
+plan04    3.80s     3      rendu     1 min 03 s (59 s)
+plan05    3.80s     2      rendu     1 min 03 s (59 s)
+plan06    5.23s     3      rendu     1 min 22 s (1 min 17 s)
+plan07    4.73s     3      rendu     1 min 15 s (1 min 10 s)
+plan08    4.00s     3      rendu     1 min 09 s (1 min 05 s)
+plan09    4.37s     3      rendu     1 min 09 s (1 min 05 s)
+plan10    5.60s     4      rendu     1 min 22 s (1 min 17 s)
+plan11    4.20s     3      rendu     1 min 03 s (59 s)
+plan12    4.73s     3      rendu     1 min 12 s (1 min 07 s)
+plan13    4.80s     3      rendu     1 min 14 s (1 min 09 s)
+plan13b   4.70s     3      rendu     1 min 08 s (1 min 04 s)
+plan14    5.00s     3      rendu     1 min 17 s (1 min 12 s)
+plan15    5.00s     0      carte     3 s (0 s)
+
+Temps total : 19 min 57 s
+
+Checklist :
+  [OK] 1re phrase commence par « Dans cette ville, »
+  [OK] Aucune phrase de plus de 12 mots — max 10 mots : « Dans cette ville, deux fenêtres se parlent toutes les nuits. »
+  [OK] Un cadrage change au moins toutes les 2 s — cadrage le plus long : 1.90 s
+  [OK] Jamais de silence total (niveau mini -53 dBFS)
+  [i] Timing des sous-titres : whisper.cpp
+  [i] Voix : mp3 fourni ×1.05
