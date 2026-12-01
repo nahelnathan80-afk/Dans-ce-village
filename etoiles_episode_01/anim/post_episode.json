@@ -1,0 +1,20 @@
+{
+ "frames_dir": "/home/user/frames_etoiles",
+ "frame_pattern": "g",
+ "words": "/home/user/Dans-ce-village/etoiles_episode_01/voix_work/words.json",
+ "voice": "/home/user/Dans-ce-village/etoiles_episode_01/voix_work/voix.wav",
+ "t0": 0.0, "t1": 110.65,
+ "cuts": [8.3, 17.4, 25.7, 30.6, 43.1, 54.7, 63.3, 66.1, 77.3, 86.1, 96.3, 100.8],
+ "rewind": [8.3, 9.6],
+ "banner": [[0.0, "ÉTOILE : ALLUMÉE", "blue"],
+            [7.3, "ÉTOILE : ÉTEINTE", "red"],
+            [8.3, "ÉTOILE : ALLUMÉE", "blue"],
+            [41.4, "ÉTOILE : ÉTEINTE", "red"],
+            [74.7, "SOLEIL DANS : 6 H", "gold"],
+            [98.0, "SOLEIL DANS : 5 H 59", "red"]],
+ "name_fade": {"t0": 69.7, "t1": 74.6, "fade_from": 71.6, "fade_to": 73.9, "text": "Lino", "x": 390, "y": 1010, "size": 170, "angle": 0},
+ "scope": [[80.1, 84.5]],
+ "end_text": {"t": 104.6, "text": "Partie 2 ?\nJe cours chez moi ou j'écoute la Gardienne ? 👇"},
+ "out": "/home/user/Dans-ce-village/etoiles_episode_01/etoiles_episode_01.mp4",
+ "srt": "/home/user/Dans-ce-village/etoiles_episode_01/etoiles_episode_01.srt"
+}

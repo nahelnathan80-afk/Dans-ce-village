@@ -7,7 +7,9 @@
 - voix seule (pas de musique), H.264 CRF 18 slow, 30 i/s, AAC 192 kbps
 
 Usage : post.py config.json
-config : frames_dir, words, voice, t0, t1, cuts (secondes), banner [[t, texte, style]], out, srt
+config : frames_dir, words, voice, t0, t1, cuts (secondes, flash blanc), banner [[t, texte, style]], out, srt
+          frame_pattern (défaut f{i+1:04d}.png ; « g » = g{t*30:05d}.png), rewind [t0, t1],
+          name_fade {t0, t1, fade_from, fade_to, text, x, y, size, angle}, scope [[t0, t1]], end_text {t, text}
 """
 import json, re, subprocess, sys
 from pathlib import Path
@@ -19,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FONT = str(ROOT / "fonts" / "Montserrat_900Black.ttf")
 W, H, FPS = 1080, 1920, 30
 GOLD = (255, 196, 40)
+SCOPE = REWIND = END = None
 
 
 def chunks_1_2(words):
@@ -95,6 +98,64 @@ def banner(text, style):
     return im
 
 
+def end_card(text):
+    sys.path.insert(0, str(ROOT))
+    from render_video import render_end_text
+    return render_end_text(text)
+
+
+def rewind_label():
+    f = ImageFont.truetype(FONT, 54)
+    im = Image.new("RGBA", (420, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k in range(2):
+        x0 = 14 + k * 34
+        d.polygon([(x0 + 34, 18), (x0 + 34, 72), (x0, 45)], fill=(255, 255, 255))
+    d.text((96, 45), "RETOUR", font=f, fill=(255, 255, 255), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0))
+    return im
+
+
+def vhs(fr, strength):
+    """Petit effet de rembobinage : bandes décalées + lignes de bruit."""
+    a = np.asarray(fr).copy()
+    rng = np.random.default_rng(int(strength * 1000))
+    for _ in range(int(6 * strength) + 2):
+        y = rng.integers(0, H - 40); h = rng.integers(8, 40); dx = int(rng.integers(-40, 40) * strength)
+        a[y:y + h] = np.roll(a[y:y + h], dx, axis=1)
+    a = a.astype(np.int16)
+    a[::4] = np.clip(a[::4] * 0.85, 0, 255)
+    a[:, :, 0] = np.roll(a[:, :, 0], int(6 * strength), axis=1)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def scope_mask():
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).ellipse((W / 2 - 470, H / 2 - 470 - 120, W / 2 + 470, H / 2 + 470 - 120), fill=255)
+    return m.filter(ImageFilter.GaussianBlur(10))
+
+
+def name_layer(cfg, t):
+    """Prénom manuscrit qui s'efface lettre après lettre (de la fin vers le début)."""
+    f = ImageFont.truetype(str(ROOT / "fonts" / "Caveat_700Bold.ttf"), cfg.get("size", 150))
+    text = cfg["text"]
+    n = len(text)
+    a0, a1 = cfg["fade_from"], cfg["fade_to"]
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    x = cfg["x"]
+    for k, ch in enumerate(text):
+        # dernière lettre d'abord
+        kk = n - 1 - k
+        s0 = a0 + (a1 - a0) * kk / n
+        s1 = a0 + (a1 - a0) * (kk + 1) / n
+        al = 1.0 if t < s0 else 0.0 if t > s1 else 1 - (t - s0) / (s1 - s0)
+        w = d.textlength(ch, font=f)
+        if al > 0:
+            d.text((x, cfg["y"]), ch, font=f, fill=(70, 45, 35, int(255 * al)), anchor="ls")
+        x += w
+    if cfg.get("angle"):
+        im = im.rotate(cfg["angle"], center=(cfg["x"], cfg["y"]), resample=Image.BICUBIC)
+    return im
+
+
 def bloom(img):
     a = np.asarray(img).astype(np.float32)
     lum = a.mean(axis=2, keepdims=True)
@@ -122,6 +183,10 @@ def main():
     cuts = [c - t0 for c in cfg.get("cuts", [])]
     banners = [(t - t0, banner(txt, st)) for t, txt, st in cfg.get("banner", [])]
     fd = Path(cfg["frames_dir"])
+    global SCOPE, REWIND, END
+    SCOPE = scope_mask()
+    REWIND = rewind_label()
+    END = (cfg["end_text"]["t"], end_card(cfg["end_text"]["text"])) if cfg.get("end_text") else None
     n = int(round((t1 - t0) * FPS))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-ss", str(t0), "-t", f"{t1 - t0:.3f}", "-i", cfg["voice"],
@@ -132,10 +197,28 @@ def main():
     ci = 0
     for i in range(n):
         t = i / FPS
-        p = fd / f"f{i + 1:04d}.png"
-        if not p.exists():
-            p = sorted(fd.glob("f*.png"))[-1]
+        if cfg.get("frame_pattern") == "g":
+            g = int(round(t0 * FPS)) + i
+            p = fd / f"g{g:05d}.png"
+            if not p.exists():
+                cands = sorted(fd.glob("g*.png"))
+                p = max([c for c in cands if int(c.stem[1:]) <= g] or cands[:1])
+        else:
+            p = fd / f"f{i + 1:04d}.png"
+            if not p.exists():
+                p = sorted(fd.glob("f*.png"))[-1]
         fr = bloom(Image.open(p).convert("RGB"))
+        ta = t + t0  # temps absolu (voix)
+        nf = cfg.get("name_fade")
+        if nf and nf["t0"] <= ta < nf["t1"]:
+            fr = fr.convert("RGBA"); fr.alpha_composite(name_layer(nf, ta)); fr = fr.convert("RGB")
+        for a_, b_ in cfg.get("scope", []):
+            if a_ <= ta < b_:
+                blk = Image.new("RGB", (W, H), (0, 0, 0))
+                fr = Image.composite(fr, blk, SCOPE)
+        rw = cfg.get("rewind")
+        if rw and rw[0] <= ta < rw[1]:
+            fr = vhs(fr, max(0.2, 1 - (ta - rw[0]) / (rw[1] - rw[0])))
         # flash blanc autour des coupes
         for c in cuts:
             dt = t - c
@@ -144,6 +227,13 @@ def main():
                 fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), max(0, a))
         fr = fr.convert("RGBA")
         cur = [b for bt, b in banners if bt <= t]
+        if rw and rw[0] <= ta < rw[1]:
+            fr.alpha_composite(REWIND, (40, 330))
+        if END and ta >= END[0]:
+            al = min(1.0, (ta - END[0]) / 0.4)
+            e = END[1] if al >= 1 else Image.fromarray((np.array(END[1]) * np.array([1, 1, 1, al])).astype(np.uint8))
+            fr.alpha_composite(e, (0, 300))
+            cur = []
         if cur:
             b = cur[-1]
             fr.alpha_composite(b, ((W - b.size[0]) // 2, 200))
