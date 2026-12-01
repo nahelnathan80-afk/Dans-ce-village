@@ -12,7 +12,7 @@
             [41.4, "ÉTOILE : ÉTEINTE", "red"],
             [74.7, "SOLEIL DANS : 6 H", "gold"],
             [98.0, "SOLEIL DANS : 5 H 59", "red"]],
- "name_fade": {"t0": 69.7, "t1": 74.6, "fade_from": 71.6, "fade_to": 73.9, "text": "Lino", "x": 390, "y": 1010, "size": 170, "angle": 0},
+ "name_fade": {"t0": 69.7, "t1": 74.6, "fade_from": 71.6, "fade_to": 73.9, "text": "Lino", "x": 420, "y": 1020, "size": 185, "angle": -3},
  "scope": [[80.1, 84.5]],
  "end_text": {"t": 104.6, "text": "Partie 2 ?\nJe cours chez moi ou j'écoute la Gardienne ? 👇"},
  "out": "/home/user/Dans-ce-village/etoiles_episode_01/etoiles_episode_01.mp4",
