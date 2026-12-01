@@ -1,0 +1,6 @@
+// Samy, 20 ans, habite au 8e étage du bâtiment A. Veste verte, casquette.
+{ "nom": "Samy", "etiquette": "SAMY", "gabarit": "adulte", "taille": 1.76,
+  "couleurs": { "peau": "#a8714e", "cheveux": "#140d09", "haut": "#2a9d8f", "bas": "#264653",
+                "chaussures": "#ffffff", "yeux": "#2b1a10" },
+  "coiffure": "courte", "haut": "sweat",
+  "accessoires": [ { "type": "casquette", "couleur": "#e76f51" } ] }

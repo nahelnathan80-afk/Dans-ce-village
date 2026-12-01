@@ -1,0 +1,257 @@
+// Épisode 09 — « Neuf étages » — histoire d'amour pudique, tout public.
+// Quartier montré avec respect (vivant, chaleureux), pas de clichés.
+// Lina (19 ans) et Samy (20 ans) : jeunes adultes. [NOUVEAU] = élément réutilisable.
+{
+  "titre": "Neuf étages",
+  "casting": ["samy", "lina"],
+  "voix_off": { "moteur": "piper", "modele": "fr_FR-upmc-medium", "locuteur": 0, "length_scale": 1.0 },
+  "vitesse_voix": 1.05,
+  "pause_apres_voix": 1.2,
+  "musique_theme": "par_defaut",
+
+  "compteur_haut": { "label": "CARTONS", "format": "nombre" },
+
+  "plans": [
+    {
+      "id": "plan01", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.8,      // [NOUVEAU] décor cité
+      "cite": { "carton_samy": "SALUT", "carton_lina": "SALUT :)" },              // [NOUVEAU] cartons aux fenêtres
+      "personnages": [
+        { "qui": "samy", "position": "fenetre_samy", "orientation": 90, "action": "attendre", "expression": "joyeux" },
+        { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "joyeux" }
+      ],
+      "invites": 1,
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "carton_samy", "duree": 1 },
+        { "camera": "zoom_brusque", "cible": "carton_lina", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Dans cette ville, deux fenêtres se parlent toutes les *nuits*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan02", "decor": "cite", "mood": "soleil_matin", "duree_min": 4.6,
+      "transition": "rembobinage",
+      "foule": { "nombre": 6, "zone": "stade", "type": "mixte", "action": "passer", "compteurs": "aucun", "expression": "joyeux" },
+      "personnages": [
+        { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "regarde": "camera", "expression": "joyeux", "etiquette": false },
+        { "qui": "epicier", "position": "devant_epicerie", "action": "attendre", "regarde": "camera", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "cite", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "tour_a", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "tour_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Bâtiment A, huitième étage : *Samy*. Bâtiment B, neuvième : *Lina*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan03", "decor": "cite", "mood": "soleil_matin",
+      "personnages": [
+        { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "regarde": "camera", "expression": "joyeux", "etiquette": false },
+        { "qui": "epicier", "position": "devant_epicerie", "action": "attendre", "regarde": "camera", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "porte_b", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "epicier", "duree": 1 },
+        { "camera": "plan_large", "cible": "rue", "duree": 1 }
+      ],
+      "voix": { "texte": "L'ascenseur du B est en panne depuis trois *ans*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan03b", "decor": "cite", "mood": "soleil_matin",
+      "personnages": [ { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "neutre", "etiquette": false } ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "tour_b", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Alors Lina ne descend presque jamais. Neuf étages, c'est *long*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan04", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.8,
+      "cite": { "carton_samy": "T'AS DU WIFI ?" },
+      "personnages": [
+        { "qui": "samy", "position": "fenetre_samy", "orientation": 90, "action": "attendre", "expression": "neutre", "etiquette": false },
+        { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "neutre", "etiquette": false }
+      ],
+      "invites": 1,
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "carton_samy", "duree": 1.2 }
+      ],
+      "voix": { "texte": "Un soir, il a levé un carton à sa *fenêtre*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan05", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.8,
+      "cite": { "carton_samy": "T'AS DU WIFI ?", "carton_lina": "NON. T'AS DU PAIN ?" },
+      "personnages": [
+        { "qui": "samy", "position": "fenetre_samy", "orientation": 90, "action": "attendre", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": { "de": 1, "a": 2, "courbe": "saut" },
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "carton_lina", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Elle a répondu. Avec un autre *carton*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan06", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.6,
+      "cite": { "carton_samy": "J'AI EU MON CAP !", "carton_lina": "BRAVO !!!" },
+      "personnages": [
+        { "qui": "samy", "position": "fenetre_samy", "orientation": 90, "action": "attendre", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": { "de": 2, "a": 214, "courbe": "emballe" }, "invites_style": "flash",
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "carton_samy", "duree": 1 },
+        { "camera": "zoom_brusque", "cible": "carton_lina", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Après, c'était tous les soirs. Deux cent quatorze *cartons*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan07", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.2,
+      "personnages": [
+        { "qui": "samy", "position": "fenetre_samy", "orientation": 90, "action": "attendre", "expression": "neutre", "etiquette": false },
+        { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "neutre", "etiquette": false }
+      ],
+      "invites": 214,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "cite", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "rue", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Jamais un mot en vrai. Juste une rue entre *eux*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan08", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.0,
+      "cite": { "carton_lina": "ON SE VOIT ?" },
+      "personnages": [
+        { "qui": "samy", "position": "fenetre_samy", "orientation": 90, "action": "attendre", "expression": "choque", "etiquette": false },
+        { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": { "de": 214, "a": 215, "courbe": "saut" },
+      "sons": [ { "type": "coeur", "debut": "40%" } ],
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "carton_lina", "duree": 1.3 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "Puis un soir, elle a écrit : on se *voit* ?" },
+      "musique": "coupe"
+    },
+    {
+      "id": "plan09", "decor": "cite", "mood": "nuit_festive",
+      "personnages": [ { "qui": "samy", "position": [-2.4, 5.5], "action": "courir", "vers": "devant_porte_b", "expression": "joyeux", "etiquette": false } ],
+      "invites": 0, "hud_label": "ÉTAGE",
+      "sons": [ { "type": "pas_rapides", "debut": "0%" } ],
+      "cadrages": [
+        { "camera": "travelling_suivi", "cible": "samy", "duree": 1 },
+        { "camera": "plan_large", "cible": "rue", "duree": 1 },
+        { "camera": "zoom_brusque", "cible": "porte_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Il a traversé la rue. Et il a commencé à *monter*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan10", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.4,
+      "cite": { "escalier": { "monte": ["5%", "90%", 4] } },                 // [NOUVEAU] cage d'escalier qui s'allume
+      "invites": { "de": 0, "a": 4 }, "hud_label": "ÉTAGE",
+      "sons": [ { "type": "pas_rapides", "debut": "0%" } ],
+      "cadrages": [
+        { "camera": "plan_large", "cible": "tour_b", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "escalier_b", "duree": 1.4 }
+      ],
+      "voix": { "texte": "Un étage. Deux. Trois. Les lumières s'allumaient une par *une*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan11", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.2,
+      "cite": { "escalier": { "deja": [0, 1, 2, 3, 4], "descend": ["5%", "85%", 6] } },
+      "invites": 4, "hud_label": "ÉTAGE",
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "escalier_b", "duree": 1.4 },
+        { "camera": "plan_large", "cible": "tour_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Sauf que là-haut… d'autres lumières *descendaient*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan12", "decor": "palier", "mood": "soir_lampe", "duree_min": 4.2,      // [NOUVEAU] décor palier
+      "personnages": [
+        { "qui": "samy", "position": [2.4, 2.0], "action": "marcher", "vers": "palier_droite", "puis": { "action": "attendre", "regarde": "lina" }, "expression": "choque", "etiquette": false },
+        { "qui": "lina", "position": [-2.3, 2.2], "action": "marcher", "vers": "palier_gauche", "puis": { "action": "attendre", "regarde": "samy" }, "expression": "choque", "etiquette": false }
+      ],
+      "invites": { "de": 4, "a": 5, "courbe": "saut" }, "hud_label": "ÉTAGE", "invites_style": "flash",
+      "sons": [ { "type": "coeur", "debut": "50%" } ],
+      "cadrages": [
+        { "camera": "plan_large", "cible": "piece", "duree": 1 },
+        { "camera": "zoom_brusque", "cible": "numero", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Elle descendait aussi. Ils se sont croisés au *cinquième*." },
+      "musique": "coupe"
+    },
+    {
+      "id": "plan13", "decor": "palier", "mood": "soir_lampe", "duree_min": 4.8,
+      "personnages": [
+        { "qui": "samy", "position": "palier_droite", "orientation": -90, "action": "attendre", "regarde": "lina", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": "palier_gauche", "orientation": 90, "action": "attendre", "regarde": "samy", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 5, "hud_label": "ÉTAGE",
+      "cadrages": [
+        { "camera": "par_dessus_epaule", "cible": "samy>lina", "duree": 1 },
+        { "camera": "par_dessus_epaule", "cible": "lina>samy", "duree": 1 },
+        { "camera": "plan_large", "cible": "piece", "duree": 1 }
+      ],
+      "voix": { "texte": "Elle a dit salut. Il a dit salut. Comme sur les *cartons*." },
+      "bulles": [
+        { "qui": "lina", "texte": "Salut.", "debut": "0%", "fin": "50%" },
+        { "qui": "samy", "texte": "Salut.", "debut": "45%", "fin": "100%" }
+      ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan13b", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.0,
+      "cite": { "escalier": { "deja": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } },
+      "invites": 5, "hud_label": "ÉTAGE",
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "escalier_b", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Ils sont redescendus ensemble. Lentement. Très *lentement*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan14", "decor": "cite", "mood": "soleil_matin", "duree_min": 5.0,
+      "foule": { "nombre": 6, "zone": "stade", "type": "mixte", "action": "passer", "compteurs": "aucun", "expression": "joyeux" },
+      "personnages": [
+        { "qui": "samy", "position": [0.4, 1.2], "action": "assis", "objet": "banc", "regarde": "lina", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": [-0.4, 1.2], "action": "assis", "objet": "banc", "regarde": "samy", "expression": "joyeux", "etiquette": false },
+        { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "regarde": "camera", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 215,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "banc", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "banc", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Depuis, l'ascenseur est toujours en panne. Ils s'en *fichent*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan15", "type": "carte_question", "duree": 5.0,
+      "decor": "cite", "mood": "soleil_matin", "fond": "plan14",
+      "carte": { "question": "ET TOI, TU AURAIS MONTÉ LES 9 ÉTAGES ?", "appel": "RÉPONDS EN COMMENTAIRE" },
+      "voix": null, "musique": "normal", "fin": { "noir": 0.5 }
+    }
+  ]
+}

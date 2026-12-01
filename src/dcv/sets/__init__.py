@@ -30,6 +30,8 @@ class World:
         self.facade = []
         # animations du décor : fonctions f(t) appelées à chaque image
         self.animations = []
+        # altitude (m) des ancres situées en étage (personnage posé à une fenêtre haute)
+        self.altitudes = {}
 
     def anchor(self, name):
         a = self.anchors.get(name)

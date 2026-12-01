@@ -15,7 +15,7 @@ PRESETS_CAMERA = [
     "orbite_lente", "par_dessus_epaule", "zoom_brusque",
 ]
 DECORS = ["rue", "cuisine", "salle_classe", "chambre_ado", "chambre_cartons", "college_autel",
-          "villa_exterieur", "villa_interieur", "maison_yanis", "chambre_amis", "parc"]
+          "villa_exterieur", "villa_interieur", "maison_yanis", "chambre_amis", "parc", "cite", "palier"]
 ACTIONS = ["marcher", "attendre", "parler", "s_asseoir", "assis", "se_lever", "regarder",
            "dormir", "filmer", "frapper", "rouler", "pousser", "courir",
            "sursauter", "frissonner", "passer", "serrer", "toucher", "poser"]

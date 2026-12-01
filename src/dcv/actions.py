@@ -379,7 +379,7 @@ def head_world(p, rig):
         yaw = p["yaw"]
         L = up + p.get("dz", 0.0)
         return (p["x"] - math.sin(yaw) * L, p["y"] + math.cos(yaw) * L, p.get("root_z", 0.0))
-    return (p["x"], p["y"], rig.leg + p.get("dz", 0.0) + rig.torso + 0.02 + rig.hs / 2)
+    return (p["x"], p["y"], p.get("alt", 0.0) + rig.leg + p.get("dz", 0.0) + rig.torso + 0.02 + rig.hs / 2)
 
 
 def body_world(p, rig):
@@ -387,4 +387,4 @@ def body_world(p, rig):
         yaw = p["yaw"]
         L = rig.leg
         return (p["x"] - math.sin(yaw) * L, p["y"] + math.cos(yaw) * L, p.get("root_z", 0.0))
-    return (p["x"], p["y"], rig.leg * 0.9 + p.get("dz", 0.0) + rig.torso * 0.3)
+    return (p["x"], p["y"], p.get("alt", 0.0) + rig.leg * 0.9 + p.get("dz", 0.0) + rig.torso * 0.3)

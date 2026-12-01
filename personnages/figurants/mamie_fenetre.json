@@ -1,0 +1,6 @@
+// Mamie du 1er étage, toujours à sa fenêtre.
+{ "nom": "Mamie Yasmina", "etiquette": "MAMIE", "gabarit": "age", "taille": 1.58,
+  "couleurs": { "peau": "#c08a64", "cheveux": "#d9d9d9", "haut": "#7b2cbf", "bas": "#3c096c",
+                "chaussures": "#5c4033", "yeux": "#2b1a10" },
+  "coiffure": "queue", "haut": "pull",
+  "accessoires": [ { "type": "lunettes" } ] }

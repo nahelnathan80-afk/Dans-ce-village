@@ -1,0 +1,6 @@
+// L'épicier du bas du bâtiment A.
+{ "nom": "Monsieur Karim", "etiquette": "L'ÉPICIER", "gabarit": "adulte", "taille": 1.74,
+  "couleurs": { "peau": "#b07850", "cheveux": "#3b2a20", "haut": "#ffffff", "bas": "#3a3a3a",
+                "chaussures": "#222222", "yeux": "#2b1a10" },
+  "coiffure": "courte", "haut": "chemise",
+  "accessoires": [ { "type": "tablier", "couleur": "#2a9d8f" }, { "type": "moustache", "couleur": "#3b2a20" } ] }

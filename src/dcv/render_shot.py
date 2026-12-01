@@ -36,7 +36,7 @@ from .faces import draw_face
 from .actions import shash
 
 
-INTERIEURS = {"chambre_ado", "chambre_cartons", "cuisine", "salle_classe", "villa_interieur", "chambre_amis"}
+INTERIEURS = {"chambre_ado", "chambre_cartons", "cuisine", "salle_classe", "villa_interieur", "chambre_amis", "palier"}
 
 
 def log(*a):
@@ -183,7 +183,7 @@ class Shot:
                "villa": self.plan.get("villa"), "nuit": self.mood.get("lamps", 0) > 2,
                "guirlandes": self.mood.get("guirlandes", False), "duree": self.duree,
                "rue": self.plan.get("rue"), "maison": self.plan.get("maison"),
-               "n_frames": self.N, "fps": self.fps, "classe": self.plan.get("classe")}
+               "n_frames": self.N, "fps": self.fps, "classe": self.plan.get("classe"), "cite": self.plan.get("cite")}
         autel = self.plan.get("autel")
         if autel:
             ctx["photo_mat"] = self._photo_material(autel)
@@ -404,7 +404,15 @@ class Shot:
             for n in names:
                 if n.startswith("reflet:"):
                     continue
-                self.poses[n].append(self.actors[n].pose(t, others))
+                q = self.actors[n].pose(t, others)
+                alt = self.actors[n].spec.get("altitude")       # [ep09] personnage en étage
+                if alt is None and isinstance(self.actors[n].spec.get("position"), str):
+                    an = self.world.anchor(self.actors[n].spec["position"])
+                    alt = (getattr(self.world, "altitudes", {}) or {}).get(self.actors[n].spec["position"])
+                if alt:
+                    q["alt"] = float(alt)
+                    q["root_z"] = q.get("root_z", 0.0) + float(alt)
+                self.poses[n].append(q)
         if self.reflet:
             orig, rn = self.reflet
             my = self.world.mirror["y"]
