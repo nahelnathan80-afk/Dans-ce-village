@@ -5,7 +5,7 @@ Usage : python make_double.py IN.png OUT.png [x0 y0 x1 y1]  (zone optionnelle o�
 """
 import sys, cv2, numpy as np
 
-def main(src, dst, box=None):
+def main(src, dst, box=None, tone="grey"):
     im = cv2.imread(src)
     h, w = im.shape[:2]
     hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
@@ -39,10 +39,16 @@ def main(src, dst, box=None):
     gray = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
     g = gray * 0.78 + 18
     grey = np.stack([g * 1.04, g * 1.0, g * 0.96], -1)  # gris cendré légèrement froid (BGR)
+    if tone == "cream":  # pour un autre personnage (ex. la mère) : écharpe crème neutre
+        g2 = gray * 0.55 + 105
+        grey = np.stack([g2 * 0.86, g2 * 0.95, g2 * 1.0], -1)
     out = im.astype(np.float32) * (1 - soft) + grey * soft
     cv2.imwrite(dst, np.clip(out, 0, 255).astype(np.uint8))
     cv2.imwrite(dst.replace(".png", "_mask.png"), (keep * 255))
     print(f"pixels recolorés : {keep.mean()*100:.1f}%")
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3:7] if len(sys.argv) > 3 else None)
+    args = sys.argv[1:]
+    tone = "grey"
+    if "--cream" in args: args.remove("--cream"); tone = "cream"
+    main(args[0], args[1], args[2:6] if len(args) > 2 else None, tone)
