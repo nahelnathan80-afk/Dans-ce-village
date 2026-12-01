@@ -30,6 +30,11 @@ def main(src, dst, box=None):
         if (nk == keep).all(): break
         keep = nk
     keep = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    # 2e passe : dans l'enveloppe de l'écharpe (fermeture large), on désature aussi les taches orangées restantes
+    hull = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    hull = cv2.erode(hull, np.ones((5, 5), np.uint8))
+    resid = hull & ((H >= 5) & (H <= 36) & (S >= 60)).astype(np.uint8)
+    keep = keep | resid
     soft = cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 2.0)[..., None]
     gray = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
     g = gray * 0.78 + 18
