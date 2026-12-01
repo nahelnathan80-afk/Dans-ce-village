@@ -4,3 +4,5 @@ doudous_episode_01/voix_work/voix.wav
 __pycache__/
 *.mp4.part
 doudous_episode_01/test_*.mp4
+etoiles_episode_01/voix_work/voix.wav
+etoiles_episode_01/voix_work/voix_brute.wav
