@@ -255,3 +255,24 @@ README.md                  format du scénario + guide iPad
   - `classe: {"chaise_recule": "x%"}`, avec l'ancre `chaise_premier_rang`
   - sons `neon`, `craie` et `raclement`
 - Leçon : dans `salle_classe`, éviter `contre_plongee` sur le prof derrière son bureau, car l'image sort noire.
+
+---
+
+## 13. Épisode 09 « Neuf étages » (02/12/2026)
+
+- ✅ **Final poussé** (`71fcadd`) : `output/ep09-neuf-etages/ep09-neuf-etages.mp4`, 1080×1920, 79,6 s, 22,4 Mo, -14,2 LUFS.
+  Toute la checklist est OK.
+- Histoire d'amour pudique dans une cité, montrée avec respect et sans clichés.
+- Personnages : Lina (19 ans) et Samy (20 ans), deux jeunes adultes.
+- Voix Piper `fr_FR-upmc-medium`, locuteur 0 (« Jessica »).
+- Rendu final interrompu deux fois (limite des 2 h, puis redémarrage du conteneur) ; il a repris depuis le cache sans perte.
+- Nouveaux éléments réutilisables :
+  - **décor `cite`** :
+    - deux tours A et B face à face ;
+    - fenêtres ouvertes `fenetre_samy` (A, 8e), `fenetre_lina` (B, 9e) et `fenetre_mamie` (A, 1er) ;
+    - cartons tenus aux fenêtres : `"cite": {"carton_samy", "carton_lina"}` ;
+    - cage d'escalier du B : `"cite": {"escalier": {"monte": [t0, t1, étage], "descend": [...], "deja": [...]}}` ;
+    - épicerie, city-stade, banc, panneau « ASCENSEUR EN PANNE ».
+  - **décor `palier`** : 5e étage, escaliers, porte 51, ancres `palier_gauche` et `palier_droite`.
+  - **personnages en étage** : `World.altitudes` place un personnage à l'altitude de son ancre.
+  - **personnages** : `lina`, `samy` ; figurants `mamie_fenetre` et `epicier`.
