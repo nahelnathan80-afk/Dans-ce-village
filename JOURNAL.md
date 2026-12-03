@@ -296,3 +296,23 @@ README.md                  format du scénario + guide iPad
   - `World.vues` : points de vue fixes (caméra, cible, focale) pour une ancre, utiles quand la caméra automatique entrerait dans un bâtiment ;
   - objets tenus : `"objet": "cagette"` ou `"nappe"`.
 - Ménage disque : suppression des caches de rendu des épisodes terminés (environ 48 Go, régénérables).
+
+---
+
+## 15. Épisode 11 « Le dernier carton » (03/12/2026)
+
+- ✅ **Final poussé** (`bf0cd9d`) : `output/ep11-le-dernier-carton/ep11-le-dernier-carton.mp4`, 1080×1920, 79,5 s, 27,6 Mo, -14,2 LUFS.
+  Toute la checklist est OK.
+- Suite des ép. 09 et 10 : Lina part étudier à Marseille. Retournement : Samy est au fond du bus avec un carton.
+- Voix Kokoro `ff_siwis`, vitesse 0.95.
+- Nouveaux éléments réutilisables :
+  - **dans la cité** :
+    - abribus « BUS 9 », toujours présent (ancres `arret_bus` et `abribus`, avec une vue fixe) ;
+    - `"cite": {"bus": {"arrive": [t0, t1], "part": [t0, t1]}}` : bus qui arrive puis repart (ancre et vue `bus`) ;
+    - `"volet_samy": true` : fenêtre de Samy fermée.
+  - **décor `bus`** (intérieur) :
+    - rangées de sièges face caméra, banquette du fond, néons ;
+    - paysage qui défile (`"bus_int": {"vitesse": 6}`) et carton au fond (`"bus_int": {"carton": "..."}`) ;
+    - ancres `siege_lina`, `siege_voisin`, `siege_fond`, `carton_fond` et `fenetre_gauche`.
+  - objets tenus : `"objet": "valise"` ou `"lettre"`.
+  - mamie à la fenêtre : coiffure « courte » et pas de `regarde: camera`, sinon le visage est caché.
