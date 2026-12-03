@@ -276,3 +276,23 @@ README.md                  format du scénario + guide iPad
   - **décor `palier`** : 5e étage, escaliers, porte 51, ancres `palier_gauche` et `palier_droite`.
   - **personnages en étage** : `World.altitudes` place un personnage à l'altitude de son ancre.
   - **personnages** : `lina`, `samy` ; figurants `mamie_fenetre` et `epicier`.
+
+---
+
+## 14. Épisode 10 « Le cœur du B » (03/12/2026)
+
+- ✅ **Final poussé** (`5f1af19`) : `output/ep10-le-coeur-du-b/ep10-le-coeur-du-b.mp4`, 1080×1920, 76,3 s, 27,6 Mo, -14,2 LUFS.
+  Toute la checklist est OK.
+- Suite de l'ép. 09 : premier rendez-vous de Samy et Lina sur le toit, avec l'aide de tout le quartier.
+- **Nouvelle voix gratuite : Kokoro-82M**.
+  - modèle ONNX dans `.models/kokoro`, voix `ff_siwis`, paquet `kokoro-onnx`, installation par `setup.sh` ;
+  - plus fluide que Piper ;
+  - dans le scénario : `"voix_off": {"moteur": "kokoro", "voix": "ff_siwis", "vitesse_kokoro": 0.95}`.
+- Nouveaux éléments réutilisables :
+  - `cite.fenetres_b` : `{"etat": "coeur"}` ou `{"eteint": "x%", "allume": [t0, t1]}` (cœur rose qui s'allume fenêtre par fenêtre) ;
+  - `cite.toit: true` : toit-terrasse du A avec guirlandes, nappe et coussins ;
+    - ancres `toit_samy`, `toit_lina`, `porte_toit` et `pique_nique` ;
+    - sièges de type `coussin` ;
+  - `World.vues` : points de vue fixes (caméra, cible, focale) pour une ancre, utiles quand la caméra automatique entrerait dans un bâtiment ;
+  - objets tenus : `"objet": "cagette"` ou `"nappe"`.
+- Ménage disque : suppression des caches de rendu des épisodes terminés (environ 48 Go, régénérables).
