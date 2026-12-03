@@ -1,0 +1,32 @@
+Épisode ep11-le-dernier-carton — mode final — 2026-12-03 20:08:06
+Durée : 79.5 s — fichier : output/ep11-le-dernier-carton/ep11-le-dernier-carton.mp4 (27.6 Mo) — son : -14.2 LUFS
+
+Plan     durée  cadrages  état      temps (dont rendu Blender)
+plan01    5.07s     3      cache     0 s (6 min 42 s)
+plan02    4.13s     3      cache     0 s (6 min 26 s)
+plan03    4.73s     3      cache     0 s (7 min 24 s)
+plan04    5.13s     3      cache     0 s (9 min 22 s)
+plan05    3.40s     2      cache     0 s (5 min 42 s)
+plan05b   5.33s     3      cache     0 s (9 min 10 s)
+plan06    4.03s     3      cache     0 s (7 min 00 s)
+plan07    3.47s     2      cache     0 s (5 min 41 s)
+plan08    2.93s     2      cache     0 s (3 min 58 s)
+plan09    4.40s     3      cache     0 s (5 min 54 s)
+plan10    4.50s     3      cache     0 s (8 min 00 s)
+plan10b   4.60s     3      cache     0 s (7 min 52 s)
+plan11    4.03s     3      cache     0 s (7 min 07 s)
+plan12    5.03s     3      reprise   4 min 40 s (4 min 02 s)
+plan13    4.00s     3      rendu     7 min 33 s (7 min 04 s)
+plan13b   4.60s     3      rendu     8 min 33 s (7 min 59 s)
+plan14    4.60s     3      rendu     7 min 52 s (7 min 18 s)
+plan15    5.00s     0      carte     11 s (0 s)
+
+Temps total : 30 min 17 s
+
+Checklist :
+  [OK] 1re phrase commence par « Dans cette ville, »
+  [OK] Aucune phrase de plus de 12 mots — max 12 mots : « À trois heures du matin, il regardait encore la fenêtre d'en face. »
+  [OK] Un cadrage change au moins toutes les 2 s — cadrage le plus long : 1.78 s
+  [OK] Jamais de silence total (niveau mini -54 dBFS)
+  [i] Timing des sous-titres : whisper.cpp
+  [i] Voix : mp3 fourni
