@@ -1,0 +1,31 @@
+Épisode ep10-le-coeur-du-b — mode final — 2026-12-03 09:55:28
+Durée : 76.3 s — fichier : output/ep10-le-coeur-du-b/ep10-le-coeur-du-b.mp4 (27.6 Mo) — son : -14.2 LUFS
+
+Plan     durée  cadrages  état      temps (dont rendu Blender)
+plan01    4.77s     3      cache     0 s (9 min 13 s)
+plan02    5.50s     3      cache     0 s (13 min 30 s)
+plan03    4.20s     3      cache     0 s (8 min 48 s)
+plan03b   4.10s     3      cache     0 s (9 min 39 s)
+plan04    4.13s     3      cache     0 s (9 min 48 s)
+plan05    4.10s     3      cache     0 s (10 min 08 s)
+plan06    5.23s     3      cache     0 s (11 min 53 s)
+plan07    4.40s     3      cache     0 s (11 min 01 s)
+plan08    4.20s     3      reprise   10 min 04 s (9 min 08 s)
+plan09    4.20s     3      rendu     12 min 26 s (11 min 27 s)
+plan09b   4.50s     3      rendu     13 min 26 s (12 min 28 s)
+plan10    4.33s     3      rendu     14 min 16 s (12 min 34 s)
+plan11    5.00s     4      rendu     9 min 51 s (9 min 01 s)
+plan12    3.90s     2      rendu     9 min 10 s (8 min 28 s)
+plan12b   4.63s     3      rendu     10 min 43 s (9 min 59 s)
+plan13    3.60s     2      rendu     8 min 38 s (8 min 04 s)
+plan14    5.00s     0      carte     15 s (0 s)
+
+Temps total : 90 min 36 s
+
+Checklist :
+  [OK] 1re phrase commence par « Dans cette ville, »
+  [OK] Aucune phrase de plus de 12 mots — max 12 mots : « Dans cette ville, un soir, tout un immeuble a dessiné un cœur. »
+  [OK] Un cadrage change au moins toutes les 2 s — cadrage le plus long : 1.95 s
+  [OK] Jamais de silence total (niveau mini -55 dBFS)
+  [i] Timing des sous-titres : whisper.cpp
+  [i] Voix : mp3 fourni
