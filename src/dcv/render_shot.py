@@ -101,6 +101,17 @@ def _carried_object(rig, objet, name):
         S.box(f"{name}_dd_tete", (0.14, 0.12, 0.12), (0, 0, 0.08), "#c68b59", parent=e, origin="bottom", bevel=0.04)
         for sx in (-0.06, 0.06):
             S.box(f"{name}_dd_oreille", (0.05, 0.04, 0.05), (sx, 0, 0.19), "#8d5a3b", parent=e, origin="bottom", bevel=0.015)
+    elif objet in ("cagette", "nappe"):
+        # [ep10] tenu à deux mains devant le ventre
+        e = S.empty(f"{name}_{objet}", (0, -rig.td / 2 - 0.2, rig.torso * 0.45), rig.hips)
+        if objet == "cagette":
+            S.box(f"{name}_cag", (0.42, 0.3, 0.16), (0, 0, 0), "#c68b59", parent=e, origin="bottom", bevel=0.02)
+            for k in range(6):
+                S.box(f"{name}_fraise", (0.1, 0.1, 0.08), (-0.14 + (k % 3) * 0.14, -0.06 + (k // 3) * 0.12, 0.14),
+                      "#e63946", parent=e, origin="bottom", bevel=0.03)
+        else:
+            S.box(f"{name}_nap", (0.4, 0.26, 0.14), (0, 0, 0), "#ffadad", parent=e, origin="bottom", bevel=0.02)
+            S.box(f"{name}_nap_c", (0.41, 0.27, 0.03), (0, 0, 0.06), "#ffffff", parent=e, origin="bottom", bevel=0.0)
     elif objet == "canape_dos":
         e = S.empty(f"{name}_canape", (0, rig.td / 2 + 0.25, rig.torso + 0.25), rig.hips)
         e.rotation_euler = (-0.35, 0, 0)
@@ -484,6 +495,11 @@ class Shot:
                 head = lambda t: (fi(t)["x"], fi(t)["y"], rig.counter_z + fi(t)["dz"] - 0.05)
                 cw = rig.counter.dimensions.x if rig.counter is not None else 0.66
                 return C.Subject("compteur", head, head, lambda t: fi(t)["yaw"], cw)
+        vue = (getattr(self.world, "vues", {}) or {}).get(cible)
+        if vue:                                   # [ep10] point de vue fixe défini par le décor
+            sb = C.Subject("decor", lambda t, v=vue: v[1], lambda t, v=vue: v[1], lambda t: 0.0, 6.0)
+            sb.overview = vue
+            return sb
         n = cible
         if n.startswith("reflet:") and n not in self.poses:
             n = n.split(":", 1)[1]

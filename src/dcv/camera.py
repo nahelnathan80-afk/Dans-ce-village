@@ -68,7 +68,7 @@ def preset(name, subj: Subject, u, t, world, pair=None):
         a = min(1.0, tt / 0.22)
         e = 1 - (1 - a) ** 3
         if k == "decor":
-            (cl, tg, lens) = world.overview
+            (cl, tg, lens) = getattr(subj, "overview", None) or world.overview
             s = 0.15 + 0.45 * e + 0.05 * u
             return (cl[0] + (tg[0] - cl[0]) * s, cl[1] + (tg[1] - cl[1]) * s, cl[2] + (tg[2] - cl[2]) * s * 0.6), tg, lens, -0.03
         if k == "perso":
@@ -94,7 +94,7 @@ def preset(name, subj: Subject, u, t, world, pair=None):
         loc = (H[0] + d[0] * 1.35 + side[0] * 0.55, H[1] + d[1] * 1.35 + side[1] * 0.55, H[2] + 0.18)
         return loc, T, 30, -0.04
     if k == "decor":
-        (cl, tg, lens) = world.overview
+        (cl, tg, lens) = getattr(subj, "overview", None) or world.overview
         if name == "plongee":
             return (cl[0], cl[1] + 1.0, cl[2] + 2.2), tg, lens, 0.0
         if name == "panoramique":

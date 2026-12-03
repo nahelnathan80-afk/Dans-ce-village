@@ -32,6 +32,8 @@ class World:
         self.animations = []
         # altitude (m) des ancres situées en étage (personnage posé à une fenêtre haute)
         self.altitudes = {}
+        # points de vue fixes {ancre: (position caméra, point visé, focale)} (plans « décor »)
+        self.vues = {}
 
     def anchor(self, name):
         a = self.anchors.get(name)

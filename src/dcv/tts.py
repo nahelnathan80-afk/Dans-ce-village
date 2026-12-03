@@ -76,6 +76,32 @@ def piper_tts(texte: str, out_mp3: Path, modele="fr_FR-tom-medium", locuteur=Non
         return False
 
 
+_KOKORO = {}
+
+
+def kokoro_tts(texte: str, out_mp3: Path, voix="ff_siwis", vitesse=1.0) -> bool:
+    """Kokoro-82M (ONNX, local). Modèle et voix dans .models/kokoro (setup.sh)."""
+    d = config.MODELS / "kokoro"
+    if not (d / "model.onnx").exists():
+        return False
+    try:
+        import numpy as np
+        from kokoro_onnx import Kokoro
+    except ImportError:
+        return False
+    npz = d / "voices.npz"
+    if not npz.exists():
+        vs = {p.stem: np.fromfile(p, dtype=np.float32).reshape(-1, 1, 256) for p in d.glob("*.bin")}
+        np.savez(npz, **vs)
+    if "k" not in _KOKORO:
+        _KOKORO["k"] = Kokoro(str(d / "model.onnx"), str(npz))
+    a, sr = _KOKORO["k"].create(texte, voice=voix, speed=vitesse, lang="fr-fr")
+    a = (np.clip(a, -1, 1) * 32767).astype(np.int16)
+    _run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
+          "-ar", "44100", "-b:a", "192k", str(out_mp3)], input=a.tobytes())
+    return True
+
+
 def espeak_tts(texte: str, out_mp3: Path) -> bool:
     if not shutil.which("espeak-ng"):
         return False
@@ -116,6 +142,11 @@ def _ensure_voice(sc: dict, plan: dict, idx: int) -> tuple[Path | None, str]:
         return real, "mp3 fourni"
     texte = plain_text(v["texte"])
     vo = sc.get("voix_off") or {}
+    if vo.get("moteur") == "kokoro":
+        # [ep10] Kokoro (gratuit, local, plus fluide) : écrit dans voix/ (versionnée)
+        real.parent.mkdir(parents=True, exist_ok=True)
+        if kokoro_tts(texte, real, vo.get("voix", "ff_siwis"), float(vo.get("vitesse_kokoro", 1.0))):
+            return real, f"Kokoro {vo.get('voix', 'ff_siwis')}"
     if vo.get("moteur") == "piper":
         # [ep07] voix Piper choisie : écrite directement dans voix/ (versionnée)
         real.parent.mkdir(parents=True, exist_ok=True)

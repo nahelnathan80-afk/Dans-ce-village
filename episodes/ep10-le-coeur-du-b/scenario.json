@@ -1,0 +1,244 @@
+// Épisode 10 — « Le cœur du B » — suite de « Neuf étages ». Romance pudique,
+// quartier solidaire et chaleureux. Lina (19 ans) et Samy (20 ans).
+// [NOUVEAU] = élément réutilisable ajouté.
+{
+  "titre": "Le cœur du B",
+  "casting": ["samy", "lina"],
+  // [NOUVEAU] voix Kokoro (gratuite, locale, fluide)
+  "voix_off": { "moteur": "kokoro", "voix": "ff_siwis", "vitesse_kokoro": 0.95 },
+  "pause_apres_voix": 1.15,
+  "musique_theme": "par_defaut",
+
+  "compteur_haut": { "label": "BUDGET (€)", "format": "nombre" },
+
+  "plans": [
+    {
+      "id": "plan01", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.0,
+      "cite": { "fenetres_b": { "etat": "coeur" } },                       // [NOUVEAU] motif de fenêtres
+      "invites": 3,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "coeur_b", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Dans cette ville, un soir, tout un immeuble a dessiné un *cœur*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan02", "decor": "cite", "mood": "soleil_matin",
+      "transition": "rembobinage",
+      "foule": { "nombre": 5, "zone": "stade", "type": "mixte", "action": "passer", "compteurs": "aucun", "expression": "joyeux" },
+      "personnages": [ { "qui": "samy", "position": [0.4, 1.2], "action": "assis", "objet": "banc", "regarde": "camera", "expression": "pensif" } ],
+      "invites": 3,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "banc", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "tour_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Tout a commencé quand Samy a voulu inviter Lina. Un vrai *rendez-vous*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan03", "decor": "cite", "mood": "soleil_matin",
+      "personnages": [ { "qui": "samy", "position": [0.4, 1.2], "action": "assis", "objet": "banc", "regarde": "camera", "expression": "triste", "etiquette": false } ],
+      "invites": 3, "invites_style": "flash",
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "compteur_haut", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "Problème : il avait trois euros. Et un ticket de *bus*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan03b", "decor": "cite", "mood": "soleil_matin",
+      "personnages": [ { "qui": "samy", "position": [0.4, 1.2], "action": "assis", "objet": "banc", "regarde": "camera", "expression": "fatigue", "etiquette": false } ],
+      "invites": 3,
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "samy", "duree": 1 },
+        { "camera": "plan_large", "cible": "banc", "duree": 1 }
+      ],
+      "voix": { "texte": "Pas de quoi payer un restau. Même pas un *kebab*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan04", "decor": "cite", "mood": "soleil_matin",
+      "personnages": [
+        { "qui": "epicier", "position": "devant_epicerie", "action": "attendre", "regarde": "samy", "objet": "cagette", "expression": "joyeux", "etiquette": true },
+        { "qui": "samy", "position": [-2.6, 6.4], "orientation": 200, "action": "attendre", "regarde": "epicier", "expression": "choque", "etiquette": false }
+      ],
+      "invites": 0, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "epicerie", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "epicier", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "Monsieur Karim, l'épicier, lui a donné des *fraises*." },
+      "bulles": [ { "qui": "epicier", "texte": "Cadeau, champion.", "debut": "40%", "fin": "100%" } ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan05", "decor": "cite", "mood": "soleil_matin",
+      "personnages": [ { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "regarde": "camera", "objet": "nappe", "expression": "joyeux", "etiquette": true } ],
+      "invites": { "de": 1, "a": 2, "courbe": "saut" }, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "tour_a", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "mamie_fenetre", "duree": 1 }
+      ],
+      "voix": { "texte": "Mamie Yasmina lui a prêté sa plus belle *nappe*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan06", "decor": "cite", "mood": "soleil_matin",
+      "foule": { "nombre": 7, "zone": "stade", "type": "colonie", "action": "attendre", "compteurs": "aucun", "expression": "joyeux" },
+      "invites": { "de": 2, "a": 3, "courbe": "saut" }, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "plan_large", "cible": "city_stade", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "city_stade", "duree": 1 }
+      ],
+      "voix": { "texte": "Et les petits du city-stade ont juré de garder le *secret*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan07", "decor": "cite", "mood": "nuit_festive",
+      "cite": { "toit": true },                                             // [NOUVEAU] toit-terrasse du A
+      "personnages": [ { "qui": "samy", "position": "toit_samy", "action": "attendre", "regarde": "camera", "expression": "pensif", "etiquette": false } ],
+      "invites": 3, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "plan_large", "cible": "toit", "duree": 1 },
+        { "camera": "gros_plan_objet", "cible": "pique_nique", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "Ce soir-là, il a donné rendez-vous à Lina… sur le *toit*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan08", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.2,
+      "cite": { "toit": true },
+      "personnages": [
+        { "qui": "lina", "position": "porte_toit", "action": "marcher", "vers": [-6.8, 9.6], "altitude": 28.9, "expression": "choque", "puis": { "action": "attendre", "regarde": "samy" } },
+        { "qui": "samy", "position": "toit_samy", "action": "attendre", "regarde": "lina", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 3, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "plan_large", "cible": "toit", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Elle est montée. Elle a vu les guirlandes. Elle a *souri*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan09", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.2,
+      "cite": { "toit": true },
+      "personnages": [
+        { "qui": "samy", "position": "toit_samy", "action": "assis", "objet": "coussin", "regarde": "lina", "expression": "pensif", "etiquette": false },
+        { "qui": "lina", "position": "toit_lina", "action": "assis", "objet": "coussin", "regarde": "samy", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 3, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 },
+        { "camera": "plan_large", "cible": "toit", "duree": 1 }
+      ],
+      "voix": { "texte": "Il s'est excusé. Elle a dit que c'était *parfait*." },
+      "bulles": [
+        { "qui": "samy", "texte": "C'est pas grand-chose…", "debut": "0%", "fin": "50%" },
+        { "qui": "lina", "texte": "C'est parfait.", "debut": "50%", "fin": "100%" }
+      ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan09b", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.8,
+      "cite": { "toit": true },
+      "personnages": [
+        { "qui": "samy", "position": "toit_samy", "action": "assis", "objet": "coussin", "regarde": "lina", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": "toit_lina", "action": "assis", "objet": "coussin", "regarde": "samy", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 3, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "plan_large", "cible": "toit", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "Ils ont mangé les fraises. Ils ont parlé de tout. Et de *rien*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan10", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.0,
+      "cite": { "toit": true, "fenetres_b": { "eteint": "35%", "allume": ["200%", "200%"] } },
+      "personnages": [
+        { "qui": "samy", "position": "toit_samy", "action": "assis", "objet": "coussin", "regarde": "coeur_b", "expression": "neutre", "etiquette": false },
+        { "qui": "lina", "position": "toit_lina", "action": "assis", "objet": "coussin", "regarde": "coeur_b", "expression": "interrogatif", "etiquette": false }
+      ],
+      "invites": 3, "hud_label": "COUPS DE MAIN",
+      "sons": [ { "type": "extinction", "debut": "35%" } ],
+      "cadrages": [
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Et là, en face… les fenêtres du B se sont *éteintes*." },
+      "musique": "coupe"
+    },
+    {
+      "id": "plan11", "decor": "cite", "mood": "nuit_festive", "duree_min": 5.0,
+      "cite": { "toit": true, "fenetres_b": { "eteint": "0%", "allume": ["5%", "85%"] } },
+      "invites": 3, "hud_label": "COUPS DE MAIN",
+      "sons": [ { "type": "coeur", "debut": "20%" } ],
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "coeur_b", "duree": 1.4 },
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Puis elles se sont rallumées. Une par une. En *cœur*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan12", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.8,
+      "cite": { "toit": true, "fenetres_b": { "etat": "coeur" } },
+      "personnages": [
+        { "qui": "samy", "position": "toit_samy", "action": "assis", "objet": "coussin", "regarde": "lina", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": "toit_lina", "action": "assis", "objet": "coussin", "regarde": "samy", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": { "de": 3, "a": 120, "courbe": "emballe" }, "hud_label": "COUPS DE MAIN", "invites_style": "flash",
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 },
+        { "camera": "plan_large", "cible": "toit", "duree": 1 }
+      ],
+      "voix": { "texte": "Tout le quartier avait participé. Juste pour *eux*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan12b", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.8,
+      "cite": { "toit": true, "fenetres_b": { "etat": "coeur" } },
+      "personnages": [
+        { "qui": "samy", "position": "toit_samy", "action": "assis", "objet": "coussin", "regarde": "lina", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": "toit_lina", "action": "assis", "objet": "coussin", "regarde": "samy", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 120, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 },
+        { "camera": "plan_large", "cible": "toit", "duree": 1 }
+      ],
+      "voix": { "texte": "Lina a regardé Samy. Et elle lui a pris la *main*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan13", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.6,
+      "cite": { "fenetres_b": { "etat": "coeur" } },
+      "personnages": [ { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "regarde": "camera", "expression": "joyeux", "etiquette": false } ],
+      "invites": 120, "hud_label": "COUPS DE MAIN",
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "mamie_fenetre", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "mamie_fenetre", "duree": 1 }
+      ],
+      "voix": { "texte": "L'idée de qui ? Je te laisse *deviner*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan14", "type": "carte_question", "duree": 5.0,
+      "decor": "cite", "mood": "nuit_festive", "fond": "plan12",
+      "carte": { "question": "ET TOI, TU FERAIS QUOI POUR UN PREMIER RENDEZ-VOUS ?", "appel": "RÉPONDS EN COMMENTAIRE" },
+      "voix": null, "musique": "normal", "fin": { "noir": 0.5 }
+    }
+  ]
+}

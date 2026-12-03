@@ -61,6 +61,13 @@ for PV in tom/medium/fr_FR-tom-medium upmc/medium/fr_FR-upmc-medium siwis/medium
   fi
 done
 
+# Voix Kokoro (plus fluide, gratuite) : modèle ONNX + voix française
+"$VENV/bin/python" -m pip install -q kokoro-onnx
+KK="$MODELS/kokoro"; mkdir -p "$KK"
+KH="$HF/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main"
+[ -f "$KK/model.onnx" ] || { say "Voix Kokoro"; curl -fsSL -o "$KK/model.onnx" "$KH/onnx/model.onnx"; }
+[ -f "$KK/ff_siwis.bin" ] || curl -fsSL -o "$KK/ff_siwis.bin" "$KH/voices/ff_siwis.bin"
+
 # --- 4. Modèle whisper.cpp (timing des mots) ---------------------------------
 if [ ! -f "$MODELS/ggml-base.bin" ]; then
   say "Modèle whisper.cpp ggml-base"
