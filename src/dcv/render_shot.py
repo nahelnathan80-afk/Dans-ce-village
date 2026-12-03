@@ -36,7 +36,7 @@ from .faces import draw_face
 from .actions import shash
 
 
-INTERIEURS = {"chambre_ado", "chambre_cartons", "cuisine", "salle_classe", "villa_interieur", "chambre_amis", "palier"}
+INTERIEURS = {"chambre_ado", "chambre_cartons", "cuisine", "salle_classe", "villa_interieur", "chambre_amis", "palier", "bus"}
 
 
 def log(*a):
@@ -101,6 +101,17 @@ def _carried_object(rig, objet, name):
         S.box(f"{name}_dd_tete", (0.14, 0.12, 0.12), (0, 0, 0.08), "#c68b59", parent=e, origin="bottom", bevel=0.04)
         for sx in (-0.06, 0.06):
             S.box(f"{name}_dd_oreille", (0.05, 0.04, 0.05), (sx, 0, 0.19), "#8d5a3b", parent=e, origin="bottom", bevel=0.015)
+    elif objet == "valise":
+        # [ep11] valise tenue à la main droite
+        e = S.empty(f"{name}_valise", (0, 0, -rig.arm - 0.02), rig.arms[1])
+        S.box(f"{name}_val", (0.18, 0.5, 0.62), (0, 0, -0.66), "#3a86ff", parent=e, origin="bottom", bevel=0.03)
+        S.box(f"{name}_val_poignee", (0.04, 0.16, 0.06), (0, 0, -0.06), "#1d3557", parent=e, origin="bottom", bevel=0.01)
+        for zz in (-0.5, -0.25):
+            S.box(f"{name}_val_bande", (0.19, 0.51, 0.04), (0, 0, zz), "#ffbe0b", parent=e, origin="bottom", bevel=0)
+    elif objet == "lettre":
+        e = S.empty(f"{name}_lettre", (0, -0.1, -rig.arm - 0.02), rig.arms[1])
+        S.box(f"{name}_let", (0.24, 0.01, 0.17), (0, -0.02, -0.08), "#ffffff", parent=e, origin="bottom", bevel=0.0)
+        S.box(f"{name}_let_logo", (0.06, 0.012, 0.04), (-0.06, -0.025, 0.02), "#e63946", parent=e, origin="bottom", bevel=0.0)
     elif objet in ("cagette", "nappe"):
         # [ep10] tenu à deux mains devant le ventre
         e = S.empty(f"{name}_{objet}", (0, -rig.td / 2 - 0.2, rig.torso * 0.45), rig.hips)
@@ -194,7 +205,7 @@ class Shot:
                "villa": self.plan.get("villa"), "nuit": self.mood.get("lamps", 0) > 2,
                "guirlandes": self.mood.get("guirlandes", False), "duree": self.duree,
                "rue": self.plan.get("rue"), "maison": self.plan.get("maison"),
-               "n_frames": self.N, "fps": self.fps, "classe": self.plan.get("classe"), "cite": self.plan.get("cite")}
+               "n_frames": self.N, "fps": self.fps, "classe": self.plan.get("classe"), "cite": self.plan.get("cite"), "bus_int": self.plan.get("bus_int")}
         autel = self.plan.get("autel")
         if autel:
             ctx["photo_mat"] = self._photo_material(autel)

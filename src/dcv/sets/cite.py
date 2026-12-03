@@ -119,6 +119,55 @@ def _motif_b(ctx, w, motif, nuit):
     w.vues["coeur_b"] = ((-4.3, 9.1, 21.0), (BX, 9.1, 21.6), 17)
 
 
+def _arret_bus(ctx, w, bus):
+    """[ep11] Abribus devant le B + bus (optionnel) qui arrive puis repart.
+    "cite": {"bus": {"arrive": ["0%", "30%"], "part": ["75%", "100%"]}} ou {"etat": "arret"}."""
+    S.box("abri_toit", (1.0, 2.4, 0.08), (3.75, 4.6, 2.3), "#2b2d42", origin="bottom", bevel=0.01)
+    S.box("abri_fond", (0.06, 2.4, 2.3), (4.25, 4.6, 0), mat=S.material("#bde0fe", 0.1, emit=0.2), origin="bottom", bevel=0)
+    S.box("abri_banc", (0.4, 1.6, 0.06), (4.0, 4.6, 0.45), "#adb5bd", origin="bottom", bevel=0.01)
+    S.box("abri_poteau", (0.08, 0.08, 2.6), (3.3, 3.2, 0), "#2b2d42", origin="bottom", bevel=0)
+    P.text_panel(ctx, "abri_panneau", "panneau", "BUS 9", (3.3, 3.16, 2.25), 0.5)
+    w.add_anchor("arret_bus", 3.6, 4.4, 0.0, -math.pi / 2, 0.5)
+    w.add_anchor("abribus", 3.8, 4.6, 1.3, -math.pi / 2, 2.6)
+    w.vues["abribus"] = ((-2.2, -4.5, 2.0), (1.6, 7.0, 1.6), 24)
+    if not bus:
+        return
+    import bpy
+    from ..scenario import parse_time
+    D = float(ctx.get("duree", 5.0))
+    e = S.empty("bus_piv", (1.4, 30.0, 0.0))
+    S.box("bus_caisse", (2.4, 9.0, 2.6), (0, 0, 0.35), "#06d6a0", parent=e, origin="bottom", bevel=0.12)
+    S.box("bus_bande", (2.42, 9.02, 0.3), (0, 0, 1.0), "#ffffff", parent=e, origin="bottom", bevel=0.02)
+    for sx in (-1, 1):
+        S.box("bus_vitres", (0.05, 7.6, 0.9), (sx * 1.21, 0.4, 1.5), mat=S.material("#cde7ff", 0.1, emit=0.6), parent=e, origin="bottom", bevel=0)
+    S.box("bus_pare_brise", (2.1, 0.05, 1.2), (0, -4.51, 1.4), mat=S.material("#cde7ff", 0.1, emit=0.6), parent=e, origin="bottom", bevel=0)
+    S.box("bus_girouette", (1.6, 0.06, 0.3), (0, -4.52, 2.62), mat=S.material("#ffbe0b", 0.3, emit=2.0), parent=e, origin="bottom", bevel=0)
+    for (sx, sy) in ((-1.15, -3.0), (1.15, -3.0), (-1.15, 3.0), (1.15, 3.0)):
+        S.box("bus_roue", (0.3, 0.8, 0.8), (sx, sy, 0.0), "#222222", parent=e, origin="bottom", bevel=0.1)
+    st = bus.get("etat")
+    a0, a1 = [parse_time(v, D, 0.0) for v in bus.get("arrive", ["0%", "0%"])]
+    p0, p1 = [parse_time(v, D, D * 2) for v in bus.get("part", ["300%", "300%"])]
+    Y_STOP, Y_FAR = 7.0, 40.0
+
+    def _bus(t, e=e):
+        if st == "arret":
+            y = Y_STOP
+        elif t < a0:
+            y = Y_FAR
+        elif t < a1:
+            u = (t - a0) / max(0.1, a1 - a0)
+            y = Y_FAR + (Y_STOP - Y_FAR) * (1 - (1 - u) ** 2)
+        elif t < p0:
+            y = Y_STOP
+        else:
+            u = min(1.0, (t - p0) / max(0.1, p1 - p0))
+            y = Y_STOP - 30.0 * u * u
+        e.location.y = y
+    w.animations.append(_bus)
+    w.add_anchor("bus", 1.4, Y_STOP, 1.6, -math.pi / 2, 4.5)
+    w.vues["bus"] = ((-2.2, -4.5, 2.0), (1.6, 7.0, 1.6), 24)
+
+
 TOIT = NF * FH + 0.3
 
 
@@ -186,6 +235,11 @@ def build(ctx):
         _motif_b(ctx, w, motif, nuit)
     if cfg.get("toit"):
         _toit(ctx, w)
+    if cfg.get("volet_samy"):           # [ep11] fenêtre de Samy fermée (volet baissé)
+        S.box("volet_samy", (0.08, 1.75, 1.6), (AX + 0.05, 7.5, 8 * FH + 0.7), "#6c757d", origin="bottom", bevel=0.01)
+        for k in range(8):
+            S.box("volet_lame", (0.09, 1.76, 0.03), (AX + 0.06, 7.5, 8 * FH + 0.8 + k * 0.19), "#495057", origin="bottom", bevel=0)
+    _arret_bus(ctx, w, cfg.get("bus"))
     # pignons côté caméra (y = Y0) : grand numéro + cage d'escalier du B
     P.text_panel(ctx, "lettre_A", "panneau", "A", (-8.0, Y0 - 0.02, 5.5), 1.6)
     P.text_panel(ctx, "lettre_B", "panneau", "B", (9.6, Y0 - 0.02, 5.5), 1.6)
