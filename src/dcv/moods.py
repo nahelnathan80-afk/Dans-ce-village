@@ -52,6 +52,13 @@ MOODS = {
     "nuit_chambre": dict(sky=(0.06, 0.08, 0.2), sky_e=0.8, sun=(0.55, 0.65, 1.0), sun_e=1.6, elev=30, azim=-20,
                          fill=(0.5, 0.6, 1.0), fill_e=220, lamps=0.0, window="#1b2a5a", interior=True,
                          grade=(0.92, 0.97, 1.1), sat=1.05, expo=-0.35),
+    # --- épisode 12 « La mer » (réutilisables) ---
+    "aube_mer": dict(sky=(1.0, 0.64, 0.56), sky_e=0.95, sun=(1.0, 0.72, 0.48), sun_e=3.2, elev=9, azim=180,
+                     fill=(1.0, 0.82, 0.7), fill_e=260, lamps=0.0, window="#ffd6a5",
+                     grade=(1.05, 0.99, 0.95), sat=1.12, expo=-0.1),
+    "nuit_boulangerie": dict(sky=(0.08, 0.1, 0.25), sky_e=0.8, sun=(1.0, 0.75, 0.5), sun_e=1.8, elev=30, azim=-25,
+                             fill=(1.0, 0.8, 0.6), fill_e=280, lamps=0.0, window="#1b2a5a", interior=True,
+                             grade=(1.06, 0.99, 0.93), sat=1.08, expo=-0.15),
     # --- épisode 04 « Villa Kado » (réutilisables) ---
     "apres_midi_soleil": dict(sky=(0.36, 0.66, 1.0), sky_e=1.15, sun=(1.0, 0.92, 0.75), sun_e=4.6, elev=45, azim=-30,
                               fill=(0.75, 0.88, 1.0), fill_e=160, lamps=0.0, window="#bfe6ff",

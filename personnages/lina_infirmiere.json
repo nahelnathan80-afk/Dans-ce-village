@@ -1,0 +1,6 @@
+// Lina en élève infirmière : blouse bleu clair, foulard jaune.
+{ "nom": "Lina", "etiquette": "LINA", "gabarit": "adulte", "taille": 1.64,
+  "couleurs": { "peau": "#b9825c", "cheveux": "#1d120c", "haut": "#a2d2ff", "bas": "#a2d2ff",
+                "chaussures": "#f2f2f2", "yeux": "#2b1a10" },
+  "coiffure": "queue", "haut": "chemise",
+  "accessoires": [ { "type": "echarpe", "couleur": "#ffd166" } ] }

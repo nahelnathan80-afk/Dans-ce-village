@@ -1,0 +1,241 @@
+// Épisode 12 — « La mer » — suite de « Le dernier carton ». Samy et Lina à Marseille.
+// Romance pudique et lumineuse, jeunes adultes (19 et 20 ans).
+// [NOUVEAU] = élément réutilisable ajouté.
+{
+  "titre": "La mer",
+  "casting": ["samy", "lina"],
+  "voix_off": { "moteur": "kokoro", "voix": "ff_siwis", "vitesse_kokoro": 0.95 },
+  "pause_apres_voix": 1.3,
+  "musique_theme": "par_defaut",
+
+  "compteur_haut": { "label": "JOURS SANS SE VOIR", "format": "nombre" },
+
+  "plans": [
+    {
+      "id": "plan01", "decor": "mer", "mood": "aube_mer", "duree_min": 4.2,          // [NOUVEAU] décor + ambiance
+      "personnages": [
+        { "qui": "samy", "position": "bout_jetee_d", "orientation": 180, "action": "attendre", "expression": "joyeux" },
+        { "qui": "lina", "position": "bout_jetee_g", "orientation": 180, "action": "attendre", "expression": "joyeux" }
+      ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "soleil", "duree": 1 },
+        { "camera": "plan_large", "cible": "de_dos", "duree": 1 },
+        { "camera": "plan_large", "cible": "port", "duree": 1 }
+      ],
+      "voix": { "texte": "Dans cette ville, Samy a vu la mer pour la première fois. À vingt *ans*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan02", "decor": "boulangerie", "mood": "nuit_boulangerie",                  // [NOUVEAU] décor
+      "transition": "rembobinage",
+      "personnages": [ { "qui": "samy_boulanger", "position": "devant_plan", "action": "toucher", "cible": "plan_travail", "expression": "fatigue", "etiquette": false } ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "piece", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "four", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy_boulanger", "duree": 1 }
+      ],
+      "voix": { "texte": "Trois semaines plus tôt. Boulangerie, quatre heures du *matin*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan03", "decor": "chambre_ado", "mood": "soir_lampe",
+      "personnages": [ { "qui": "lina", "position": "lit", "action": "assis", "objet": "lit", "regarde": "camera", "expression": "fatigue", "etiquette": false } ],
+      "invites": { "de": 0, "a": 6 },
+      "cadrages": [
+        { "camera": "plan_large", "cible": "piece", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Samy pétrissait la pâte. Lina, elle, révisait toute la *nuit*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan03b", "decor": "boulangerie", "mood": "nuit_boulangerie",
+      "personnages": [ { "qui": "samy_boulanger", "position": "devant_plan", "action": "parler", "regarde": "camera", "expression": "triste", "etiquette": false } ],
+      "invites": { "de": 6, "a": 9 },
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy_boulanger", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "horloge", "duree": 1 }
+      ],
+      "voix": { "texte": "Ils s'écrivaient. Mais toujours au mauvais *moment*." },
+      "bulles": [ { "qui": "samy_boulanger", "texte": "Tu dors ? (4:12)", "debut": "20%", "fin": "100%" } ],
+      "musique": "baisse"
+    },
+    {
+      "id": "plan04", "decor": "rue", "mood": "nuit_bleue_froide",
+      "personnages": [
+        { "qui": "samy_boulanger", "position": [-3.0, 2.0], "action": "marcher", "vers": [-6.5, 2.4], "expression": "triste", "etiquette": false },
+        { "qui": "lina_infirmiere", "position": [3.0, 2.2], "action": "marcher", "vers": [6.5, 2.6], "expression": "fatigue", "etiquette": false }
+      ],
+      "invites": { "de": 6, "a": 21, "courbe": "emballe" }, "invites_style": "flash",
+      "cadrages": [
+        { "camera": "plan_large", "cible": "rue", "duree": 1 },
+        { "camera": "zoom_brusque", "cible": "compteur_haut", "duree": 1 }
+      ],
+      "voix": { "texte": "Même ville. Mais ils ne se voyaient *plus*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan05", "decor": "rue", "mood": "nuit_bleue_froide",
+      "textes_decor": [ { "type": "panneau", "emplacement": "mur_fond_centre", "texte": "HÔPITAL" } ],
+      "personnages": [ { "qui": "lina_infirmiere", "position": [0.4, 6.0], "orientation": 0, "action": "parler", "regarde": "camera", "expression": "fatigue", "etiquette": false } ],
+      "invites": 21,
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "mur_fond_centre", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina_infirmiere", "duree": 1 }
+      ],
+      "voix": { "texte": "Lina enchaînait les gardes de nuit à l'*hôpital*." },
+      "bulles": [ { "qui": "lina_infirmiere", "texte": "Désolée… garde de nuit.", "debut": "35%", "fin": "100%" } ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan06", "decor": "boulangerie", "mood": "nuit_boulangerie",
+      "textes_decor": [ { "type": "horloge", "emplacement": "horloge", "texte": "5:30" } ],
+      "personnages": [ { "qui": "samy_boulanger", "position": "devant_plan", "action": "attendre", "regarde": "camera", "expression": "pensif", "etiquette": false } ],
+      "invites": 21,
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy_boulanger", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "etageres", "duree": 1 }
+      ],
+      "voix": { "texte": "Un matin, Samy a eu une idée. Une vieille *idée*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan07", "decor": "rue", "mood": "aube_mer", "duree_min": 4.0,
+      "textes_decor": [ { "type": "panneau", "emplacement": "mur_fond_centre", "texte": "HÔPITAL" } ],
+      "personnages": [ { "qui": "samy", "position": [0.4, 4.0], "orientation": 0, "action": "attendre", "regarde": "camera", "objet": "carton:CROISSANT ?\n(ET LA MER ?)", "expression": "joyeux", "etiquette": false } ],   // [NOUVEAU] carton tenu
+      "invites": 21,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "rue", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "Six heures. Devant l'hôpital. Avec des croissants *chauds*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan08", "decor": "rue", "mood": "aube_mer", "duree_min": 3.8,
+      "textes_decor": [ { "type": "panneau", "emplacement": "mur_fond_centre", "texte": "HÔPITAL" } ],
+      "personnages": [
+        { "qui": "lina_infirmiere", "position": [-1.0, 6.4], "action": "marcher", "vers": [-0.6, 4.6], "expression": "fatigue", "puis": { "action": "attendre", "regarde": "samy" }, "etiquette": false },
+        { "qui": "samy", "position": [0.6, 4.0], "orientation": -30, "action": "attendre", "regarde": "lina_infirmiere", "objet": "carton:CROISSANT ?\n(ET LA MER ?)", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 21,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "rue", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina_infirmiere", "duree": 1 }
+      ],
+      "voix": { "texte": "Elle est sortie, épuisée. Puis elle a vu le *carton*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan09", "decor": "rue", "mood": "aube_mer",
+      "personnages": [
+        { "qui": "lina_infirmiere", "position": [-0.6, 4.6], "orientation": 30, "action": "parler", "regarde": "samy", "expression": "choque", "etiquette": false },
+        { "qui": "samy", "position": [0.6, 4.0], "orientation": -30, "action": "attendre", "regarde": "lina_infirmiere", "objet": "sac_croissants", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 21,
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "lina_infirmiere", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "La mer ? Là, maintenant ? Il a juste hoché la *tête*." },
+      "bulles": [ { "qui": "lina_infirmiere", "texte": "LA MER ? MAINTENANT ?!", "debut": "0%", "fin": "60%" } ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan09b", "decor": "rue", "mood": "aube_mer",
+      "personnages": [
+        { "qui": "lina_infirmiere", "position": [-0.6, 4.6], "orientation": 30, "action": "attendre", "regarde": "samy", "objet": "sac_croissants", "expression": "joyeux", "etiquette": false },
+        { "qui": "samy", "position": [0.6, 4.0], "orientation": -30, "action": "attendre", "regarde": "lina_infirmiere", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 21,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "rue", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina_infirmiere", "duree": 1 }
+      ],
+      "voix": { "texte": "Elle a pris un croissant. Et elle a dit *oui*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan10", "decor": "mer", "mood": "aube_mer", "duree_min": 4.0,
+      "personnages": [
+        { "qui": "samy", "position": [0.5, 4.0], "action": "marcher", "vers": "bout_jetee_d", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina_infirmiere", "position": [-0.5, 3.6], "action": "marcher", "vers": "bout_jetee_g", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 21,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "port", "duree": 1 },
+        { "camera": "plan_large", "cible": "soleil", "duree": 1 },
+        { "camera": "travelling_suivi", "cible": "samy", "duree": 1 }
+      ],
+      "voix": { "texte": "Ils ont marché jusqu'au port. Le soleil se *levait*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan11", "decor": "mer", "mood": "aube_mer", "duree_min": 4.0,
+      "personnages": [
+        { "qui": "samy", "position": "bout_jetee_d", "orientation": 180, "action": "attendre", "expression": "choque", "etiquette": false },
+        { "qui": "lina_infirmiere", "position": "bout_jetee_g", "orientation": 180, "action": "attendre", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 21,
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "plan_large", "cible": "de_dos", "duree": 1 }
+      ],
+      "voix": { "texte": "Samy s'est arrêté. Il n'a rien dit pendant une *minute*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan12", "decor": "mer", "mood": "aube_mer", "duree_min": 4.2,
+      "personnages": [
+        { "qui": "samy", "position": "bout_jetee_d", "orientation": 180, "action": "parler", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina_infirmiere", "position": "bout_jetee_g", "orientation": 180, "action": "attendre", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": { "de": 21, "a": 0, "courbe": "saut" }, "invites_style": "flash",
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina_infirmiere", "duree": 1 },
+        { "camera": "plan_large", "cible": "soleil", "duree": 1 }
+      ],
+      "voix": { "texte": "Puis il a dit : c'est grand. Lina a *ri*." },
+      "bulles": [ { "qui": "samy", "texte": "C'est… grand.", "debut": "10%", "fin": "55%" } ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan12b", "decor": "mer", "mood": "aube_mer", "duree_min": 4.2,
+      "personnages": [
+        { "qui": "samy", "position": "bout_jetee_d", "orientation": 180, "action": "attendre", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina_infirmiere", "position": "bout_jetee_g", "orientation": 180, "action": "attendre", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "de_dos", "duree": 1 },
+        { "camera": "plan_large", "cible": "soleil", "duree": 1 },
+        { "camera": "plan_large", "cible": "port", "duree": 1 }
+      ],
+      "voix": { "texte": "Ils sont restés là. Jusqu'à ce que le soleil soit *levé*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan13", "decor": "cite", "mood": "soleil_matin", "duree_min": 4.0,
+      "personnages": [ { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "objet": "carte_postale", "expression": "joyeux", "etiquette": false } ],
+      "bulles": [ { "qui": "mamie_fenetre", "texte": "« Mamie, on a vu la mer ! »", "debut": "30%", "fin": "100%" } ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "tour_a", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "mamie_fenetre", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Le lendemain, Mamie Yasmina a reçu une carte *postale*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan14", "type": "carte_question", "duree": 5.0,
+      "decor": "mer", "mood": "aube_mer", "fond": "plan12",
+      "carte": { "question": "ET TOI, TU TE SOUVIENS DE LA PREMIÈRE FOIS OÙ TU AS VU LA MER ?", "appel": "RÉPONDS EN COMMENTAIRE" },
+      "voix": null, "musique": "normal", "fin": { "noir": 0.5 }
+    }
+  ]
+}

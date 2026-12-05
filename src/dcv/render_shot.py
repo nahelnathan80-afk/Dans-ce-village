@@ -30,13 +30,14 @@ from . import characters as CH
 from . import crowd as CR
 from . import moods as MO
 from . import scene as S
+from . import props as P
 from . import sets as SETS
 from . import textures as T
 from .faces import draw_face
 from .actions import shash
 
 
-INTERIEURS = {"chambre_ado", "chambre_cartons", "cuisine", "salle_classe", "villa_interieur", "chambre_amis", "palier", "bus"}
+INTERIEURS = {"chambre_ado", "chambre_cartons", "cuisine", "salle_classe", "villa_interieur", "chambre_amis", "palier", "bus", "boulangerie"}
 
 
 def log(*a):
@@ -112,6 +113,14 @@ def _carried_object(rig, objet, name):
         e = S.empty(f"{name}_lettre", (0, -0.1, -rig.arm - 0.02), rig.arms[1])
         S.box(f"{name}_let", (0.24, 0.01, 0.17), (0, -0.02, -0.08), "#ffffff", parent=e, origin="bottom", bevel=0.0)
         S.box(f"{name}_let_logo", (0.06, 0.012, 0.04), (-0.06, -0.025, 0.02), "#e63946", parent=e, origin="bottom", bevel=0.0)
+    elif objet == "sac_croissants":
+        e = S.empty(f"{name}_sac", (0, 0, -rig.arm - 0.02), rig.arms[1])
+        S.box(f"{name}_sac_p", (0.2, 0.14, 0.3), (0, 0, -0.32), "#d4a373", parent=e, origin="bottom", bevel=0.02)
+        S.box(f"{name}_croissant", (0.14, 0.08, 0.06), (0, 0, -0.02), "#e9a23b", parent=e, origin="bottom", bevel=0.03)
+    elif objet == "carte_postale":
+        e = S.empty(f"{name}_carte", (0, -0.1, -rig.arm - 0.02), rig.arms[1])
+        S.box(f"{name}_cp", (0.22, 0.012, 0.15), (0, -0.02, -0.07), "#48cae4", parent=e, origin="bottom", bevel=0.0)
+        S.box(f"{name}_cp_sol", (0.22, 0.013, 0.05), (0, -0.021, -0.07), "#ffd166", parent=e, origin="bottom", bevel=0.0)
     elif objet in ("cagette", "nappe"):
         # [ep10] tenu à deux mains devant le ventre
         e = S.empty(f"{name}_{objet}", (0, -rig.td / 2 - 0.2, rig.torso * 0.45), rig.hips)
@@ -361,6 +370,12 @@ class Shot:
                 _ghostify(m)
         self.rigs[name] = rig
         _carried_object(rig, spec.get("objet"), name)
+        ob = spec.get("objet") or ""
+        if isinstance(ob, str) and ob.startswith("carton:"):     # [ep12] carton écrit tenu à deux mains
+            pl, _h = P.text_panel({"tex_dir": self.tex}, f"carton_{name}", "carton", ob.split(":", 1)[1].replace("\\n", "\n"),
+                                  (0, 0, 0), 0.62, emit=0.5)
+            pl.parent = rig.hips
+            pl.location = (0, -rig.td / 2 - 0.12, rig.torso * 0.55)
         actor.dims.update(H=rig.H, leg=rig.leg, hs=rig.hs, torso=rig.torso)
         return actor
 

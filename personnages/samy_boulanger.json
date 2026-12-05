@@ -1,0 +1,6 @@
+// Samy en apprenti boulanger : tenue blanche, tablier, calot.
+{ "nom": "Samy", "etiquette": "SAMY", "gabarit": "adulte", "taille": 1.76,
+  "couleurs": { "peau": "#a8714e", "cheveux": "#140d09", "haut": "#f8f9fa", "bas": "#495057",
+                "chaussures": "#ffffff", "yeux": "#2b1a10" },
+  "coiffure": "courte", "haut": "chemise",
+  "accessoires": [ { "type": "tablier", "couleur": "#e9d8a6" }, { "type": "casquette", "couleur": "#ffffff" } ] }
