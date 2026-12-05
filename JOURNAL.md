@@ -316,3 +316,26 @@ README.md                  format du scénario + guide iPad
     - ancres `siege_lina`, `siege_voisin`, `siege_fond`, `carton_fond` et `fenetre_gauche`.
   - objets tenus : `"objet": "valise"` ou `"lettre"`.
   - mamie à la fenêtre : coiffure « courte » et pas de `regarde: camera`, sinon le visage est caché.
+
+---
+
+## 16. Épisode 12 « La mer » (05/12/2026)
+
+- ✅ **Final poussé** (`663bc17`) : `output/ep12-la-mer/ep12-la-mer.mp4`, 1080×1920, 76,4 s, 26,2 Mo, -14,2 LUFS.
+  Toute la checklist est OK.
+- Suite de l'ép. 11 : à Marseille, Samy (boulanger) et Lina (élève infirmière) ne se voient plus.
+  Croissants à 6 h devant l'hôpital, puis le premier lever de soleil sur la mer pour Samy.
+- Voix Kokoro `ff_siwis`, vitesse 0.95.
+- Nouveaux éléments réutilisables :
+  - **décor `mer`** : port au lever du soleil, vagues animées, bateaux qui tanguent, phare, jetée.
+    - ancres `bout_jetee_g` et `bout_jetee_d` ;
+    - vues fixes `soleil` et `de_dos`.
+  - **décor `boulangerie`** : four qui rougeoie, baguettes, plan de travail, horloge paramétrable.
+  - **ambiances** : `aube_mer` et `nuit_boulangerie`.
+  - **personnages** : `samy_boulanger` et `lina_infirmiere`.
+  - **objets** :
+    - `"objet": "carton:TEXTE"` : carton écrit tenu à deux mains ;
+    - `"sac_croissants"` ;
+    - `"carte_postale"`.
+- Leçon : un personnage qui tourne le dos à la caméra (orientation 180) avec `regarde: camera` donne des gros plans de dos.
+  Dans ce cas, il ne faut pas mettre de `regarde`.
