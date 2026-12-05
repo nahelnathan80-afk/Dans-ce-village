@@ -1,0 +1,31 @@
+Épisode ep12-la-mer — mode apercu — 2026-12-05 00:59:02
+Durée : 76.4 s — fichier : output/ep12-la-mer/ep12-la-mer.mp4 (5.2 Mo) — son : -14.2 LUFS
+
+Plan     durée  cadrages  état      temps (dont rendu Blender)
+plan01    5.93s     3      rendu     1 min 22 s (1 min 17 s)
+plan02    4.47s     3      rendu     1 min 05 s (1 min 01 s)
+plan03    5.43s     3      rendu     1 min 20 s (1 min 15 s)
+plan03b   3.87s     2      rendu     56 s (53 s)
+plan04    3.60s     2      rendu     56 s (53 s)
+plan05    4.03s     3      rendu     1 min 05 s (1 min 02 s)
+plan06    4.50s     3      rendu     1 min 09 s (1 min 05 s)
+plan07    4.40s     3      rendu     1 min 06 s (1 min 02 s)
+plan08    4.23s     3      rendu     1 min 03 s (1 min 00 s)
+plan09    4.20s     3      rendu     1 min 06 s (1 min 02 s)
+plan09b   3.67s     2      rendu     56 s (53 s)
+plan10    4.27s     3      rendu     1 min 01 s (57 s)
+plan11    4.97s     3      rendu     1 min 14 s (1 min 10 s)
+plan12    4.20s     3      rendu     1 min 03 s (59 s)
+plan12b   4.57s     3      rendu     1 min 04 s (1 min 01 s)
+plan13    4.53s     3      rendu     1 min 06 s (1 min 02 s)
+plan14    5.00s     0      carte     4 s (0 s)
+
+Temps total : 18 min 15 s
+
+Checklist :
+  [OK] 1re phrase commence par « Dans cette ville, »
+  [OK] Aucune phrase de plus de 12 mots — max 12 mots : « Dans cette ville, Samy a vu la mer pour la première fois. »
+  [OK] Un cadrage change au moins toutes les 2 s — cadrage le plus long : 1.98 s
+  [OK] Jamais de silence total (niveau mini -54 dBFS)
+  [i] Timing des sous-titres : whisper.cpp
+  [i] Voix : mp3 fourni
