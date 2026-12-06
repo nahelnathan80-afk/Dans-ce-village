@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f26">
+<title>Droit en Série — ton cours de droit en vidéo interactive</title>
+<style>
+:root{--bg:#121430;--bg2:#1b1e42;--line:#2f3370;--ink:#f6f3ec;--mut:#c3c1e0;--acc:#ffb547;--vio:#9b8cff;--ok:#3ddc97;--warn:#ff9a6b;--paper:#fffaf0;--pink:#ff6b8b;--dark:#1d1b33;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- barre du haut ---------- */
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0d0f26;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.logo{font-weight:900;font-size:17px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.logo b{color:var(--acc)}
+.hud{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.pill{display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.xpbar{width:56px;height:6px;background:#2a2d5e;border-radius:6px;overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--pink));transition:width .6s}
+.ib{min-width:44px;min-height:44px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-weight:700;font-size:15px}
+.ib:hover{border-color:var(--vio)}
+.ib.on{background:#2b2f6e;border-color:var(--vio)}
+@media (max-width:760px){.ib .lbl,.pill .lbl{display:none}.xpbar{width:34px}.pill{padding:6px 8px;font-size:13px;gap:4px}.top{gap:5px;padding:6px 8px}.hud{gap:4px}.ib{min-width:40px;min-height:40px;padding:0 6px}}
+@media (max-width:480px){.logo .ltxt,.xpbar,#hLvl{display:none}.pill{padding:5px 7px}}
+/* ---------- lecteur ---------- */
+main{margin:0 auto;padding:12px;max-width:min(1180px,calc((100vh - 270px) * 16 / 9))}
+@media (max-width:700px){main{padding:0;max-width:none}}
+.screen{position:relative;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+@media (max-width:700px){.screen{border-radius:0}}
+.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#22264d;user-select:none;-webkit-user-select:none}
+@media (max-width:600px) and (orientation:portrait){.stage{aspect-ratio:1/1}}
+@media (max-width:700px){.stage.cardscene{aspect-ratio:auto;min-height:0;padding:14px}.stage.cardscene .bgl{position:absolute}
+ .stage.cardscene .cardbig{position:relative;left:auto;top:auto;width:auto;transform:none!important}
+ .stage.cardscene .cardbig .ch{font-size:12px;padding:8px 14px}.stage.cardscene .cardbig h3{font-size:19px;margin:10px 14px 6px}
+ .stage.cardscene .cardbig .row{font-size:15px;margin:0 14px;padding:8px 0;gap:8px}.stage.cardscene .cardbig .row:last-child{margin-bottom:12px}}
+.stage.dim>*{filter:blur(2px) brightness(.55)}
+.bgl{position:absolute;inset:0}
+.bgl svg{width:100%;height:100%;display:block}
+.subs{position:relative;background:#0a0b1d;text-align:center;font-size:clamp(16px,1.6vw,21px);min-height:calc(3.1em + 20px);padding:10px 16px;border-top:1px solid #1d2050}
+.subs .box{color:#fff;font-weight:600;line-height:1.55}
+.subs .spk{display:inline-block;font-size:.72em;font-weight:900;letter-spacing:.5px;text-transform:uppercase;padding:.05em .45em;border-radius:5px;margin-right:.35em;background:var(--vio);color:#120f2a;vertical-align:.1em}
+.subs .w{opacity:.62;transition:opacity .15s,color .15s}.subs .w.p{opacity:1}.subs .w.c{opacity:1;color:var(--acc)}
+.subs.off{display:none}
+@media (max-width:700px){.subs{text-align:left;font-size:16px;min-height:calc(4.65em + 20px);padding:10px 12px}}
+.bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:6;background:rgba(5,6,20,.25)}
+.bigplay span{width:84px;height:84px;border-radius:50%;background:rgba(255,181,71,.95);color:#1d1b33;font-size:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.4);padding-left:6px}
+.controls{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0d0f26;flex-wrap:wrap}
+.cb{min-width:44px;min-height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;background:#1a1d40}
+.cb:hover{background:#262a5a}
+.cb.small{font-size:13px;padding:0 8px}
+.cb.off{opacity:.55;text-decoration:line-through}
+.bar{flex:1;min-width:160px;height:44px;position:relative;cursor:pointer;display:flex;align-items:center}
+.bar .trk{position:relative;width:100%;height:8px;background:#2a2d5e;border-radius:6px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--vio),var(--acc));border-radius:6px;width:0}
+.bar .mk{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);background:var(--acc);border:2px solid #0d0f26;border-radius:2px}
+.bar .mk.card{background:var(--vio);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;transform:none}
+.bar .mk.boss{background:var(--pink);width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+.bar .mk.done{opacity:.55}
+.time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut);min-width:92px;text-align:center}
+select.cb{appearance:none;-webkit-appearance:none;padding:0 10px;font-size:14px;color:var(--ink);border:0}
+@media (max-width:700px){.bar{order:-1;flex-basis:100%;height:34px}.time{margin-left:auto;min-width:0;font-size:12.5px}.cb{min-width:40px;min-height:40px}.controls{gap:4px;padding:6px 8px}}
+.info{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 2px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.info b{color:var(--ink)}
+@media (max-width:700px){.info{padding:8px 12px}}
+/* ---------- éléments de scène ---------- */
+.el{position:absolute}
+.stage [data-at]{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.stage [data-at]:not(.on){opacity:0;transform:translateY(1.4cqw)}
+.stage .char[data-at]:not(.on).from-l{transform:translateX(-30cqw)}
+.stage .char[data-at]:not(.on).from-r{transform:translateX(30cqw)}
+.char{bottom:5%;width:16.5cqw;aspect-ratio:1/2;z-index:2}
+.char .bob{height:100%;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.char svg{height:100%;width:100%;overflow:visible}
+.char.flip svg{transform:scaleX(-1)}
+.char.small{width:12cqw}
+.char .eyes{animation:blink 4.5s infinite;transform-origin:50% 52px}
+.char.talk .mouth{animation:talk .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.char.talk .bob{animation-duration:1.1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2%)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+.truck{bottom:4%;z-index:1}
+.truck svg{width:100%;display:block}
+.bubble{background:#fff;color:var(--dark);border-radius:2cqw;padding:1cqw 1.5cqw;font-weight:800;font-size:clamp(11px,2.1cqw,24px);line-height:1.25;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.3);z-index:4}
+.bubble::after{content:"";position:absolute;bottom:-1.4cqw;left:18%;border:1cqw solid transparent;border-top:1.6cqw solid #fff;border-bottom:0}
+.bubble.r::after{left:auto;right:18%}
+.bubble.shout{background:#ffe066}.bubble.shout::after{border-top-color:#ffe066}
+.title{text-align:center;z-index:3}
+.title .k{display:inline-block;font-size:clamp(9px,1.5cqw,16px);font-weight:900;letter-spacing:.25em;text-transform:uppercase;color:#1d1b33;background:var(--acc);border-radius:99px;padding:.25em .9em;margin-bottom:.5cqw}
+.title .t{font-size:clamp(16px,4cqw,46px);font-weight:900;line-height:1.08;color:#fff;text-shadow:0 .3cqw 1.2cqw rgba(0,0,0,.55)}
+.title.dark .t{color:var(--dark);text-shadow:none}
+.paper{background:var(--paper);color:var(--dark);border-radius:1.4cqw;box-shadow:0 .8cqw 3cqw rgba(0,0,0,.35);z-index:3}
+.def{padding:1.6cqw 2cqw;font-size:clamp(12px,2.5cqw,28px);font-weight:600;line-height:1.3;border-left:1cqw solid var(--vio)}
+.def b,.board b,.cols b,.cardbig b{color:#4a36c9}
+.board{padding:1.4cqw 2cqw}
+.board h3{margin:0 0 .6cqw;font-size:clamp(12px,2.5cqw,28px);color:#4a36c9;line-height:1.15}
+.board ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9cqw}
+.board li{display:flex;gap:1.2cqw;align-items:flex-start;font-size:clamp(11px,2.15cqw,24px);font-weight:700;line-height:1.22}
+.board li .i{font-size:1.35em;line-height:1}
+.board li small{display:block;font-weight:500;color:#3d3a5c;font-size:.86em;margin-top:.15em}
+.board li small i{color:#2c7a55}
+.cols{display:grid;gap:1.4cqw;z-index:3}
+.cols .c{background:var(--paper);color:var(--dark);border-radius:1.4cqw;padding:1.3cqw 1.4cqw;box-shadow:0 .8cqw 2.4cqw rgba(0,0,0,.3);border-top:.8cqw solid var(--vio)}
+.cols .c:nth-child(2){border-top-color:var(--acc)}.cols .c:nth-child(3){border-top-color:var(--ok)}.cols .c:nth-child(4){border-top-color:var(--pink)}
+.cols .c .i{font-size:clamp(16px,3.6cqw,40px);line-height:1}
+.cols .c h4{margin:.4cqw 0 .3cqw;font-size:clamp(11px,2.2cqw,25px);line-height:1.15}
+.cols .c p{margin:0;font-size:clamp(10px,1.8cqw,20px);line-height:1.25;color:#3d3a5c;font-weight:500}
+.cols .c p.x{color:#2c7a55;font-style:italic;margin-top:.5cqw}
+@container (max-width:520px){.cols.n4{grid-template-columns:repeat(2,1fr)!important}}
+.stamp{z-index:4;border:.55cqw solid #e2483d;color:#e2483d;background:rgba(255,250,240,.96);border-radius:1cqw;padding:.6cqw 1.6cqw;text-align:center;font-weight:900;font-size:clamp(13px,3cqw,34px);line-height:1.05;transform:rotate(-7deg)}
+.stamp small{display:block;font-size:.45em;letter-spacing:.12em;text-transform:uppercase}
+.stage .stamp[data-at]:not(.on){transform:rotate(-7deg) scale(1.9);opacity:0}
+.stage .stamp.on{transform:rotate(-7deg)}
+.mnemo{z-index:4;background:#2b235f;color:#fff;border:.3cqw dashed var(--acc);border-radius:1.4cqw;padding:1cqw 1.6cqw;font-weight:700;font-size:clamp(11px,2.1cqw,24px);line-height:1.25}
+.mnemo::before{content:"💡 MOYEN MNÉMO";display:block;font-size:.62em;letter-spacing:.15em;color:var(--acc);margin-bottom:.2em}
+.icon{z-index:3;line-height:1;text-align:center}
+.icon.spin{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.quote{z-index:3;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;color:#fff;font-size:clamp(18px,5cqw,56px);text-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.6)}
+.cardbig{left:50%;top:50%;width:76%;transform:translate(-50%,-50%)!important;background:var(--paper);color:var(--dark);border-radius:2cqw;overflow:hidden;box-shadow:0 1.6cqw 5cqw rgba(0,0,0,.5);z-index:3}
+.stage .cardbig[data-at]:not(.on){transform:translate(-50%,-46%) scale(.92)!important}
+.cardbig .ch{background:linear-gradient(90deg,#5b47e0,#9b5bd6);color:#fff;font-weight:900;letter-spacing:.2em;font-size:clamp(9px,1.5cqw,16px);padding:1cqw 2cqw}
+.cardbig h3{margin:1.2cqw 2cqw .4cqw;font-size:clamp(14px,3cqw,34px);line-height:1.1}
+.cardbig .row{display:grid;grid-template-columns:auto 1fr;gap:1cqw;margin:0 2cqw;padding:.9cqw 0;border-top:1px solid #e8e1d0;font-size:clamp(10.5px,1.95cqw,22px);line-height:1.3}
+.cardbig .row:last-child{margin-bottom:1.2cqw}
+.cardbig .row .h{font-size:1.2em}
+.cardbig .row.ex p{color:#2c7a55;font-style:italic}
+.cardbig .row.art p{font-weight:800;color:#7a2f8f}
+.cardbig p{margin:0}
+/* ---------- panneau d'interaction ---------- */
+.player.ia .screen{min-height:min(82vh,780px)}
+.panel{position:absolute;inset:0;z-index:20;overflow:auto;background:rgba(14,15,38,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:clamp(14px,2.4vw,28px);overscroll-behavior:contain}
+@media (max-width:700px){.panel{position:fixed;top:0;bottom:0;left:0;right:0;z-index:60;background:#121430;padding:14px 14px 40px}}
+.pin{max-width:860px;margin:0 auto}
+.ia-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tag{display:inline-flex;gap:6px;align-items:center;background:var(--acc);color:#1d1b33;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.tag.boss{background:var(--pink)}
+.ia-head .mini{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700}
+.panel h2{margin:4px 0 12px;font-size:clamp(20px,2.6vw,28px);line-height:1.15}
+.q{font-size:clamp(17px,2vw,21px);font-weight:700;margin:8px 0 14px;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:2px solid var(--line);font-size:17px;font-weight:600;line-height:1.3;transition:transform .12s,border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--vio);transform:translateY(-1px)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:9px;background:#2d3170;display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt.good{border-color:var(--ok);background:#123d33}
+.opt.bad{border-color:var(--warn);background:#43261f}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;background:#1a2a4a;border-left:6px solid var(--vio);animation:pop .35s ease}
+.fb.ok{border-left-color:var(--ok);background:#12332f}
+.fb.ko{border-left-color:var(--warn);background:#3a2420}
+.fb h4{margin:0 0 6px;font-size:19px}
+.fb p{margin:6px 0;font-size:16.5px;line-height:1.45}
+.fb .again{color:var(--acc);font-weight:700;font-size:14.5px}
+.fb .sol{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:800;font-size:16.5px;background:#2b2f6e;border:1px solid var(--line)}
+.btn.main{background:var(--acc);color:#1d1b33;border:0}
+.btn.main:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+/* vrai/faux */
+.vfc{color:var(--mut);font-weight:800;font-size:14px;letter-spacing:.05em}
+.timer{height:10px;border-radius:6px;background:#2a2d5e;overflow:hidden;margin:4px 0 14px}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--acc),var(--pink));transform-origin:left}
+.vfb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vfb .opt{justify-content:center;font-size:20px;font-weight:900;min-height:64px}
+/* glisser-déposer */
+.zone{border-radius:14px;border:2px dashed #4a4f9a;padding:10px;min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;transition:background .15s,border-color .15s}
+.zone.hot{border-color:var(--acc);background:rgba(255,181,71,.1)}
+.pool{margin-bottom:12px;background:rgba(255,255,255,.03)}
+.bins{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bin{flex-direction:column;flex-wrap:nowrap;background:rgba(155,140,255,.07);cursor:pointer}
+.bin .bh{font-weight:900;font-size:16px;margin-bottom:4px}
+.chip{touch-action:manipulation;display:inline-flex;align-items:center;gap:6px;text-align:left;background:var(--paper);color:var(--dark);border-radius:10px;padding:10px 12px;font-weight:700;font-size:15.5px;line-height:1.25;box-shadow:0 2px 0 rgba(0,0,0,.25);border:3px solid transparent;max-width:100%}
+.chip.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,181,71,.35)}
+.chip.dragging{opacity:.35}
+.chip.good{border-color:var(--ok)}.chip.bad{border-color:var(--warn)}
+.chip .why{display:block;font-weight:600;font-size:13px;color:#7a3a1a}
+.chip.good .why{color:#21704c}
+.ghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hint{color:var(--mut);font-size:13.5px;margin-top:8px}
+/* juge */
+.dossier{background:var(--paper);color:var(--dark);border-radius:14px;padding:14px 16px;box-shadow:0 6px 20px rgba(0,0,0,.35);position:relative}
+.dossier .dh{font-weight:900;letter-spacing:.12em;font-size:12.5px;color:#7a2f8f;margin-bottom:6px}
+.dossier ol{margin:0;padding-left:22px}.dossier li{margin:6px 0;font-size:16.5px;line-height:1.4}
+.gavel{display:inline-block;font-size:34px;animation:bang .5s ease}
+@keyframes bang{0%{transform:rotate(-40deg)}60%{transform:rotate(15deg)}100%{transform:none}}
+/* choix narratif */
+.sit{background:linear-gradient(135deg,#2d2470,#1b1e42);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16.5px;line-height:1.45}
+.conseq{margin-top:12px;padding:12px 14px;border-radius:12px;background:#22264d;border-left:6px solid var(--acc);font-size:16px;animation:pop .35s}
+/* trouve l'erreur */
+.doc{background:var(--paper);color:var(--dark);border-radius:14px;padding:12px;display:grid;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.35);background-image:repeating-linear-gradient(transparent 0 31px,#e7e0f5 31px 32px)}
+.seg{text-align:left;padding:10px 12px;border-radius:10px;font-size:16.5px;font-weight:600;line-height:1.4;border:2px solid transparent;background:rgba(255,255,255,.7);color:var(--dark)}
+.seg:hover:not([disabled]){border-color:var(--vio)}
+.seg.good{border-color:#21a06a;background:#e1f7ec}
+.seg.bad{border-color:#e2483d;background:#fde6e1;text-decoration:line-through;text-decoration-color:#e2483d}
+.seg.miss{border-color:#e2483d}
+.seg .fix{display:block;text-decoration:none;color:#21704c;font-weight:700;margin-top:6px}
+/* associer */
+.match{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}
+.match .col{display:grid;gap:8px;align-content:start}
+.match .colh{font-size:13px;color:var(--mut);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mi{position:relative;text-align:left;padding:10px 12px 10px 14px;border-radius:12px;background:var(--bg2);border:2px solid var(--line);font-size:15.5px;font-weight:600;line-height:1.3;min-height:48px}
+.mi.sel{border-color:var(--acc)}
+.mi .n{position:absolute;right:-6px;top:-8px;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:900;display:none;align-items:center;justify-content:center;color:#111}
+.mi.linked .n{display:flex}
+.mi.good{border-color:var(--ok)}.mi.bad{border-color:var(--warn)}
+.mi .why{display:block;font-size:13.5px;color:var(--ok);margin-top:4px}
+@media (max-width:640px){.match{grid-template-columns:1fr}}
+/* remettre dans l'ordre */
+.ord{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord li{display:flex;align-items:center;gap:8px;background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:6px 6px 6px 4px;font-weight:700;font-size:16px}
+.ord li.good{border-color:var(--ok)}.ord li.bad{border-color:var(--warn)}
+.ord .hd{touch-action:none;cursor:grab;padding:8px;color:var(--mut);font-size:20px}
+.ord .tx{flex:1;line-height:1.3}.ord .tx small{display:block;color:var(--mut);font-weight:500}
+.ord .mv{min-width:40px;min-height:40px;border-radius:8px;background:#2a2e66;font-size:16px}
+.ord li.drag{opacity:.6;border-color:var(--acc)}
+/* boss */
+.bossbar{display:flex;align-items:center;gap:10px;background:#2a1530;border:1px solid #6b2a55;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.bossbar .mon{font-size:38px;animation:wob 1.6s infinite}
+.bossbar .hp{flex:1;height:12px;background:#47213f;border-radius:6px;overflow:hidden}
+.bossbar .hp i{display:block;height:100%;background:linear-gradient(90deg,#ff4d6d,#ff9a6b);transition:width .5s;width:100%}
+.qn{color:var(--mut);font-weight:800;font-size:13.5px;margin:6px 0}
+.summary{text-align:center;padding:10px}
+.summary .big{font-size:56px}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(160deg,#3b2f8f,#2a1d63);border:2px solid var(--acc);border-radius:16px;padding:12px 16px;margin:8px;min-width:140px}
+.badge .e{font-size:40px}.badge b{font-size:15px}
+.badge.locked{filter:grayscale(1);opacity:.45;border-color:var(--line)}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:110px}
+.stat b{display:block;font-size:22px;color:var(--acc)}
+/* tiroirs */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#14163a;border-left:1px solid var(--line);z-index:80;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.5)}
+.drawer header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.drawer header h2{margin:0;font-size:19px;flex:1}
+.drawer .body{overflow:auto;padding:12px 14px 40px;flex:1}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70}
+.eph{margin:14px 0 6px;font-size:14px;color:var(--acc);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.sl{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:10px;font-size:15px;min-height:44px}
+.sl:hover{background:#20235a}
+.sl.cur{background:#2b2f6e;outline:1px solid var(--vio)}
+.sl .ic{width:26px;text-align:center}.sl .d{margin-left:auto;color:var(--mut);font-size:12.5px;white-space:nowrap}
+.sl.seen .tt::after{content:" ✓";color:var(--ok)}
+.mcard{background:var(--paper);color:var(--dark);border-radius:14px;margin:10px 0;overflow:hidden}
+.mcard .ch{background:linear-gradient(90deg,#5b47e0,#9b5bd6);color:#fff;font-size:12px;font-weight:900;letter-spacing:.12em;padding:6px 12px}
+.mcard h3{margin:8px 12px 4px;font-size:17px}
+.mcard p{margin:4px 12px;font-size:14.5px;line-height:1.4}
+.mcard p.ex{color:#2c7a55;font-style:italic}.mcard p.art{font-weight:800;color:#7a2f8f;margin-bottom:12px}
+.mcard b{color:#4a36c9}
+.mcard.locked{background:#22264d;color:var(--mut);padding:12px;font-weight:700}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.set select{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:40px;max-width:230px;padding:0 6px;font:inherit;font-size:14px}
+.sw{width:54px;height:30px;border-radius:99px;background:#3a3e78;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked="true"]{background:var(--ok)}.sw[aria-checked="true"]::after{left:27px}
+/* accueil */
+.home{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;background:radial-gradient(circle at 80% 30%,#3b2f8f,#1b1e42 60%);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:clamp(30px,5vw,52px);line-height:1}
+.hero h1 b{color:var(--acc)}
+.hero p{color:var(--mut);font-size:17px;margin:8px 0 16px}
+.hero .cast{display:flex;align-items:flex-end;justify-content:center;height:240px;gap:0}
+.hero .cast svg{height:100%;width:auto}
+@media (max-width:700px){.hero{grid-template-columns:1fr;padding:18px}.hero .cast{height:170px;order:-1}}
+.season{margin-top:26px}
+.season h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.season h2 small{color:var(--mut);font-weight:600;font-size:14px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ep{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:150px}
+.ep:hover:not(.soon){border-color:var(--vio);transform:translateY(-2px)}
+.ep .n{font-size:12.5px;font-weight:900;color:var(--acc);letter-spacing:.1em}
+.ep h3{margin:0;font-size:18px;line-height:1.2}
+.ep p{margin:0;color:var(--mut);font-size:14px}
+.ep .pb{height:6px;background:#2a2d5e;border-radius:6px;overflow:hidden;margin-top:auto}
+.ep .pb i{display:block;height:100%;background:var(--ok)}
+.ep.soon{opacity:.55;cursor:not-allowed}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:26px}
+.how div{background:#181a3c;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14.5px;color:var(--mut)}
+.how b{color:var(--ink);display:block;font-size:15.5px;margin-bottom:2px}
+/* toasts & confettis */
+.toasts{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#2b2f6e;border:1px solid var(--vio);color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:tin .35s ease,tout .4s ease 2.6s forwards;font-size:15px}
+.toast.gold{background:linear-gradient(90deg,#6b4b00,#a8740b);border-color:var(--acc)}
+@keyframes tin{from{transform:translateY(-14px);opacity:0}}
+@keyframes tout{to{transform:translateY(-14px);opacity:0}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:150;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="logo" id="bLogo" aria-label="Retour au menu"><span aria-hidden="true">⚖️</span><span class="ltxt">Droit <b>en Série</b></span></button>
+  <div class="hud">
+    <div class="pill" title="Points d'expérience et niveau"><span aria-hidden="true">⭐</span><span id="hXp">0</span><span class="lbl">XP</span><span class="xpbar"><i id="hXpBar"></i></span><span id="hLvl">Niv. 1</span></div>
+    <div class="pill" title="Série de bonnes réponses"><span aria-hidden="true">🔥</span><span id="hStreak">0</span></div>
+    <div class="pill" title="Badges"><span aria-hidden="true">🏅</span><span id="hBadges">0</span></div>
+    <button class="ib" id="bBook" aria-label="Ouvrir le classeur"><span aria-hidden="true">📒</span><span class="lbl">Classeur</span></button>
+    <button class="ib" id="bChap" aria-label="Chapitres"><span aria-hidden="true">☰</span><span class="lbl">Chapitres</span></button>
+    <button class="ib" id="bSet" aria-label="Réglages"><span aria-hidden="true">⚙️</span></button>
+  </div>
+</header>
+
+<section id="home" class="home"></section>
+
+<main id="playerView" class="player" hidden>
+  <div class="screen" id="screen">
+    <div class="stage" id="stage" aria-hidden="true"></div>
+    <div class="subs" id="subs" aria-live="off"></div>
+    <button class="bigplay" id="bigplay" aria-label="Lecture"><span>▶</span></button>
+    <div class="panel" id="panel" hidden role="dialog" aria-modal="false" aria-labelledby="iaTitle"></div>
+  </div>
+  <div class="controls">
+    <button class="cb" id="bPrev" aria-label="Scène précédente">⏮</button>
+    <button class="cb" id="bPlay" aria-label="Lecture">▶</button>
+    <button class="cb" id="bNext" aria-label="Scène suivante">⏭</button>
+    <div class="bar" id="bar" role="slider" aria-label="Progression de l'épisode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="trk"><div class="fill" id="fill"></div><div id="marks"></div></div></div>
+    <span class="time" id="time">0:00 / 0:00</span>
+    <select class="cb" id="speed" aria-label="Vitesse"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+    <button class="cb" id="bVoice" aria-label="Voix off activée" title="Couper / activer la voix">🔊</button>
+    <button class="cb small" id="bCC" aria-label="Sous-titres activés" title="Sous-titres">CC</button>
+  </div>
+  <div class="info"><span id="info"></span><span id="info2"></span></div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <header><h2 id="drTitle"></h2><button class="ib" id="drClose" aria-label="Fermer">✕</button></header>
+  <div class="body" id="drBody"></div>
+</aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/*DATA-START*/
+/* =====================================================================
+   CONTENU — tout vient du cours (DroitGea.pdf + Chapitre 9).
+   Lignes : "@qui texte" (qui = plume, lea, karim, agent, client…). Par défaut : Plume (narrateur).
+   vis : éléments animés ; "at" = numéro de la ligne où l'élément apparaît ; "until" = dernière ligne où il reste.
+   ===================================================================== */
+var EPISODES = [
+{
+  id:"e1", season:1, num:1, title:"La règle du jeu", chapter:"Chapitre 1 · L'identification de la règle de droit",
+  badge:{id:"b-e1", e:"🧑‍⚖️", name:"Apprenti·e juriste"},
+  boss:"Le Flou Juridique",
+  scenes:[
+  /* ---------- 1. ACCROCHE ---------- */
+  {id:"e1-01", type:"narr", kind:"hook", title:"Accroche : l'amende du premier jour", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:40},
+    {c:"char", who:"lea", x:40, mood:"happy", from:"l"},
+    {c:"char", who:"karim", x:54, mood:"happy", at:1, from:"l"},
+    {c:"char", who:"agent", x:80, mood:"angry", at:2, from:"r", flip:true},
+    {c:"bubble", x:55, y:6, w:34, at:2, until:2, r:true, t:"Stationnement interdit ici. Amende !"},
+    {c:"bubble", x:40, y:16, w:30, at:3, until:3, cls:"shout", t:"C'est juste VOTRE avis !"},
+    {c:"title", x:4, y:5, w:92, at:4, k:"Le mystère", t:"Qu'est-ce qui fait une règle de DROIT ?"}
+   ],
+   lines:[
+    "Samedi, 7 h 58, place du marché. Léa, 19 ans, étudiante en BUT GEA, ouvre son premier food truck : le Croc'Truck.",
+    "Karim, son associé, allume la plancha. Ça sent déjà le wrap au poulet.",
+    "@agent Police municipale. Stationnement interdit ici. C'est une amende.",
+    "@karim Le droit ? Quel droit ? C'est juste votre avis, ça !",
+    "Qui a raison ? Qu'est-ce qui fait une règle de droit, et pas juste l'avis de quelqu'un ? Réponse dans trois minutes."
+   ]},
+  /* ---------- 2. DÉFINITION ---------- */
+  {id:"e1-02", type:"narr", title:"Le droit, c'est quoi ?", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:4, w:78, k:"Définition", t:"Le droit, c'est quoi ?"},
+    {c:"def", x:20, y:25, w:78, at:1, t:"Ensemble des **règles** qui organisent la vie en société et dont le respect est **assuré par l'État**."},
+    {c:"cols", x:20, y:53, w:78, at:2, items:[
+      {i:"🚫", h:"Interdire", x:"ne pas voler", xat:3},
+      {i:"📌", h:"Obliger", x:"payer la TVA", xat:3},
+      {i:"🔨", h:"Sanctionner", x:"une amende", xat:3},
+      {i:"🎁", h:"Accorder des droits", x:"le droit de grève", xat:3}]}
+   ],
+   lines:[
+    "Moi, c'est Plume, ton prof de droit à plumes. Première définition, à noter direct.",
+    "Le droit, c'est l'ensemble des règles qui organisent la vie en société, et dont le respect est assuré par l'État.",
+    "Ces règles peuvent interdire, obliger, sanctionner… ou accorder des droits.",
+    "Exemples : ne pas voler, payer la TVA, une amende, le droit de grève."
+   ]},
+  {id:"e1-q1", type:"qcm", title:"Règle de droit ou simple avis ?",
+   q:"Le Croc'Truck est mal garé. D'après la définition, qu'est-ce qui fait de l'interdiction de stationner une règle de DROIT ?",
+   opts:["Elle est écrite sur un panneau", "Son respect est assuré par l'État", "Tout le monde la trouve juste", "L'agent est de mauvaise humeur"],
+   a:1,
+   ex:"Le droit, c'est l'ensemble des règles qui organisent la vie en société **et dont le respect est assuré par l'État**. Ce n'est ni une affaire de panneau, ni d'opinion, ni d'humeur !"},
+  /* ---------- 3. OBJECTIFS ---------- */
+  {id:"e1-03", type:"narr", title:"À quoi sert le droit ?", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:4, w:78, k:"Les objectifs", t:"À quoi sert le droit ?"},
+    {c:"board", x:20, y:24, w:50, items:[
+      {i:"🛡️", t:"La protection", s:"sécurité des personnes et de leurs biens", at:0},
+      {i:"🔮", t:"La stabilité et la prévisibilité", s:"pouvoir prévoir sa situation juridique dans le futur", at:1}]},
+    {c:"stamp", x:73, y:27, at:2, t:"Art. 2 C. civ.", s:"non-rétroactivité"},
+    {c:"mnemo", x:20, y:66, w:60, at:3, t:"La loi = une voiture sans marche arrière 🚗 : elle avance, elle ne revient jamais sur ton passé."}
+   ],
+   lines:[
+    "Le droit poursuit des objectifs. Le premier : la protection, la sécurité des personnes et de leurs biens.",
+    "Le deuxième : la stabilité et la prévisibilité. Chacun doit pouvoir prévoir sa situation juridique dans le futur.",
+    "D'où la non-rétroactivité de la loi : une loi nouvelle ne s'applique que pour l'avenir. Article 2 du Code civil.",
+    "Image mentale : la loi, c'est une voiture sans marche arrière."
+   ]},
+  {id:"e1-04", type:"narr", title:"Organiser la vie en société", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:4, w:78, k:"Objectif n°3", t:"Organiser les activités humaines"},
+    {c:"cols", x:20, y:30, w:78, items:[
+      {i:"🏛️", h:"Vie politique", p:"et système de gouvernement", x:"la Constitution", at:1},
+      {i:"💼", h:"Vie économique", x:"création d'entreprise, règles du commerce", at:1},
+      {i:"👨‍👩‍👧", h:"Vie familiale", x:"filiation, adoption, devoirs des parents", at:2}]}
+   ],
+   lines:[
+    "Le troisième : organiser les activités humaines, pour que la vie en société fonctionne bien.",
+    "La vie politique, avec la Constitution. La vie économique : création d'entreprise, règles du commerce.",
+    "Et la vie familiale : filiation, adoption, devoirs des parents."
+   ]},
+  {id:"e1-q2", type:"judge", title:"L'affaire des ventes de mars", case:"Ventes du Croc'Truck",
+   facts:["En mars, Léa vend des wraps sur une place. Aucune loi ne l'interdit.",
+          "En juin, une loi nouvelle interdit ce type de vente à cet endroit.",
+          "En septembre, quelqu'un veut faire sanctionner Léa… pour ses ventes de mars."],
+   q:"Ton verdict, Votre Honneur ?",
+   verdicts:[
+    {t:"Léa doit être sanctionnée : la loi, c'est la loi.", ok:false},
+    {t:"Pas de sanction pour mars : une loi nouvelle ne vaut que pour l'avenir.", ok:true},
+    {t:"Une demi-sanction : on coupe la poire en deux.", ok:false}],
+   sol:"**Principe de non-rétroactivité** : une loi nouvelle ne s'applique que pour l'avenir (art. 2 C. civ.). En mars, rien n'interdisait la vente : pas de sanction pour ces ventes-là. En revanche, depuis juin, la nouvelle loi s'applique à Léa comme à tout le monde."},
+  {id:"e1-c1", type:"card", card:{t:"Le droit et ses objectifs",
+    def:"Ensemble des règles qui organisent la vie en société et dont le respect est **assuré par l'État**. Objectifs : protection, stabilité et prévisibilité, organisation de la vie politique, économique et familiale.",
+    ex:"Interdire (ne pas voler), obliger (payer la TVA), sanctionner (une amende), accorder des droits (le droit de grève).",
+    art:"Non-rétroactivité : une loi nouvelle ne s'applique que pour l'avenir (art. 2 C. civ.)."},
+   lines:["Carte à retenir : le droit, ses objectifs, et l'article 2 du Code civil. Hop, dans ton classeur."]},
+  /* ---------- 4. QUATRE TYPES DE RÈGLES ---------- */
+  {id:"e1-05", type:"narr", title:"Même règle, pas le même gendarme", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"quote", x:20, y:8, w:78, t:"« Ne pas tuer »"},
+    {c:"cols", x:20, y:33, w:78, at:1, items:[
+      {i:"⚖️", h:"Règle de droit"}, {i:"💭", h:"Règle morale"}, {i:"🙏", h:"Règle religieuse"}, {i:"🩺", h:"Règle éthique"}]},
+    {c:"mnemo", x:20, y:64, w:78, at:2, t:"Même contenu possible… mais pas la même façon d'être posée et SANCTIONNÉE. « Même règle, pas le même gendarme. »"}
+   ],
+   lines:[
+    "Piège classique : « ne pas tuer » est à la fois une règle de droit, une règle morale et une règle religieuse.",
+    "On distingue quatre types de règles : le droit, la morale, la religion et l'éthique.",
+    "Leur contenu peut être le même. Ce qui change, c'est la manière dont la règle est posée et sanctionnée. Même règle, pas le même gendarme."
+   ]},
+  /* ---------- 5. CARACTÈRES ---------- */
+  {id:"e1-06", type:"narr", title:"Les caractères de la règle de droit", bg:"place",
+   vis:[
+    {c:"truck", x:-6, w:34},
+    {c:"char", who:"lea", x:14, mood:"worried"},
+    {c:"char", who:"karim", x:27, mood:"angry"},
+    {c:"char", who:"agent", x:39, mood:"neutral", flip:true},
+    {c:"board", x:56, y:5, w:42, h:"La règle de droit est…", items:[
+      {i:"1️⃣", t:"Générale et impersonnelle", s:"« tout conducteur », « tout salarié »", at:0, sat:1},
+      {i:"2️⃣", t:"Obligatoire et coercitive", s:"amende, prison, dommages et intérêts", at:2}]},
+    {c:"mnemo", x:56, y:64, w:42, at:3, t:"G·I·O·C : Générale, Impersonnelle, Obligatoire, Coercitive."}
+   ],
+   lines:[
+    "Une règle de droit a deux caractères. Un : elle est générale et impersonnelle.",
+    "Elle vise toutes les personnes dans la même situation : « tout conducteur », « tout salarié ». Jamais quelqu'un en particulier.",
+    "Deux : elle est obligatoire et coercitive. L'État peut sanctionner celui qui ne la respecte pas : amende, prison, dommages et intérêts.",
+    "Mystère résolu ! L'interdiction de stationner vise tout conducteur, et l'État la fait respecter. Ce n'est pas un avis. Retiens G, I, O, C."
+   ]},
+  {id:"e1-q3", type:"choice", title:"Que fait Léa ?",
+   sit:"L'agent attend, carnet d'amendes à la main. Karim croise les bras. Les premiers clients arrivent. Léa doit décider, maintenant.",
+   q:"Que doit faire Léa ?",
+   opts:[
+    {t:"Rester garée : « Cette règle, c'est juste l'avis de l'agent. »", best:false,
+     out:"L'agent dresse l'amende. La règle est obligatoire et coercitive : l'État peut la faire respecter par une sanction. Ce n'est pas une question d'avis."},
+    {t:"Rester garée : « La règle dit \"tout conducteur\", pas \"Léa\" ! »", best:false,
+     out:"Raté ! C'est justement parce qu'elle est générale et impersonnelle que la règle s'applique à Léa, comme à tout conducteur. Amende."},
+    {t:"Déplacer le camion et demander à l'agent quel texte s'applique, pour s'installer au bon endroit.", best:true,
+     out:"Bien joué ! Léa évite la sanction et se renseigne sur la règle : elle vise tout conducteur, et elle est obligatoire."}],
+   lesson:"Une règle de droit est **générale et impersonnelle** (elle vise tout conducteur, donc Léa aussi) et **obligatoire et coercitive** (l'État peut sanctionner)."},
+  {id:"e1-c2", type:"card", card:{t:"Les caractères de la règle de droit",
+    def:"**Générale et impersonnelle** : elle s'applique à toutes les personnes dans la même situation. **Obligatoire et coercitive** : l'État peut sanctionner celui qui ne la respecte pas.",
+    ex:"« Tout salarié », « tout conducteur » · sanctions : amende, prison, dommages et intérêts.",
+    art:"Mnémo : G·I·O·C."},
+   lines:["Carte à retenir : générale et impersonnelle, obligatoire et coercitive. G, I, O, C."]},
+  /* ---------- 6. IMPÉRATIVE / SUPPLÉTIVE ---------- */
+  {id:"e1-07", type:"narr", title:"Impérative ou supplétive ?", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:4, w:78, k:"Pas toutes obligatoires au même degré", t:"Impérative ou supplétive ?"},
+    {c:"cols", x:20, y:26, w:78, items:[
+      {i:"🧱", h:"Règle impérative", p:"S'impose en toute circonstance : impossible d'y déroger, même si tout le monde est d'accord.", x:"On ne peut pas se marier avant 18 ans.", at:1},
+      {i:"🛞", h:"Règle supplétive", p:"S'applique seulement si les personnes n'ont rien prévu d'autre : on peut y déroger.", x:"Le régime matrimonial légal s'applique, sauf contrat de mariage.", at:2}]},
+    {c:"mnemo", x:20, y:80, w:78, at:3, t:"Supplétive = roue de secours 🛞 : elle ne sert que si tu n'as rien prévu."}
+   ],
+   lines:[
+    "Toutes les règles de droit ne sont pas obligatoires au même degré.",
+    "La règle impérative s'impose en toute circonstance, même si tout le monde est d'accord. Exemple : on ne peut pas se marier avant 18 ans.",
+    "La règle supplétive s'applique seulement si les personnes n'ont rien prévu d'autre. Exemple : le régime matrimonial légal, sauf contrat de mariage.",
+    "Astuce : la règle supplétive, c'est la roue de secours. Elle ne sert que si tu n'as rien prévu."
+   ]},
+  {id:"e1-q4", type:"error", title:"La fiche de révision de Karim",
+   intro:"Karim a fait une fiche pour réviser. Une phrase est fausse : touche-la !",
+   segs:[
+    {t:"Une règle impérative s'impose même si tout le monde est d'accord pour l'écarter."},
+    {t:"Le régime matrimonial légal est une règle impérative : impossible d'y échapper.", bad:true,
+     fix:"Faux : c'est une règle SUPPLÉTIVE. Il s'applique seulement si les époux n'ont pas fait de contrat de mariage."},
+    {t:"Une règle supplétive s'applique seulement si les personnes n'ont rien prévu d'autre."},
+    {t:"« On ne peut pas se marier avant 18 ans » est un exemple de règle impérative."}],
+   ex:"Impérative = on ne peut pas y déroger (mariage avant 18 ans impossible). Supplétive = roue de secours (régime matrimonial légal, sauf contrat de mariage)."},
+  {id:"e1-c3", type:"card", card:{t:"Règle impérative vs règle supplétive",
+    def:"**Impérative** : s'impose en toute circonstance, on ne peut pas y déroger même si tout le monde est d'accord. **Supplétive** : s'applique seulement si les personnes n'ont rien prévu d'autre.",
+    ex:"Impossible de se marier avant 18 ans (impérative) · régime matrimonial légal, sauf contrat de mariage (supplétive).",
+    art:"Mnémo : supplétive = roue de secours."},
+   lines:["Carte à retenir : impérative, on ne déroge pas. Supplétive, c'est la roue de secours."]},
+  /* ---------- 7. MORALE & RELIGION ---------- */
+  {id:"e1-08", type:"narr", title:"La morale et la règle religieuse", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:6, w:78, items:[
+      {i:"💭", h:"La morale", p:"Principes de conduite fondés sur des valeurs partagées par un groupe, ou propres à un individu.", x:"Sanction informelle : interne (remords) ou externe (désapprobation du groupe).", xat:1},
+      {i:"🙏", h:"La règle religieuse", p:"Vient d'une croyance.", x:"Sanction spirituelle, qui ne concerne que les croyants.", at:2}]},
+    {c:"bubble", x:22, y:74, w:72, at:3, t:"Karim a oublié l'anniversaire de Léa : pas d'amende… mais des remords et des regards noirs. Ça, c'est la morale !"}
+   ],
+   lines:[
+    "La morale : des principes de conduite fondés sur des valeurs partagées par un groupe, ou propres à un individu.",
+    "Sa sanction est informelle. Interne : les remords. Externe : la désapprobation du groupe.",
+    "La règle religieuse vient d'une croyance. Sa sanction est spirituelle, et ne concerne que les croyants.",
+    "Karim a oublié l'anniversaire de Léa ? Pas d'amende. Juste des remords et des regards noirs. Ça, c'est la morale."
+   ]},
+  {id:"e1-09", type:"narr", title:"Droit et morale ne se confondent pas", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:4, w:78, k:"Attention", t:"Droit ≠ morale"},
+    {c:"board", x:20, y:25, w:78, items:[
+      {i:"⏳", t:"Certaines règles de droit sont contraires à la morale", s:"la prescription : après un certain délai, plus de poursuites (6 ans pour un délit)", at:0, sat:1},
+      {i:"🕊️", t:"Le droit peut faire évoluer la morale", s:"1981 : abolition de la peine de mort, alors qu'une majorité de Français y était opposée", at:2}]},
+    {c:"stamp", x:60, y:68, at:3, t:"Retour ? Inenvisageable", s:"aujourd'hui"}
+   ],
+   lines:[
+    "Attention : droit et morale ne se confondent pas. Certaines règles de droit sont même contraires à la morale.",
+    "Exemple : la prescription. Après un certain délai, on ne peut plus être poursuivi. Pour un délit, c'est 6 ans.",
+    "Et le droit peut faire évoluer la morale. En 1981, lors de l'abolition de la peine de mort, une majorité de Français y était opposée.",
+    "Aujourd'hui, son retour paraît inenvisageable."
+   ]},
+  {id:"e1-q5", type:"vf", title:"Vrai ou faux ? 10 secondes chrono !",
+   items:[
+    {t:"Pour un délit, la prescription est de 6 ans.", a:true, ex:"Vrai : après 6 ans, on ne peut plus être poursuivi pour un délit. Une règle de droit… pas forcément morale !"},
+    {t:"En 1981, une majorité de Français voulait abolir la peine de mort.", a:false, ex:"Faux : une majorité y était OPPOSÉE. C'est le droit qui a fait évoluer la morale."},
+    {t:"La sanction de la morale peut être une amende.", a:false, ex:"Faux : la sanction de la morale est informelle (remords, désapprobation du groupe). L'amende, c'est le droit."},
+    {t:"La sanction de la règle religieuse ne concerne que les croyants.", a:true, ex:"Vrai : elle vient d'une croyance, et sa sanction est spirituelle."}]},
+  {id:"e1-10", type:"narr", title:"L'éthique", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:4, w:78, k:"Dernier type", t:"L'éthique"},
+    {c:"def", x:20, y:26, w:78, t:"Proche de la morale, mais elle concerne les principes de conduite dans le cadre d'une **profession**. Elle se rapproche de la **déontologie**."},
+    {c:"icon", x:38, y:55, at:1, e:"🩺", size:9},
+    {c:"bubble", x:50, y:58, w:40, at:1, t:"Le secret médical du médecin"},
+    {c:"bubble", x:22, y:82, w:74, at:2, cls:"shout", t:"La recette secrète de la sauce de Léa ? Ça, c'est du business 😉"}
+   ],
+   lines:[
+    "Dernier type : l'éthique. Proche de la morale, elle concerne les principes de conduite dans le cadre d'une profession.",
+    "Elle se rapproche de la déontologie. Exemple : le secret médical du médecin.",
+    "La recette secrète de la sauce de Léa ? Ça, ce n'est pas de l'éthique… c'est du business."
+   ]},
+  {id:"e1-c4", type:"card", card:{t:"Droit, morale, religion, éthique",
+    def:"Même contenu possible (« ne pas tuer »), mais pas la même façon d'être **posée et sanctionnée**. Morale : sanction informelle. Religion : sanction spirituelle, pour les croyants. Éthique : principes d'une profession (déontologie).",
+    ex:"Remords, désapprobation du groupe (morale) · secret médical du médecin (éthique).",
+    art:"Droit ≠ morale : prescription de 6 ans pour un délit · abolition de la peine de mort en 1981."},
+   lines:["Carte à retenir : droit, morale, religion, éthique. Même contenu possible, sanctions différentes."]},
+  {id:"e1-q6", type:"match", title:"À chaque règle sa sanction",
+   q:"Associe chaque type de règle à ce qui la caractérise.",
+   pairs:[
+    {l:"⚖️ Règle de droit", r:"Sanction par l'État : amende, prison, dommages et intérêts"},
+    {l:"💭 Règle morale", r:"Sanction informelle : remords, désapprobation du groupe"},
+    {l:"🙏 Règle religieuse", r:"Sanction spirituelle, qui ne concerne que les croyants"},
+    {l:"🩺 Règle éthique", r:"Principes de conduite d'une profession : le secret médical"}],
+   ex:"La différence entre ces règles n'est pas forcément leur contenu, mais la manière dont elles sont posées et sanctionnées."},
+  /* ---------- 8. BRANCHES ---------- */
+  {id:"e1-11", type:"narr", title:"Le droit public", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Les branches du droit", t:"🏛️ Le droit public"},
+    {c:"def", x:20, y:21, w:78, at:1, t:"Rapports entre personnes publiques et personnes privées, fonctionnement des personnes publiques, relations entre États. Objectif : l'**intérêt général**."},
+    {c:"cols", x:20, y:48, w:78, at:2, items:[
+      {i:"📜", h:"Constitutionnel", p:"organisation et fonctionnement de l'État"},
+      {i:"🏢", h:"Administratif", p:"administration et services publics"},
+      {i:"💶", h:"Fiscal", p:"impôts et taxes", x:"impôt sur le revenu, TVA"}]},
+    {c:"mnemo", x:20, y:80, w:50, at:3, t:"C·A·F : « la CAF, c'est public ! »"}
+   ],
+   lines:[
+    "Les règles de droit sont nombreuses : on les range par branches. Grande distinction : droit public contre droit privé.",
+    "Le droit public régit les rapports avec les personnes publiques, leur fonctionnement et les relations entre États. Objectif : l'intérêt général.",
+    "Ses branches : constitutionnel pour l'État, administratif pour l'administration et les services publics, fiscal pour les impôts et taxes, comme la TVA.",
+    "Mnémo : C, A, F. La CAF, c'est public !"
+   ]},
+  {id:"e1-12", type:"narr", title:"Le droit privé", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Les branches du droit", t:"🤝 Le droit privé"},
+    {c:"def", x:20, y:21, w:78, t:"Relations des personnes privées entre elles. Objectif : **concilier les intérêts** des personnes concernées."},
+    {c:"cols", x:20, y:42, w:78, items:[
+      {i:"📗", h:"Civil", p:"le droit commun", x:"famille, propriété, contrats", at:1},
+      {i:"🛒", h:"Commercial", p:"commerçants et entreprises", at:2},
+      {i:"🏭", h:"Sociétés", p:"création et fonctionnement", x:"SARL, SAS", at:2},
+      {i:"👷", h:"Social", p:"droit du travail et de la sécurité sociale", at:2}]},
+    {c:"mnemo", x:20, y:80, w:50, at:3, t:"2 C + 2 S : Civil, Commercial, Sociétés, Social."}
+   ],
+   lines:[
+    "Le droit privé régit les relations des personnes privées entre elles. Objectif : concilier les intérêts de chacun.",
+    "Le droit civil, c'est le droit commun : il s'applique quand aucune règle spécifique n'existe. Famille, propriété, contrats.",
+    "Puis le droit commercial, le droit des sociétés, pour une SARL ou une SAS, et le droit social : travail et sécurité sociale.",
+    "Astuce : deux C, deux S."
+   ]},
+  {id:"e1-q7", type:"qcm", title:"Le Croc'Truck devient une société",
+   q:"Léa et Karim veulent transformer le Croc'Truck en SAS. Quelle branche du droit règle la création de leur société ?",
+   opts:["Le droit fiscal", "Le droit constitutionnel", "Le droit des sociétés", "Le droit administratif"],
+   a:2,
+   ex:"Le **droit des sociétés** (droit privé) règle la création et le fonctionnement des sociétés : SARL, SAS. Les trois autres sont des branches du droit public."},
+  {id:"e1-13", type:"narr", title:"Les branches mixtes", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Ni tout l'un, ni tout l'autre", t:"Les branches « mixtes »"},
+    {c:"cols", x:20, y:25, w:78, items:[
+      {i:"🚔", h:"Droit pénal", p:"Public : il organise la manière dont l'État punit les comportements jugés inacceptables.", x:"Privé : il encadre les relations entre personnes privées → ne pas tuer, ne pas voler.", xat:1},
+      {i:"🌱", h:"Droit de l'environnement", p:"Utilisation, gestion et protection de l'environnement contre les atteintes écologiques.", at:2}]}
+   ],
+   lines:[
+    "Certaines branches sont mixtes. Le droit pénal est public : il organise la manière dont l'État punit les comportements jugés inacceptables.",
+    "Et il est privé : il encadre les relations entre personnes privées. Ne pas tuer, ne pas voler.",
+    "Enfin, le droit de l'environnement protège l'environnement contre les atteintes écologiques."
+   ]},
+  {id:"e1-q8", type:"dnd", title:"Public, privé ou mixte ?",
+   q:"Range chaque situation du Croc'Truck dans la bonne branche du droit.",
+   bins:[{id:"pub", l:"🏛️ Droit public"}, {id:"pri", l:"🤝 Droit privé"}, {id:"mix", l:"⚖️ Branche mixte"}],
+   items:[
+    {t:"Léa reverse la TVA de ses ventes", b:"pub", w:"droit fiscal"},
+    {t:"Léa et Karim rédigent les statuts de leur SAS", b:"pri", w:"droit des sociétés"},
+    {t:"Léa embauche un étudiant pour l'été", b:"pri", w:"droit social"},
+    {t:"Un voleur part avec la caisse et l'État le punit", b:"mix", w:"droit pénal"},
+    {t:"L'organisation et le fonctionnement de l'État", b:"pub", w:"droit constitutionnel"},
+    {t:"Léa signe un contrat avec son fournisseur de pain", b:"pri", w:"droit civil (contrats)"},
+    {t:"Les règles qui protègent la place contre la pollution", b:"mix", w:"droit de l'environnement"},
+    {t:"Le fonctionnement des services publics de la mairie", b:"pub", w:"droit administratif"}],
+   ex:"Public = C·A·F (constitutionnel, administratif, fiscal). Privé = 2 C + 2 S (civil, commercial, sociétés, social). Mixtes = pénal et environnement."},
+  {id:"e1-c5", type:"card", card:{t:"Les branches du droit",
+    def:"**Droit public** : rapports avec les personnes publiques, intérêt général. **Droit privé** : relations des personnes privées entre elles, concilier les intérêts.",
+    ex:"Public : constitutionnel, administratif, fiscal · Privé : civil, commercial, sociétés, social · Mixtes : pénal, environnement.",
+    art:"Mnémo : « la CAF, c'est public » · 2 C + 2 S pour le privé."},
+   lines:["Dernière carte : les branches du droit. La CAF est publique, deux C deux S pour le privé."]},
+  /* ---------- MINI-BOSS ---------- */
+  {id:"e1-boss", type:"boss", title:"Mini-boss : le Flou Juridique",
+   qs:[
+    {id:"e1-b1", type:"qcm", q:"Quel principe empêche une loi nouvelle de s'appliquer au passé ?",
+     opts:["La force obligatoire", "La non-rétroactivité (art. 2 C. civ.)", "La prescription", "La règle supplétive"], a:1,
+     ex:"Une loi nouvelle ne s'applique que pour l'avenir : c'est la **non-rétroactivité** (art. 2 C. civ.)."},
+    {id:"e1-b2", type:"vf", items:[{t:"La sanction de la règle religieuse concerne tout le monde, croyants ou non.", a:false,
+     ex:"Faux : la sanction de la règle religieuse est spirituelle et ne concerne que les croyants."}]},
+    {id:"e1-b3", type:"error", intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"Le droit constitutionnel organise le fonctionnement de l'État."},
+      {t:"Le droit fiscal fait partie du droit privé.", bad:true, fix:"Faux : le droit fiscal (impôts et taxes) appartient au droit PUBLIC. La CAF, c'est public !"},
+      {t:"Le droit social regroupe le droit du travail et de la sécurité sociale."},
+      {t:"Le droit pénal est à la fois public et privé."}],
+     ex:"Public = constitutionnel, administratif, fiscal."},
+    {id:"e1-b4", type:"qcm", q:"Un texte dit : « Monsieur Dupont, 12 rue des Lilas, ne doit pas vendre de crêpes. » Pourquoi n'est-ce pas une règle de droit ?",
+     opts:["Elle n'est pas générale et impersonnelle", "Elle n'est pas écrite", "Elle est rétroactive", "Elle est supplétive"], a:0,
+     ex:"Une règle de droit est **générale et impersonnelle** : elle ne peut pas viser quelqu'un en particulier."},
+    {id:"e1-b5", type:"vf", items:[{t:"Le régime matrimonial légal est un exemple de règle supplétive.", a:true,
+     ex:"Vrai : il s'applique sauf si les époux font un contrat de mariage. C'est la roue de secours !"}]}
+   ]},
+  /* ---------- CLIFFHANGER ---------- */
+  {id:"e1-14", type:"narr", kind:"cliff", title:"Cliffhanger : la lettre de la mairie", bg:"nuit",
+   vis:[
+    {c:"truck", x:2, w:38},
+    {c:"char", who:"lea", x:42, mood:"surprised"},
+    {c:"char", who:"karim", x:57, mood:"angry", at:1},
+    {c:"icon", x:76, y:18, e:"✉️", size:11, anim:"spin"},
+    {c:"bubble", x:54, y:6, w:42, at:0, until:0, r:true, t:"« Food trucks interdits dans le centre-ville. »"},
+    {c:"bubble", x:50, y:10, w:46, at:1, until:1, cls:"shout", t:"Un simple texte peut tout bloquer ?!"},
+    {c:"char", who:"client", x:80, mood:"angry", at:2, from:"r", flip:true},
+    {c:"bubble", x:56, y:10, w:40, at:2, until:2, r:true, t:"Je réclame 800 € !"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"À suivre — Épisode 2", t:"La pyramide des chefs"}
+   ],
+   lines:[
+    "Le soir même, Léa trouve une lettre de la mairie : « Food trucks interdits dans tout le centre-ville. »",
+    "@karim Un simple texte de la mairie peut tout bloquer ? Et s'il contredit la Constitution ?",
+    "Pire : un client affirme que son wrap a taché sa chemise. Il réclame 800 euros et menace d'aller au tribunal.",
+    "Qui commande qui, entre Constitution, traités, loi et règlement ? Et quel tribunal pour le client ? Épisode 2 : la pyramide des chefs."
+   ]}
+  ]
+},
+{id:"e2", season:1, num:2, title:"La pyramide des chefs", chapter:"Chapitre 2 · Le système juridique français", soon:true, scenes:[]},
+{id:"e3", season:1, num:3, title:"Tout ce que Léa possède", chapter:"Chapitre 3 · Les notions essentielles du droit civil", soon:true, scenes:[]},
+{id:"e4", season:1, num:4, title:"L'arnaque du camion", chapter:"Chapitre 4 · Le droit des contrats", soon:true, scenes:[]},
+{id:"e5", season:1, num:5, title:"L'orage", chapter:"Chapitre 5 · La responsabilité civile contractuelle", soon:true, scenes:[]},
+{id:"e6", season:2, num:6, title:"Qui dirige l'Europe ?", chapter:"Chapitre 9 · Les institutions européennes", soon:true, scenes:[]},
+{id:"e7", season:2, num:7, title:"Le voyage d'une loi européenne", chapter:"Chapitre 9 · Les institutions européennes", soon:true, scenes:[]},
+{id:"fin", season:3, num:8, title:"Le Grand Procès", chapter:"Boss final · les deux saisons", soon:true, scenes:[]}
+];
+/*DATA-END*/
+</script>
+
+<script>
+"use strict";
+/* =====================================================================
+   MOTEUR DU LECTEUR
+   ===================================================================== */
+const CPS = 15;              // caractères par seconde à 1× (estimation voix off)
+const KEY = "droitEnSerie.v1";
+const FAST = (()=>{ const m = /[?&]fast=(\d+)/.exec(location.search); return m ? +m[1] : 1; })();
+const IA_TYPES = new Set(["qcm","vf","dnd","judge","order","match","error","choice","boss"]);
+const TYPES = {
+  qcm:{n:"QCM éclair", i:"🎯"}, vf:{n:"Vrai / Faux chrono", i:"⏱️"}, dnd:{n:"Glisser-déposer", i:"🧲"},
+  judge:{n:"Tu es le juge", i:"⚖️"}, order:{n:"Remets dans l'ordre", i:"🔢"}, match:{n:"Associe", i:"🔗"},
+  error:{n:"Trouve l'erreur", i:"🔍"}, choice:{n:"À toi de choisir", i:"🎬"}, boss:{n:"Mini-boss", i:"👾"},
+  narr:{n:"Scène", i:"🎬"}, card:{n:"Carte à retenir", i:"🃏"}
+};
+const NAMES = {plume:"Plume", lea:"Léa", karim:"Karim", agent:"L'agent", client:"Le client", juge:"La juge"};
+const SPK_COLORS = {plume:"#9b8cff", lea:"#ffd23f", karim:"#4fd1a5", agent:"#7fb0ff", client:"#ff9a6b", juge:"#e9e9e9"};
+const PITCH = {plume:1, lea:1.22, karim:0.85, agent:0.75, client:0.95, juge:1.05};
+const LEVELS = ["Stagiaire","Clerc","Juriste junior","Avocat·e","Magistrat·e","Conseiller·e d'État","Grand·e juriste"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const plain = s => String(s).replace(/\*\*/g, "");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- normalisation des données ---------- */
+const QX = {};   // index de toutes les questions (pour la répétition espacée)
+EPISODES.forEach((ep, ei) => {
+  ep.scenes.forEach((s, si) => {
+    s.ep = ei; s.idx = si;
+    if (s.type === "card" && !s.lines) s.lines = ["Carte à retenir : " + plain(s.card.t) + "."];
+    if (s.lines) s.lines = s.lines.map(l => { const m = /^@(\w+)\s+/.exec(l); return m ? {who:m[1], t:l.slice(m[0].length)} : {who:"plume", t:l}; });
+    if (IA_TYPES.has(s.type) && s.type !== "boss") {
+      if (s.type === "vf") s.items.forEach((it, k) => { QX[s.id + "#" + k] = {type:"vf", id:s.id + "#" + k, items:[it], ep:ei, scene:si}; });
+      else QX[s.id] = Object.assign({}, s, {ep:ei, scene:si});
+    }
+    if (s.type === "boss") s.qs.forEach(q => {
+      q.boss = true;
+      if (q.type === "vf") q.items.forEach((it, k) => { QX[q.id + (k ? "#" + k : "")] = {type:"vf", id:q.id + (k ? "#" + k : ""), items:[it], ep:ei, scene:si, boss:true}; });
+      else QX[q.id] = Object.assign({}, q, {ep:ei, scene:si});
+    });
+  });
+});
+const lineDur = t => Math.max(1.8, plain(t).length / CPS + 0.4);   // secondes à 1×
+function sceneDur(s) {
+  if (s.lines && (s.type === "narr" || s.type === "card")) return s.lines.reduce((a, l) => a + lineDur(l.t) + 0.3, 0) + (s.type === "card" ? 1.8 : 0.5);
+  const est = {boss:100, dnd:60, match:45, judge:40, vf:40, choice:30, error:30, order:40, qcm:25};   // temps de jeu moyen estimé
+  return est[s.type] || 30;
+}
+
+/* ---------- sauvegarde ---------- */
+function defaults() { return {ep:0, i:0, xp:0, streak:0, best:0, badges:[], cards:[], missed:[], done:{}, reached:{}, seen:{}, settings:{voice:true, cc:true, speed:1, voiceName:"", sfx:true, chrono:true}}; }
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw), d = defaults(); return Object.assign(d, o, {settings:Object.assign(d.settings, o.settings || {})}); } } catch (e) {}
+  return defaults();
+}
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* =====================================================================
+   DESSINS (SVG maison)
+   ===================================================================== */
+const PEOPLE = {
+  lea:{skin:"#f3c9a8", hair:"#6b3e22", style:"pony", top:"#ffd23f", apron:"#ff6b5a", legs:"#2f3a66", shoe:"#2a2a2a"},
+  karim:{skin:"#c68b5e", hair:"#1d1715", style:"cap", cap:"#16a39a", beard:1, top:"#3f8f5b", legs:"#3a3a52", shoe:"#f2f2f2"},
+  agent:{skin:"#e9b996", hair:"#4a4a4a", style:"kepi", top:"#26478c", legs:"#1c2c55", shoe:"#111", badge:1},
+  client:{skin:"#f0c9a0", hair:"#a06a3a", style:"short", top:"#e8eefc", tie:"#c2185b", legs:"#3b3f58", shoe:"#222"},
+  juge:{skin:"#d9a27c", hair:"#3a2a20", style:"bob", top:"#1b1b1b", legs:"#1b1b1b", shoe:"#111", jabot:1}
+};
+function personSVG(who, mood) {
+  const p = PEOPLE[who] || PEOPLE.client; mood = mood || "happy";
+  const mouths = {
+    happy:'<path class="mouth" d="M42 62 Q50 71 58 62 Z" fill="#8a2f25" stroke="#5a1f18" stroke-width="1.5"/>',
+    neutral:'<path class="mouth" d="M44 65 L56 65" stroke="#5a1f18" stroke-width="2.6" stroke-linecap="round" fill="none"/>',
+    worried:'<path class="mouth" d="M43 67 Q47 62 50 66 Q53 70 57 65" stroke="#5a1f18" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+    angry:'<path class="mouth" d="M43 68 Q50 61 57 68" stroke="#5a1f18" stroke-width="2.8" fill="none" stroke-linecap="round"/>',
+    surprised:'<ellipse class="mouth" cx="50" cy="66" rx="4" ry="5" fill="#5a1f18"/>'
+  };
+  const brows = {
+    angry:'<path d="M37 44 L46 47 M63 44 L54 47" stroke="#2a1a12" stroke-width="2.6" stroke-linecap="round"/>',
+    worried:'<path d="M37 46 L45 43 M63 46 L55 43" stroke="#2a1a12" stroke-width="2.2" stroke-linecap="round"/>',
+    surprised:'<path d="M37 42 Q41 39 45 42 M55 42 Q59 39 63 42" stroke="#2a1a12" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+  };
+  let hairBack = "", hairFront = "";
+  if (p.style === "pony") { hairBack = `<ellipse cx="76" cy="50" rx="7" ry="15" fill="${p.hair}" transform="rotate(20 76 50)"/>`; hairFront = `<path d="M27 52 Q27 26 50 25 Q73 26 73 52 Q68 37 54 36 Q44 42 30 44 Z" fill="${p.hair}"/><circle cx="70" cy="34" r="5" fill="#ff6b5a"/>`; }
+  if (p.style === "cap") hairFront = `<path d="M28 50 Q28 30 50 29 Q72 30 72 50 Q66 40 50 40 Q34 40 28 50Z" fill="${p.hair}"/><path d="M28 42 Q30 22 50 22 Q70 22 72 42 Z" fill="${p.cap}"/><path d="M28 41 L10 44 L12 48 L30 45 Z" fill="${p.cap}" opacity=".85"/>`;
+  if (p.style === "kepi") hairFront = `<path d="M29 48 Q29 33 50 32 Q71 33 71 48 Q64 40 50 40 Q36 40 29 48Z" fill="${p.hair}"/><path d="M31 36 L69 36 L66 18 L34 18 Z" fill="#1c2c55"/><rect x="31" y="31" width="38" height="4" fill="#e0b13c"/><path d="M28 36 L74 36 L70 42 L32 42 Z" fill="#111"/>`;
+  if (p.style === "short") hairFront = `<path d="M27 50 Q27 27 50 26 Q73 27 73 50 Q66 35 50 35 Q34 35 27 50Z" fill="${p.hair}"/>`;
+  if (p.style === "bob") { hairBack = `<path d="M24 60 Q22 26 50 24 Q78 26 76 60 Z" fill="${p.hair}"/>`; hairFront = `<path d="M27 48 Q30 28 50 27 Q70 28 73 48 Q60 36 44 38 Q34 40 27 48Z" fill="${p.hair}"/>`; }
+  const beard = p.beard ? `<path d="M29 54 Q31 77 50 78 Q69 77 71 54 Q66 70 50 71 Q34 70 29 54Z" fill="${p.hair}"/>` : "";
+  const apron = p.apron ? `<path d="M37 100 L63 100 L66 146 L34 146 Z" fill="${p.apron}"/><path d="M37 100 L44 86 M63 100 L56 86" stroke="${p.apron}" stroke-width="3"/><circle cx="50" cy="118" r="7" fill="#fff" opacity=".9"/><text x="50" y="122" font-size="10" text-anchor="middle" font-weight="900" fill="${p.apron}">C</text>` : "";
+  const badge = p.badge ? `<path d="M60 100 l2.5 5 5.5 .8 -4 3.9 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -3.9 5.5 -.8z" fill="#e0b13c"/>` : "";
+  const tie = p.tie ? `<path d="M48 88 L52 88 L54 112 L50 118 L46 112 Z" fill="${p.tie}"/>` : "";
+  const jabot = p.jabot ? `<path d="M44 86 L56 86 L53 104 L50 100 L47 104 Z" fill="#fff"/>` : "";
+  return `<svg viewBox="0 0 100 200" aria-hidden="true">
+  ${hairBack}
+  <rect x="39" y="140" width="9" height="50" rx="3" fill="${p.legs}"/><rect x="52" y="140" width="9" height="50" rx="3" fill="${p.legs}"/>
+  <ellipse cx="42" cy="192" rx="9" ry="4.5" fill="${p.shoe}"/><ellipse cx="58" cy="192" rx="9" ry="4.5" fill="${p.shoe}"/>
+  <rect x="18" y="92" width="11" height="46" rx="5.5" fill="${p.top}" transform="rotate(8 23 92)"/><rect x="71" y="92" width="11" height="46" rx="5.5" fill="${p.top}" transform="rotate(-8 77 92)"/>
+  <circle cx="20" cy="139" r="5.5" fill="${p.skin}"/><circle cx="80" cy="139" r="5.5" fill="${p.skin}"/>
+  <path d="M29 94 Q50 80 71 94 L72 146 L28 146 Z" fill="${p.top}"/>
+  ${apron}${badge}${tie}${jabot}
+  <rect x="45" y="72" width="10" height="12" fill="${p.skin}"/>
+  <circle cx="27" cy="54" r="5" fill="${p.skin}"/><circle cx="73" cy="54" r="5" fill="${p.skin}"/>
+  <circle cx="50" cy="52" r="23" fill="${p.skin}"/>
+  ${beard}${hairFront}
+  <g class="eyes"><circle cx="42" cy="53" r="3" fill="#1d1b33"/><circle cx="58" cy="53" r="3" fill="#1d1b33"/><circle cx="43" cy="52" r="1" fill="#fff"/><circle cx="59" cy="52" r="1" fill="#fff"/></g>
+  ${brows[mood] || ""}
+  <circle cx="36" cy="61" r="3.6" fill="#ff7b7b" opacity=".3"/><circle cx="64" cy="61" r="3.6" fill="#ff7b7b" opacity=".3"/>
+  ${mouths[mood] || mouths.happy}
+</svg>`;
+}
+function owlSVG() {
+  return `<svg viewBox="0 0 100 200" aria-hidden="true">
+  <path d="M38 190 l-4 6 M38 190 l0 7 M38 190 l4 6 M62 190 l-4 6 M62 190 l0 7 M62 190 l4 6" stroke="#f6a531" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="50" cy="146" rx="34" ry="46" fill="#8b6a4e"/>
+  <ellipse cx="17" cy="146" rx="9" ry="28" fill="#6f533c" transform="rotate(10 17 146)"/><ellipse cx="83" cy="146" rx="9" ry="28" fill="#6f533c" transform="rotate(-10 83 146)"/>
+  <ellipse cx="50" cy="156" rx="22" ry="31" fill="#f1e2c2"/>
+  <path d="M38 142 q4 4 8 0 M54 142 q4 4 8 0 M44 156 q4 4 8 0 M38 170 q4 4 8 0 M54 170 q4 4 8 0" stroke="#c9b08a" stroke-width="2" fill="none"/>
+  <path d="M42 116 L50 128 L58 116 Z" fill="#fff"/><path d="M50 116 L50 128" stroke="#ddd"/>
+  <path d="M22 76 L28 56 L38 70 Z M78 76 L72 56 L62 70 Z" fill="#6f533c"/>
+  <ellipse cx="50" cy="92" rx="33" ry="28" fill="#8b6a4e"/>
+  <g class="eyes"><circle cx="37" cy="92" r="11" fill="#fff"/><circle cx="63" cy="92" r="11" fill="#fff"/><circle cx="38" cy="93" r="5" fill="#1d1b33"/><circle cx="62" cy="93" r="5" fill="#1d1b33"/><circle cx="39.5" cy="91" r="1.6" fill="#fff"/><circle cx="63.5" cy="91" r="1.6" fill="#fff"/></g>
+  <circle cx="37" cy="92" r="13" fill="none" stroke="#1d1b33" stroke-width="2.2"/><circle cx="63" cy="92" r="13" fill="none" stroke="#1d1b33" stroke-width="2.2"/><path d="M50 92 h0" stroke="#1d1b33" stroke-width="2.2"/>
+  <path d="M45 103 L55 103 L50 111 Z" fill="#f6a531"/>
+  <path class="mouth" d="M47 111 L53 111 L50 115 Z" fill="#d88a1c"/>
+  <path d="M16 66 L50 54 L84 66 L50 78 Z" fill="#1d1b33"/><rect x="34" y="68" width="32" height="8" fill="#1d1b33"/>
+  <path d="M50 66 L80 72 L80 86" stroke="#ffb547" stroke-width="2" fill="none"/><circle cx="80" cy="88" r="3.5" fill="#ffb547"/>
+</svg>`;
+}
+function truckSVG(night) {
+  let stripes = ""; for (let k = 0; k < 8; k++) stripes += `<rect x="${36 + k * 20}" y="40" width="20" height="16" fill="${k % 2 ? "#fff" : "#e2483d"}"/>`;
+  return `<svg viewBox="0 0 320 190" aria-hidden="true">
+  <ellipse cx="160" cy="176" rx="150" ry="10" fill="rgba(0,0,0,.25)"/>
+  <rect x="10" y="30" width="250" height="122" rx="16" fill="#ff7a59"/>
+  <path d="M250 62 L292 62 Q306 64 311 92 L311 152 L250 152 Z" fill="#ff9b6b"/>
+  <path d="M258 70 L288 70 Q298 72 301 94 L258 94 Z" fill="${night ? "#3a4a8a" : "#bfe6ff"}"/>
+  <rect x="40" y="56" width="150" height="54" rx="4" fill="${night ? "#ffd86b" : "#2d2a4a"}"/>
+  <rect x="34" y="108" width="162" height="9" rx="3" fill="#ffd23f"/>
+  ${stripes}
+  <path d="M36 56 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0" fill="#e2483d"/>
+  <rect x="70" y="6" width="130" height="28" rx="9" fill="#ffd23f"/>
+  <text x="135" y="26" font-size="17" font-weight="900" text-anchor="middle" fill="#1d1b33" font-family="system-ui,sans-serif">Croc'Truck</text>
+  <rect x="203" y="60" width="40" height="48" rx="4" fill="#1d1b33"/><path d="M209 72 h28 M209 82 h22 M209 92 h26" stroke="#fff" stroke-width="2.5" opacity=".8"/>
+  <circle cx="72" cy="152" r="21" fill="#222"/><circle cx="72" cy="152" r="8" fill="#bbb"/>
+  <circle cx="236" cy="152" r="21" fill="#222"/><circle cx="236" cy="152" r="8" fill="#bbb"/>
+</svg>`;
+}
+function bgSVG(kind) {
+  if (kind === "classe") return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3352"/><stop offset="1" stop-color="#1d2238"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#gw)"/>
+    <rect x="270" y="40" width="1300" height="700" rx="18" fill="#7a5233"/><rect x="290" y="60" width="1260" height="660" rx="10" fill="#21473a"/>
+    <path d="M340 140 q60 -40 120 0 M1380 640 q40 -30 90 0 M1420 120 l40 40 M1460 120 l-40 40" stroke="#d8efe3" stroke-width="5" opacity=".18" fill="none"/>
+    <rect x="0" y="790" width="1600" height="110" fill="#3a2c25"/><rect x="270" y="728" width="1300" height="18" rx="5" fill="#8a6040"/></svg>`;
+  if (kind === "nuit") {
+    let st = ""; for (let k = 0; k < 40; k++) st += `<circle cx="${(k * 397) % 1600}" cy="${(k * 131) % 420}" r="${k % 3 ? 2 : 3.2}" fill="#fff" opacity="${0.4 + (k % 5) / 10}"/>`;
+    let b = ""; const hs = [380, 300, 450, 340, 410, 280, 360];
+    hs.forEach((h, k) => { b += `<rect x="${k * 230}" y="${700 - h}" width="210" height="${h}" fill="#161b44"/>`; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) if ((k + r + c) % 3) b += `<rect x="${k * 230 + 30 + c * 60}" y="${720 - h + r * 70}" width="28" height="36" fill="#ffd86b" opacity=".7"/>`; });
+    return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f2e"/><stop offset="1" stop-color="#2a2f6b"/></linearGradient></defs><rect width="1600" height="900" fill="url(#gn)"/>${st}<circle cx="1360" cy="140" r="60" fill="#fff6d0"/><circle cx="1385" cy="125" r="56" fill="#141a45"/>${b}<rect y="700" width="1600" height="200" fill="#2a2640"/><path d="M0 760 H1600" stroke="#3b3658" stroke-width="6"/></svg>`;
+  }
+  // place du marché
+  let b = ""; const cols = ["#f2b5a0","#f7d9a8","#bfd8c2","#c9c3f0","#f3c6d8","#a8d4f0","#f2c48f"]; const hs = [360, 290, 420, 330, 390, 300, 370];
+  hs.forEach((h, k) => { b += `<rect x="${k * 230}" y="${690 - h}" width="215" height="${h}" fill="${cols[k]}"/><rect x="${k * 230}" y="${690 - h}" width="215" height="16" fill="rgba(0,0,0,.1)"/>`; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) b += `<rect x="${k * 230 + 28 + c * 62}" y="${720 - h + r * 72}" width="30" height="40" rx="4" fill="#7fb3d9" opacity=".75"/>`; });
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#e3f4ff"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#gs)"/><circle cx="1380" cy="120" r="70" fill="#ffd65a"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="300" cy="120" rx="90" ry="28"/><ellipse cx="360" cy="100" rx="60" ry="30"/><ellipse cx="900" cy="80" rx="80" ry="24"/></g>
+    ${b}
+    <g><rect x="1488" y="520" width="16" height="170" fill="#7a5233"/><circle cx="1496" cy="500" r="70" fill="#5cb85c"/><rect x="128" y="540" width="14" height="150" fill="#7a5233"/><circle cx="135" cy="520" r="58" fill="#4fae55"/></g>
+    <rect y="690" width="1600" height="210" fill="#d9c7a6"/><rect y="690" width="1600" height="14" fill="#b9a583"/>
+    <path d="M0 790 H1600 M200 704 V900 M600 704 V900 M1000 704 V900 M1400 704 V900" stroke="#c7b391" stroke-width="4"/></svg>`;
+}
+function homeCast() { return `<div style="height:100%;aspect-ratio:1/2">${owlSVG()}</div><div style="height:100%;aspect-ratio:1/2">${personSVG("lea","happy")}</div><div style="height:100%;aspect-ratio:1/2">${personSVG("karim","happy")}</div>`; }
+
+/* =====================================================================
+   SCÈNE : construction des éléments visuels
+   ===================================================================== */
+const stage = $("#stage");
+function place(d, o) {
+  if (o.x != null) d.style.left = o.x + "%";
+  if (o.y != null) d.style.top = o.y + "%";
+  if (o.w != null) d.style.width = o.w + "%";
+}
+function atAttr(d, at, until) { d.dataset.at = at || 0; if (until != null) d.dataset.until = until; }
+function mkEl(o) {
+  const d = document.createElement("div");
+  d.className = "el " + o.c + (o.cls ? " " + o.cls : "");
+  atAttr(d, o.at, o.until);
+  switch (o.c) {
+    case "char":
+      d.classList.add("who-" + o.who); if (o.flip) d.classList.add("flip"); if (o.from) d.classList.add("from-" + o.from); if (o.small) d.classList.add("small");
+      d.dataset.who = o.who; d.style.left = o.x + "%";
+      d.innerHTML = `<div class="bob">${o.who === "plume" ? owlSVG() : personSVG(o.who, o.mood)}</div>`; break;
+    case "truck": d.style.left = o.x + "%"; d.style.width = (o.w || 38) + "%"; d.innerHTML = truckSVG(stage.dataset.bg === "nuit"); break;
+    case "bubble": place(d, o); if (o.r) d.classList.add("r"); d.innerHTML = md(o.t); break;
+    case "title": place(d, o); d.innerHTML = (o.k ? `<div class="k">${esc(o.k)}</div><br>` : "") + `<div class="t">${md(o.t)}</div>`; break;
+    case "def": place(d, o); d.classList.add("paper"); d.innerHTML = md(o.t); break;
+    case "board": place(d, o); d.classList.add("paper");
+      d.innerHTML = (o.h ? `<h3>${md(o.h)}</h3>` : "") + "<ul>" + o.items.map(it =>
+        `<li data-at="${it.at || 0}"><span class="i">${it.i || "•"}</span><span>${md(it.t)}${it.s ? `<small data-at="${it.sat != null ? it.sat : (it.at || 0)}">→ <i>${md(it.s)}</i></small>` : ""}</span></li>`).join("") + "</ul>"; break;
+    case "cols": place(d, o); d.classList.add("n" + o.items.length); d.style.gridTemplateColumns = `repeat(${o.items.length},1fr)`;
+      d.innerHTML = o.items.map(it => `<div class="c" data-at="${it.at != null ? it.at : (o.at || 0)}"><div class="i">${it.i || ""}</div><h4>${md(it.h)}</h4>${it.p ? `<p>${md(it.p)}</p>` : ""}${it.x ? `<p class="x" data-at="${it.xat != null ? it.xat : (it.at != null ? it.at : (o.at || 0))}">→ ${md(it.x)}</p>` : ""}</div>`).join(""); break;
+    case "stamp": place(d, o); d.innerHTML = md(o.t) + (o.s ? `<small>${esc(o.s)}</small>` : ""); break;
+    case "mnemo": place(d, o); d.innerHTML = md(o.t); break;
+    case "icon": place(d, o); d.style.fontSize = (o.size || 8) + "cqw"; if (o.anim) d.classList.add(o.anim); d.textContent = o.e; break;
+    case "quote": place(d, o); d.innerHTML = md(o.t); break;
+  }
+  return d;
+}
+function cardEl(c) {
+  const d = document.createElement("div"); d.className = "el cardbig"; d.dataset.at = 0;
+  d.innerHTML = `<div class="ch">🃏 CARTE À RETENIR</div><h3>${md(c.t)}</h3>
+   <div class="row"><span class="h">📖</span><p>${md(c.def)}</p></div>
+   <div class="row ex"><span class="h">💡</span><p>${md(c.ex)}</p></div>
+   <div class="row art"><span class="h">📌</span><p>${md(c.art)}</p></div>`;
+  return d;
+}
+function renderStage(s, dim) {
+  const ep = EPISODES[E.ep];
+  let src = s;
+  if (IA_TYPES.has(s.type)) { for (let k = s.idx - 1; k >= 0; k--) { if (ep.scenes[k].type === "narr") { src = ep.scenes[k]; break; } } }
+  stage.innerHTML = ""; stage.classList.toggle("dim", !!dim || IA_TYPES.has(s.type));
+  stage.classList.toggle("cardscene", src.type === "card");
+  if (src.type === "card") { stage.dataset.bg = "classe"; stage.innerHTML = `<div class="bgl">${bgSVG("classe")}</div>`; stage.appendChild(cardEl(src.card)); }
+  else if (src.vis) { stage.dataset.bg = src.bg || "classe"; stage.innerHTML = `<div class="bgl">${bgSVG(src.bg || "classe")}</div>`; src.vis.forEach(o => stage.appendChild(mkEl(o))); }
+  else { stage.dataset.bg = "classe"; stage.innerHTML = `<div class="bgl">${bgSVG("classe")}</div>`; }
+  reveal(-1);
+  if (src !== s) reveal(99, true);
+}
+function reveal(n, all) {
+  stage.querySelectorAll("[data-at]").forEach(e => {
+    const a = +e.dataset.at, u = e.dataset.until;
+    e.classList.toggle("on", all ? u === undefined : (a <= n && (u === undefined || n <= +u)));
+  });
+}
+function talk(who) { stage.querySelectorAll(".char").forEach(c => c.classList.toggle("talk", !!who && c.dataset.who === who)); }
+
+/* =====================================================================
+   VOIX OFF (speechSynthesis) + sous-titres
+   ===================================================================== */
+const TTS = {ok:"speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined", voice:null, list:[]};
+function scoreVoice(v) {
+  let s = 0; const n = v.name.toLowerCase();
+  if (/^fr/i.test(v.lang)) s += 20; if (/fr[-_]fr/i.test(v.lang)) s += 8;
+  if (/natural|neural|online|premium|enhanced|wavenet/.test(n)) s += 10;
+  if (/google/.test(n)) s += 6;
+  if (/amélie|amelie|thomas|audrey|aurélie|denise|henri|vivienne|eloise|remy|julie|marie/.test(n)) s += 4;
+  if (/compact|espeak/.test(n)) s -= 6;
+  return s;
+}
+function loadVoices() {
+  if (!TTS.ok) return;
+  const all = speechSynthesis.getVoices() || [];
+  TTS.list = all.filter(v => /^fr/i.test(v.lang)).sort((a, b) => scoreVoice(b) - scoreVoice(a));
+  TTS.voice = TTS.list.find(v => v.name === S.settings.voiceName) || TTS.list[0] || null;
+}
+if (TTS.ok) { loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
+function toSpeech(t) {
+  return plain(t)
+    .replace(/\bart\.\s?(\d+)(?:-(\d+))?/gi, (m, a, b) => "article " + a + (b ? " tiret " + b : ""))
+    .replace(/\bC\.\s?civ\.?/g, "du Code civil")
+    .replace(/BUT GEA/g, "B.U.T. G.E.A.")
+    .replace(/G·I·O·C|G-I-O-C/g, "G, I, O, C").replace(/C·A·F/g, "C, A, F")
+    .replace(/\bXP\b/g, "X P").replace(/\bSAS\b/g, "S.A.S.").replace(/\bSARL\b/g, "S.A.R.L.").replace(/\bTVA\b/g, "T.V.A.")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "")
+    .replace(/[→·]/g, ", ").replace(/\s+/g, " ").trim();
+}
+const rate = () => (+S.settings.speed || 1) * FAST;
+const subs = $("#subs");
+function showSub(L, idle) {
+  if (!L) { subs.innerHTML = ""; return; }
+  const words = plain(L.t).split(/\s+/);
+  const col = SPK_COLORS[L.who] || "#9b8cff";
+  subs.innerHTML = `<span class="box"><span class="spk" style="background:${col}">${esc(NAMES[L.who] || "Plume")}</span>${words.map(w => `<span class="w${idle ? " p" : ""}">${esc(w)}</span>`).join(" ")}</span>`;
+  E.words = [...subs.querySelectorAll(".w")];
+}
+function highlight(p) {
+  const ws = E.words || []; if (!ws.length) return;
+  const k = Math.min(ws.length - 1, Math.floor(p * ws.length));
+  ws.forEach((w, i) => { w.classList.toggle("p", i < k); w.classList.toggle("c", i === k); });
+}
+function speakLine(L, done) {
+  const ms = lineDur(L.t) * 1000 / rate();
+  E.boundary = false; E.lineT0 = performance.now(); E.lineMs = ms;
+  clearInterval(E.wordInt);
+  E.wordInt = setInterval(() => { if (!E.boundary) highlight((performance.now() - E.lineT0) / E.lineMs); }, 90);
+  if (!S.settings.voice || !TTS.ok || FAST > 1) { later(done, ms); return; }
+  let started = false, fin = false; const t0 = performance.now();
+  const finish = () => {
+    if (fin) return; fin = true;
+    const el = performance.now() - t0;
+    if (!started && el < ms * 0.5) later(done, ms - el); else done();   // voix indisponible : on bascule sur le minuteur
+  };
+  try {
+    const u = new SpeechSynthesisUtterance(toSpeech(L.t));
+    u.lang = "fr-FR"; if (TTS.voice) u.voice = TTS.voice;
+    u.rate = Math.max(0.5, Math.min(2, +S.settings.speed || 1)); u.pitch = PITCH[L.who] || 1;
+    u.onstart = () => { started = true; E.lineT0 = performance.now(); };
+    u.onend = finish; u.onerror = finish;
+    u.onboundary = e => { if (e.name && e.name !== "word") return; E.boundary = true; highlight(e.charIndex / Math.max(1, u.text.length)); };
+    later(finish, ms * 2.5 + 5000);   // filet de sécurité si onend ne vient jamais
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    if (speechSynthesis.paused) speechSynthesis.resume();
+  } catch (e) { later(done, ms); }
+}
+function sayFree(text) {   // voix pour les interactions (sans minuterie)
+  if (!S.settings.voice || !TTS.ok || FAST > 1 || !text) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(toSpeech(text).slice(0, 600));
+    u.lang = "fr-FR"; if (TTS.voice) u.voice = TTS.voice; u.rate = Math.max(0.5, Math.min(2, +S.settings.speed || 1));
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function stopSpeech() { try { if (TTS.ok) speechSynthesis.cancel(); } catch (e) {} }
+
+/* =====================================================================
+   LECTURE
+   ===================================================================== */
+const E = {ep:0, i:0, line:0, playing:false, tok:0, timers:[], ia:false, iaTok:0};
+const cur = () => EPISODES[E.ep].scenes[E.i];
+function later(fn, ms) { const t = setTimeout(fn, ms); E.timers.push(t); return t; }
+function halt() { E.tok++; E.timers.forEach(clearTimeout); E.timers = []; clearInterval(E.wordInt); stopSpeech(); talk(null); }
+function setPlaying(p) {
+  E.playing = p;
+  $("#bPlay").textContent = p ? "⏸" : "▶"; $("#bPlay").setAttribute("aria-label", p ? "Pause" : "Lecture");
+  $("#bigplay").hidden = p || E.ia;
+}
+function goto(ep, i, autoplay) {
+  halt(); closeIA();
+  const e = EPISODES[ep]; if (!e || e.soon) return;
+  showView("player");
+  E.ep = ep;
+  if (i >= e.scenes.length) { E.i = e.scenes.length - 1; return showEnd(); }
+  E.i = Math.max(0, i); E.line = 0;
+  S.ep = ep; S.i = E.i; S.reached[e.id] = Math.max(S.reached[e.id] || 0, E.i); save();
+  const s = cur();
+  renderStage(s); buildBar(); updateInfo();
+  if (IA_TYPES.has(s.type)) { setPlaying(true); openIA(s); return; }
+  if (autoplay) { setPlaying(true); requestAnimationFrame(() => playLine()); }
+  else { setPlaying(false); reveal(0); showSub(s.lines[0], true); }
+}
+function playLine() {
+  const s = cur(); if (!s || !s.lines || !E.playing) return;
+  if (E.line >= s.lines.length) return endScene();
+  const L = s.lines[E.line];
+  reveal(E.line); talk(L.who); showSub(L);
+  if (s.type === "card" && E.line === 0) addCard(s);
+  if (E.line === 0) { S.seen[s.id] = 1; save(); }
+  const tok = E.tok;
+  speakLine(L, () => { if (tok !== E.tok) return; talk(null); highlight(1); E.line++; later(() => { if (tok === E.tok) playLine(); }, 280 / rate()); });
+}
+function endScene() {
+  const s = cur(), tok = E.tok;
+  later(() => { if (tok === E.tok) goto(E.ep, E.i + 1, true); }, (s.type === "card" ? 1800 : 450) / rate());
+}
+function play() {
+  if (E.ia) return;
+  const s = cur(); if (!s) return;
+  setPlaying(true);
+  if (E.line >= (s.lines || []).length) E.line = 0;
+  playLine();
+}
+function pause() { halt(); setPlaying(false); }
+function toggle() { if (E.ia) return; E.playing ? pause() : play(); }
+function restartLine() { if (E.playing && !E.ia) { halt(); playLine(); } }
+
+/* ---------- barre de progression ---------- */
+function epTimes() { const sc = EPISODES[E.ep].scenes; let t = 0; const off = sc.map(s => { const o = t; t += sceneDur(s); return o; }); return {off, total:t}; }
+function buildBar() {
+  const {off, total} = epTimes(), sc = EPISODES[E.ep].scenes;
+  $("#marks").innerHTML = sc.map((s, k) => {
+    if (s.type === "narr") return "";
+    const cls = s.type === "card" ? "card" : s.type === "boss" ? "boss" : "";
+    return `<span class="mk ${cls}${S.seen[s.id] || S.done[s.id] !== undefined ? " done" : ""}" style="left:${(off[k] / total * 100).toFixed(2)}%" title="${esc((TYPES[s.type] || {}).n || "")}"></span>`;
+  }).join("");
+  updateBar();
+}
+function curElapsed() {
+  const {off, total} = epTimes(), s = cur(); let t = off[E.i];
+  if (s && s.lines && (s.type === "narr" || s.type === "card")) {
+    for (let k = 0; k < Math.min(E.line, s.lines.length); k++) t += lineDur(s.lines[k].t) + 0.3;
+    if (E.playing && E.line < s.lines.length && E.lineT0) t += Math.min(lineDur(s.lines[E.line].t), (performance.now() - E.lineT0) / 1000 * (+S.settings.speed || 1));
+  }
+  return {t, total};
+}
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function updateBar() {
+  if ($("#playerView").hidden) return;
+  const {t, total} = curElapsed(), sp = +S.settings.speed || 1;
+  const p = Math.min(100, t / total * 100);
+  $("#fill").style.width = p + "%"; $("#bar").setAttribute("aria-valuenow", Math.round(p));
+  $("#time").textContent = fmt(t / sp) + " / " + fmt(total / sp);
+}
+(function loop() { if (E.playing) updateBar(); requestAnimationFrame(loop); })();
+$("#bar").addEventListener("click", ev => {
+  const r = $("#bar").getBoundingClientRect(), x = (ev.clientX - r.left) / r.width;
+  const {off, total} = epTimes(); const t = x * total; let k = 0;
+  off.forEach((o, i) => { if (o <= t) k = i; });
+  goto(E.ep, k, E.playing || true);
+});
+$("#bar").addEventListener("keydown", ev => { if (ev.key === "ArrowRight") goto(E.ep, E.i + 1, E.playing); if (ev.key === "ArrowLeft") goto(E.ep, E.i - 1, E.playing); });
+function updateInfo() {
+  const e = EPISODES[E.ep], s = cur();
+  $("#info").innerHTML = `<b>Ép. ${e.num} · ${esc(e.title)}</b> — scène ${E.i + 1}/${e.scenes.length}`;
+  $("#info2").textContent = (TYPES[s.type] ? TYPES[s.type].i + " " : "") + plain(s.title || (s.card && s.card.t) || "");
+}
+
+/* =====================================================================
+   GAMIFICATION
+   ===================================================================== */
+const level = xp => 1 + Math.floor(xp / 100);
+function updateHUD() {
+  $("#hXp").textContent = S.xp; $("#hXpBar").style.width = (S.xp % 100) + "%";
+  const lv = level(S.xp); $("#hLvl").textContent = "Niv. " + lv; $("#hLvl").title = LEVELS[Math.min(lv - 1, LEVELS.length - 1)];
+  $("#hStreak").textContent = S.streak; $("#hBadges").textContent = S.badges.length;
+}
+function toast(msg, gold) { const t = document.createElement("div"); t.className = "toast" + (gold ? " gold" : ""); t.textContent = msg; $("#toasts").appendChild(t); setTimeout(() => t.remove(), 3200); }
+function confetti() {
+  if (reduceMotion) return;
+  const cols = ["#ffb547", "#9b8cff", "#3ddc97", "#ff6b8b", "#7fb0ff"];
+  for (let k = 0; k < 26; k++) { const c = document.createElement("i"); c.className = "confetti"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[k % 5]; c.style.animationDelay = Math.random() * .4 + "s"; c.style.animationDuration = 1.2 + Math.random() + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 2800); }
+}
+let AC = null;
+function sfx(kind) {
+  if (!S.settings.sfx) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = kind === "ok" ? [660, 880] : kind === "badge" ? [523, 659, 784, 1046] : [330, 262];
+    notes.forEach((f, k) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = kind === "ko" ? "triangle" : "sine"; o.frequency.value = f; const t = AC.currentTime + k * .11; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + .22); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .25); });
+  } catch (e) {}
+}
+function giveBadge(id, e, name) {
+  if (S.badges.includes(id)) return false;
+  S.badges.push(id); save(); updateHUD(); sfx("badge"); confetti(); toast(`🏅 Badge débloqué : ${e} ${name}`, true); return true;
+}
+/** Enregistre une réponse. Une erreur ne fait jamais perdre de points. */
+function award(qid, ok, review) {
+  const first = !(qid in S.done); let gain = 0; const lv0 = level(S.xp);
+  if (ok) {
+    S.streak++; S.best = Math.max(S.best, S.streak);
+    if (first || review) { gain = review ? 5 : 10; if (S.streak >= 3) gain += 5; S.xp += gain; }
+    if (review) S.missed = S.missed.filter(x => x !== qid);
+  } else {
+    S.streak = 0; if (!S.missed.includes(qid)) S.missed.push(qid);
+  }
+  if (first) S.done[qid] = !!ok;
+  if (S.streak === 5) giveBadge("b-streak5", "🔥", "En feu (5 d'affilée)");
+  if (S.streak === 10) giveBadge("b-streak10", "☄️", "Inarrêtable (10 d'affilée)");
+  save(); updateHUD();
+  if (level(S.xp) > lv0) toast(`⬆️ Niveau ${level(S.xp)} : ${LEVELS[Math.min(level(S.xp) - 1, LEVELS.length - 1)]} !`, true);
+  return gain;
+}
+function addCard(s) {
+  if (S.cards.includes(s.id)) return;
+  S.cards.push(s.id); save(); toast("📒 Nouvelle carte dans ton classeur !");
+}
+
+/* =====================================================================
+   INTERACTIONS
+   ===================================================================== */
+const panel = $("#panel");
+function openIA(s) {
+  E.ia = true; E.iaTok++; $("#bigplay").hidden = true;
+  $("#playerView").classList.add("ia");
+  panel.hidden = false; panel.scrollTop = 0;
+  const T = TYPES[s.type];
+  panel.innerHTML = `<div class="pin"><div class="ia-head"><span class="tag${s.type === "boss" ? " boss" : ""}">${T.i} ${T.n}</span><span class="mini">À toi de jouer ! La vidéo reprend après.</span></div><h2 id="iaTitle">${md(s.title || "")}</h2><div class="iab"></div></div>`;
+  const host = panel.querySelector(".iab");
+  sayFree(introSay(s));
+  IA[s.type](s, host, () => { goto(E.ep, E.i + 1, true); }, {});
+  setTimeout(() => { const f = panel.querySelector("button:not([disabled])"); if (f) f.focus({preventScroll:true}); }, 60);
+}
+function introSay(s) {
+  if (s.type === "qcm") return s.q;
+  if (s.type === "judge") return "Tu es le juge. " + s.facts.join(" ") + " " + s.q;
+  if (s.type === "choice") return s.sit + " " + (s.q || "");
+  if (s.type === "vf") return "Vrai ou faux ? Tu as 10 secondes par affirmation.";
+  if (s.type === "boss") return "Mini-boss ! Cinq questions pour vaincre " + (EPISODES[s.ep].boss || "le boss") + ".";
+  return s.q || s.intro || s.title;
+}
+function closeIA() { if (!E.ia) return; E.ia = false; E.iaTok++; panel.hidden = true; panel.innerHTML = ""; $("#playerView").classList.remove("ia"); stopSpeech(); }
+function feedback(host, ok, html, next, qid, opt) {
+  opt = opt || {};
+  const gain = qid ? award(qid, ok, opt.review) : 0;
+  const fb = document.createElement("div"); fb.className = "fb " + (ok ? "ok" : "ko");
+  const head = ok ? (opt.okHead || "✅ Bien vu !") + (gain ? ` +${gain} XP` : "") + (S.streak >= 3 ? ` · 🔥 ${S.streak}` : "") : (opt.koHead || "🤔 Pas tout à fait…");
+  const again = !ok && !opt.review ? `<p class="again">↻ Pas de panique : cette question reviendra plus tard${opt.inBoss ? " (au Grand Procès)" : " (au mini-boss)"}.</p>` : "";
+  fb.innerHTML = `<h4>${head}</h4><div>${html}</div>${again}<div class="act"><button class="btn main nx">${opt.label || "Continuer ▶"}</button></div>`;
+  host.appendChild(fb);
+  sfx(ok ? "ok" : "ko"); if (ok && gain) confetti();
+  sayFree(fb.querySelector("h4").textContent.replace(/\+\d+ XP.*$/, "") + ". " + fb.querySelector("div").textContent);
+  const b = fb.querySelector(".nx"); b.onclick = () => { stopSpeech(); next(ok); };
+  setTimeout(() => { fb.scrollIntoView({behavior:reduceMotion ? "auto" : "smooth", block:"nearest"}); b.focus({preventScroll:true}); }, 50);
+}
+function btn(cls, html) { const b = document.createElement("button"); b.className = cls; b.innerHTML = html; return b; }
+const IA = {};
+
+IA.qcm = (q, host, done, o) => {
+  host.innerHTML = `<p class="q">${md(q.q)}</p><div class="opts"></div>`;
+  const box = host.querySelector(".opts");
+  q.opts.forEach((t, k) => {
+    const b = btn("opt", `<span class="k">${"ABCD"[k]}</span><span>${md(t)}</span>`);
+    b.onclick = () => {
+      const ok = k === q.a; box.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add("good"); else if (j === k) x.classList.add("bad"); else x.classList.add("dim"); });
+      feedback(host, ok, `<p>${md(q.ex)}</p>`, done, q.id, o);
+    };
+    box.appendChild(b);
+  });
+};
+
+IA.vf = (q, host, done, o) => {
+  let k = 0, allOk = true; const tok = E.iaTok;
+  const step = () => {
+    const it = q.items[k], qid = q.items.length > 1 ? q.id + "#" + k : (q.id.includes("#") ? q.id : q.id);
+    host.innerHTML = `<div class="vfc">Affirmation ${k + 1}/${q.items.length}${S.settings.chrono ? " · ⏱️ 10 s" : ""}</div><p class="q">${md(it.t)}</p>${S.settings.chrono ? '<div class="timer"><i></i></div>' : ""}<div class="vfb"><button class="opt v">✔ VRAI</button><button class="opt f">✘ FAUX</button></div>`;
+    const bar = host.querySelector(".timer i"), bv = host.querySelector(".v"), bf = host.querySelector(".f");
+    let answered = false; const t0 = performance.now();
+    const answer = val => {
+      if (answered) return; answered = true; bv.disabled = bf.disabled = true;
+      const ok = val === it.a; if (!ok) allOk = false;
+      (it.a ? bv : bf).classList.add("good"); if (val !== null && !ok) (val ? bv : bf).classList.add("bad");
+      const last = k === q.items.length - 1;
+      feedback(host, ok, `<p>${val === null ? "⏰ Temps écoulé ! " : ""}${md(it.ex)}</p>`, () => { if (last) done(allOk); else { k++; step(); } }, qid, Object.assign({}, o, {label:last ? "Continuer ▶" : "Affirmation suivante ▶"}));
+    };
+    bv.onclick = () => answer(true); bf.onclick = () => answer(false);
+    if (S.settings.chrono) {
+      const tick = () => { if (answered || tok !== E.iaTok) return; const p = (performance.now() - t0) / 10000; bar.style.transform = `scaleX(${Math.max(0, 1 - p)})`; if (p >= 1) answer(null); else requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+    bv.focus({preventScroll:true});
+  };
+  step();
+};
+
+IA.dnd = (q, host, done, o) => {
+  host.innerHTML = `<p class="q">${md(q.q)}</p><div class="zone pool" data-bin="" aria-label="Étiquettes à classer"></div><div class="bins">${q.bins.map(b => `<div class="zone bin" data-bin="${b.id}" tabindex="0" role="button" aria-label="${esc(b.l)}"><div class="bh">${md(b.l)}</div></div>`).join("")}</div><p class="hint">👆 Touche une étiquette puis une case — ou fais-la glisser.</p><div class="act"><button class="btn main val" disabled>Valider</button><span class="hint cnt"></span></div>`;
+  const pool = host.querySelector(".pool"), val = host.querySelector(".val"), cnt = host.querySelector(".cnt");
+  let sel = null, locked = false;
+  const chips = shuffle(q.items).map(it => { const c = btn("chip", md(it.t)); c.item = it; pool.appendChild(c); return c; });
+  const refresh = () => { const left = pool.querySelectorAll(".chip").length; val.disabled = left > 0; cnt.textContent = left ? `Encore ${left} à classer` : "Tout est classé : valide !"; };
+  const select = c => { if (locked) return; if (sel) sel.classList.remove("sel"); sel = sel === c ? null : c; if (sel) sel.classList.add("sel"); };
+  const drop = (c, z) => { if (locked) return; z.appendChild(c); c.classList.remove("sel"); sel = null; refresh(); };
+  host.querySelectorAll(".zone").forEach(z => {
+    z.addEventListener("click", e => { if (e.target.closest(".chip")) return; if (sel) drop(sel, z); });
+    z.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && sel) { e.preventDefault(); drop(sel, z); } });
+  });
+  chips.forEach(c => {
+    c.addEventListener("click", e => { if (e.detail === 0 || c.touchTap) { c.touchTap = false; select(c); } });
+    c.addEventListener("pointerup", e => { if (e.pointerType === "touch") c.touchTap = true; });
+    c.addEventListener("pointerdown", e => {
+      if (locked || (e.button && e.button !== 0)) return;
+      if (e.pointerType === "touch") return;   // au doigt : on touche l'étiquette puis la case (le défilement reste libre)
+      const sx = e.clientX, sy = e.clientY; let ghost = null, hot = null;
+      try { c.setPointerCapture(e.pointerId); } catch (_) {}
+      const mv = ev => {
+        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { ghost = c.cloneNode(true); ghost.classList.add("ghost"); ghost.style.width = c.offsetWidth + "px"; document.body.appendChild(ghost); c.classList.add("dragging"); }
+        if (ghost) { ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px"; const t = document.elementFromPoint(ev.clientX, ev.clientY); const z = t && t.closest(".zone"); if (hot !== z) { if (hot) hot.classList.remove("hot"); hot = z; if (hot) hot.classList.add("hot"); } }
+      };
+      const up = ev => {
+        c.removeEventListener("pointermove", mv); c.removeEventListener("pointerup", up); c.removeEventListener("pointercancel", up);
+        if (hot) hot.classList.remove("hot");
+        if (ghost) { ghost.remove(); c.classList.remove("dragging"); const t = document.elementFromPoint(ev.clientX, ev.clientY); const z = t && t.closest(".zone"); if (z && host.contains(z)) drop(c, z); }
+        else if (ev.type === "pointerup") select(c);
+      };
+      c.addEventListener("pointermove", mv); c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
+    });
+  });
+  refresh();
+  val.onclick = () => {
+    locked = true; val.disabled = true; let ok = true;
+    chips.forEach(c => { c.disabled = true; const good = c.parentElement.dataset.bin === c.item.b; if (!good) ok = false; c.classList.add(good ? "good" : "bad");
+      const bin = q.bins.find(b => b.id === c.item.b); c.insertAdjacentHTML("beforeend", `<span class="why">${good ? "✔ " : "✘ → " + esc(plain(bin.l).replace(/^\W+/, "")) + " · "}${esc(c.item.w || "")}</span>`); });
+    feedback(host, ok, `<p>${md(q.ex)}</p>${ok ? "" : "<p>Regarde les étiquettes orange : la bonne case est indiquée.</p>"}`, done, q.id, o);
+  };
+};
+
+IA.judge = (q, host, done, o) => {
+  host.innerHTML = `<div class="dossier"><div class="dh">📁 DOSSIER · ${esc(q.case || "Affaire")}</div><ol>${q.facts.map(f => `<li>${md(f)}</li>`).join("")}</ol></div><p class="q">${md(q.q)}</p><div class="opts"></div>`;
+  const box = host.querySelector(".opts");
+  q.verdicts.forEach((v, k) => {
+    const b = btn("opt", `<span class="k">🔨</span><span>${md(v.t)}</span>`);
+    b.onclick = () => {
+      box.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (q.verdicts[j].ok) x.classList.add("good"); else if (j === k) x.classList.add("bad"); else x.classList.add("dim"); });
+      feedback(host, v.ok, `<p><span class="gavel">🔨</span> Ton verdict : <b>${md(v.t)}</b></p><div class="sol"><b>📜 La vraie solution</b><p>${md(q.sol)}</p></div>`, done, q.id, Object.assign({okHead:"✅ Verdict confirmé !", koHead:"⚖️ Verdict cassé !"}, o));
+    };
+    box.appendChild(b);
+  });
+};
+
+IA.choice = (q, host, done, o) => {
+  host.innerHTML = `<div class="sit">🎬 ${md(q.sit)}</div><p class="q">${md(q.q || "Que fais-tu ?")}</p><div class="opts"></div>`;
+  const box = host.querySelector(".opts");
+  q.opts.forEach((v, k) => {
+    const b = btn("opt", `<span class="k">${"ABCD"[k]}</span><span>${md(v.t)}</span>`);
+    b.onclick = () => {
+      box.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (q.opts[j].best) x.classList.add("good"); else if (j === k) x.classList.add("bad"); else x.classList.add("dim"); });
+      const best = q.opts.find(x => x.best);
+      feedback(host, v.best, `<div class="conseq">➡️ <b>Conséquence :</b> ${md(v.out)}</div>${v.best ? "" : `<p>👉 Le meilleur choix : <b>${md(best.t)}</b></p>`}<p>${md(q.lesson)}</p>`, done, q.id, o);
+    };
+    box.appendChild(b);
+  });
+};
+
+IA.error = (q, host, done, o) => {
+  host.innerHTML = `<p class="q">${md(q.intro)}</p><div class="doc"></div>`;
+  const doc = host.querySelector(".doc");
+  q.segs.forEach(sg => {
+    const b = btn("seg", md(sg.t));
+    b.onclick = () => {
+      doc.querySelectorAll(".seg").forEach(x => x.disabled = true);
+      const badSeg = [...doc.children].find((x, j) => q.segs[j].bad); const bad = q.segs.find(x => x.bad);
+      badSeg.classList.add("bad"); badSeg.insertAdjacentHTML("beforeend", `<span class="fix">✏️ ${md(bad.fix)}</span>`);
+      if (!sg.bad) b.classList.add("miss");
+      feedback(host, !!sg.bad, `<p>${sg.bad ? "Tu as trouvé l'intrus." : "Cette phrase-là était juste. L'erreur est barrée en rouge."}</p>${q.ex ? `<p>${md(q.ex)}</p>` : ""}`, done, q.id, o);
+    };
+    doc.appendChild(b);
+  });
+};
+
+IA.match = (q, host, done, o) => {
+  const colors = ["#ffb547", "#9b8cff", "#3ddc97", "#ff6b8b", "#7fb0ff", "#ffe066"];
+  const right = shuffle(q.pairs.map((p, k) => ({t:p.r, k})));
+  host.innerHTML = `<p class="q">${md(q.q || "Associe chaque élément de gauche à celui de droite.")}</p><div class="match"><div class="col L"><div class="colh">① Touche un élément</div></div><div class="col R"><div class="colh">② puis sa correspondance</div></div></div><div class="act"><button class="btn main val" disabled>Valider</button><button class="btn rst">Effacer</button></div>`;
+  const L = host.querySelector(".L"), R = host.querySelector(".R"), val = host.querySelector(".val");
+  const link = {}; let selL = null, locked = false;
+  const lb = q.pairs.map((p, k) => { const b = btn("mi", `${md(p.l)}<span class="n"></span>`); b.k = k; L.appendChild(b); return b; });
+  const rb = right.map(r => { const b = btn("mi", `${md(r.t)}<span class="n"></span>`); b.k = r.k; R.appendChild(b); return b; });
+  const paint = () => {
+    lb.forEach((b, i) => { const r = link[i]; b.classList.toggle("linked", r != null); const n = b.querySelector(".n"); n.textContent = i + 1; n.style.background = colors[i % 6]; b.style.borderColor = r != null ? colors[i % 6] : ""; b.classList.toggle("sel", selL === i); });
+    rb.forEach(b => { const i = Object.keys(link).find(x => link[x] === b); b.classList.toggle("linked", i != null); const n = b.querySelector(".n"); if (i != null) { n.textContent = +i + 1; n.style.background = colors[i % 6]; b.style.borderColor = colors[i % 6]; } else b.style.borderColor = ""; });
+    val.disabled = Object.keys(link).length < q.pairs.length;
+  };
+  lb.forEach((b, i) => b.onclick = () => { if (locked) return; if (link[i] != null) delete link[i]; selL = selL === i ? null : i; paint(); });
+  rb.forEach(b => b.onclick = () => { if (locked) return; const i = Object.keys(link).find(x => link[x] === b); if (i != null) delete link[i]; if (selL != null) { link[selL] = b; selL = null; } paint(); });
+  host.querySelector(".rst").onclick = () => { if (locked) return; Object.keys(link).forEach(k => delete link[k]); selL = null; paint(); };
+  val.onclick = () => {
+    locked = true; val.disabled = true; let ok = true;
+    lb.forEach((b, i) => { const good = link[i].k === i; if (!good) ok = false; b.classList.add(good ? "good" : "bad"); if (!good) b.insertAdjacentHTML("beforeend", `<span class="why">✔ ${md(q.pairs[i].r)}</span>`); });
+    feedback(host, ok, `<p>${md(q.ex || "")}</p>`, done, q.id, o);
+  };
+  paint();
+};
+
+IA.order = (q, host, done, o) => {
+  let items = shuffle(q.items.map((it, k) => Object.assign({k}, it)));
+  if (items.every((it, i) => it.k === i)) items.reverse();
+  host.innerHTML = `<p class="q">${md(q.q)}</p><ol class="ord"></ol><p class="hint">↕️ Utilise les flèches ou fais glisser la poignée ⠿.</p><div class="act"><button class="btn main val">Valider</button></div>`;
+  const ol = host.querySelector(".ord"); let locked = false;
+  const draw = () => {
+    ol.innerHTML = "";
+    items.forEach((it, i) => {
+      const li = document.createElement("li"); li.item = it;
+      li.innerHTML = `<span class="hd" aria-hidden="true">⠿</span><span class="tx">${md(it.t)}${it.s ? `<small>${md(it.s)}</small>` : ""}</span><button class="mv up" aria-label="Monter">▲</button><button class="mv dn" aria-label="Descendre">▼</button>`;
+      li.querySelector(".up").onclick = () => { if (locked || i === 0) return; [items[i - 1], items[i]] = [items[i], items[i - 1]]; draw(); ol.children[i - 1].querySelector(".up").focus(); };
+      li.querySelector(".dn").onclick = () => { if (locked || i === items.length - 1) return; [items[i + 1], items[i]] = [items[i], items[i + 1]]; draw(); ol.children[i + 1].querySelector(".dn").focus(); };
+      const hd = li.querySelector(".hd");
+      hd.addEventListener("pointerdown", e => {
+        if (locked) return; try { hd.setPointerCapture(e.pointerId); } catch (_) {} li.classList.add("drag");
+        const mv = ev => { const t = document.elementFromPoint(ev.clientX, ev.clientY); const o2 = t && t.closest(".ord li"); if (o2 && o2 !== li && ol.contains(o2)) { const r = o2.getBoundingClientRect(); ol.insertBefore(li, ev.clientY < r.top + r.height / 2 ? o2 : o2.nextSibling); } };
+        const up = () => { hd.removeEventListener("pointermove", mv); hd.removeEventListener("pointerup", up); hd.removeEventListener("pointercancel", up); li.classList.remove("drag"); items = [...ol.children].map(x => x.item); draw(); };
+        hd.addEventListener("pointermove", mv); hd.addEventListener("pointerup", up); hd.addEventListener("pointercancel", up);
+      });
+      ol.appendChild(li);
+    });
+  };
+  draw();
+  host.querySelector(".val").onclick = () => {
+    locked = true; host.querySelector(".val").disabled = true; let ok = true;
+    [...ol.children].forEach((li, i) => { const good = li.item.k === i; if (!good) ok = false; li.classList.add(good ? "good" : "bad"); li.querySelectorAll(".mv").forEach(b => b.disabled = true); });
+    feedback(host, ok, `${ok ? "" : `<p><b>Le bon ordre :</b></p><ol>${q.items.map(it => `<li>${md(it.t)}${it.s ? " — " + md(it.s) : ""}</li>`).join("")}</ol>`}<p>${md(q.ex || "")}</p>`, done, q.id, o);
+  };
+};
+
+IA.boss = (s, host, done) => {
+  const ep = EPISODES[s.ep];
+  const review = S.missed.filter(id => QX[id] && QX[id].ep === s.ep && !QX[id].boss);
+  let k = 0, score = 0;
+  host.innerHTML = `<div class="bossbar"><span class="mon" aria-hidden="true">👾</span><div style="flex:1"><b>${esc(ep.boss || "Le boss")}</b><div class="hp"><i></i></div></div></div><div class="bq"></div>`;
+  const hp = host.querySelector(".hp i"), bq = host.querySelector(".bq");
+  const step = () => {
+    if (k >= s.qs.length) return finish();
+    const q = s.qs[k]; const T = TYPES[q.type];
+    bq.innerHTML = `<div class="qn">Question ${k + 1}/${s.qs.length} · ${T.i} ${T.n}</div><div class="qh"></div>`;
+    IA[q.type](q, bq.querySelector(".qh"), ok => { if (ok) score++; hp.style.width = (100 - score / s.qs.length * 100) + "%"; k++; step(); }, {inBoss:true});
+    panel.scrollTop = 0;
+  };
+  const finish = () => {
+    S.done[s.id] = true;
+    const fresh = giveBadge(ep.badge.id, ep.badge.e, ep.badge.name);
+    bq.innerHTML = `<div class="summary"><div class="big">${score >= 4 ? "🏆" : score >= 3 ? "💪" : "🌱"}</div><h3>${score}/${s.qs.length} contre ${esc(ep.boss)} !</h3><p>${score >= 4 ? "Le Flou Juridique s'évapore. Bravo !" : "Le boss est sonné. Chaque erreur est une révision gratuite : elle reviendra au Grand Procès."}</p><div class="badge"><span class="e">${ep.badge.e}</span><b>${esc(ep.badge.name)}</b><small>${fresh ? "Nouveau badge !" : "Déjà obtenu"}</small></div><div class="act" style="justify-content:center"></div></div>`;
+    const act = bq.querySelector(".act");
+    const live = review.filter(id => S.missed.includes(id));
+    if (live.length) { const b = btn("btn main", `⚔️ Revanche : ${live.length} question${live.length > 1 ? "s" : ""} ratée${live.length > 1 ? "s" : ""}`); b.onclick = () => runReview(live); act.appendChild(b); const sk = btn("btn", "Passer"); sk.onclick = () => done(); act.appendChild(sk); }
+    else { const b = btn("btn main", "Continuer ▶"); b.onclick = () => done(); act.appendChild(b); }
+    host.querySelector(".bossbar").hidden = false;
+  };
+  const runReview = ids => {
+    let j = 0; host.querySelector(".bossbar").hidden = true;
+    const nx = () => {
+      if (j >= ids.length) { bq.innerHTML = `<div class="summary"><div class="big">⚔️</div><h3>Revanche terminée !</h3><p>Les questions encore ratées reviendront au Grand Procès.</p><div class="act" style="justify-content:center"><button class="btn main">Continuer ▶</button></div></div>`; bq.querySelector("button").onclick = () => done(); return; }
+      const q = QX[ids[j]]; const T = TYPES[q.type];
+      bq.innerHTML = `<div class="qn">⚔️ Revanche ${j + 1}/${ids.length} · ${T.i} ${T.n}${q.title ? " · " + esc(q.title) : ""}</div><div class="qh"></div>`;
+      IA[q.type](q, bq.querySelector(".qh"), () => { j++; nx(); }, {review:true});
+      panel.scrollTop = 0;
+    };
+    nx();
+  };
+  step();
+};
+
+/* ---------- fin d'épisode ---------- */
+function showEnd() {
+  halt(); setPlaying(false);
+  const ep = EPISODES[E.ep], nextEp = EPISODES[E.ep + 1];
+  E.ia = true; $("#bigplay").hidden = true; $("#playerView").classList.add("ia"); panel.hidden = false;
+  const cards = ep.scenes.filter(s => s.type === "card");
+  const got = cards.filter(s => S.cards.includes(s.id)).length;
+  const qs = Object.keys(QX).filter(id => QX[id].ep === E.ep);
+  const right = qs.filter(id => S.done[id] === true).length;
+  panel.innerHTML = `<div class="pin summary"><div class="big">🎬</div><h2>Épisode ${ep.num} terminé !</h2><p>${esc(ep.title)} — ${esc(ep.chapter)}</p>
+   <div class="stats"><div class="stat"><b>${S.xp}</b>XP au total</div><div class="stat"><b>${right}/${qs.length}</b>bonnes du 1er coup</div><div class="stat"><b>${got}/${cards.length}</b>cartes gagnées</div><div class="stat"><b>${S.best}</b>meilleure série 🔥</div></div>
+   <div class="badge${S.badges.includes(ep.badge.id) ? "" : " locked"}"><span class="e">${ep.badge.e}</span><b>${esc(ep.badge.name)}</b></div>
+   <div class="act" style="justify-content:center">${nextEp && !nextEp.soon ? `<button class="btn main" id="eNext">▶ Épisode ${nextEp.num}</button>` : `<button class="btn" disabled>🔒 Épisode ${nextEp ? nextEp.num : ""} : bientôt</button>`}<button class="btn" id="eBook">📒 Ouvrir le classeur</button><button class="btn" id="eAgain">↺ Revoir l'épisode</button><button class="btn" id="eHome">🏠 Menu</button></div></div>`;
+  if ($("#eNext")) $("#eNext").onclick = () => goto(E.ep + 1, 0, true);
+  $("#eBook").onclick = () => openDrawer("book");
+  $("#eAgain").onclick = () => goto(E.ep, 0, true);
+  $("#eHome").onclick = () => { closeIA(); showView("home"); };
+  sayFree(`Épisode ${ep.num} terminé ! Bravo.`);
+}
+
+/* =====================================================================
+   TIROIRS : chapitres, classeur, réglages
+   ===================================================================== */
+const drawer = $("#drawer"), scrim = $("#scrim");
+let wasPlaying = false;
+function openDrawer(kind) {
+  if (E.playing) { wasPlaying = true; pause(); } else wasPlaying = false;
+  drawer.hidden = scrim.hidden = false; drawer.dataset.kind = kind;
+  const body = $("#drBody");
+  if (kind === "chap") {
+    $("#drTitle").textContent = "☰ Chapitres";
+    body.innerHTML = EPISODES.map((ep, ei) => {
+      const head = `<div class="eph">${ep.season === 3 ? "Final" : "Saison " + ep.season} · Ép. ${ep.num} — ${esc(ep.title)}${ep.soon ? " 🔒" : ""}</div>`;
+      if (ep.soon) return head + `<p style="color:var(--mut);margin:0 10px 8px;font-size:14px">${esc(ep.chapter)} — en cours de tournage.</p>`;
+      const {off} = (() => { const sv = E.ep; E.ep = ei; const r = epTimes(); E.ep = sv; return r; })();
+      return head + ep.scenes.map((s, si) => `<button class="sl${ei === E.ep && si === E.i && !$("#playerView").hidden ? " cur" : ""}${S.seen[s.id] || S.done[s.id] !== undefined ? " seen" : ""}" data-ep="${ei}" data-i="${si}"><span class="ic">${(TYPES[s.type] || {}).i}</span><span class="tt">${md(s.title || (s.card && "Carte : " + s.card.t) || "")}</span><span class="d">${fmt(off[si])}</span></button>`).join("");
+    }).join("");
+    body.querySelectorAll(".sl").forEach(b => b.onclick = () => { closeDrawer(true); goto(+b.dataset.ep, +b.dataset.i, true); });
+    const c = body.querySelector(".cur"); if (c) c.scrollIntoView({block:"center"});
+  }
+  if (kind === "book") {
+    const all = []; EPISODES.forEach(ep => ep.scenes.forEach(s => { if (s.type === "card") all.push({ep, s}); }));
+    const got = all.filter(x => S.cards.includes(x.s.id)).length;
+    $("#drTitle").textContent = `📒 Classeur (${got}/${all.length})`;
+    let last = null;
+    body.innerHTML = (got ? "" : `<p style="color:var(--mut)">Ton classeur est vide pour l'instant : chaque notion importante finit par une carte à retenir qui atterrit ici.</p>`) +
+      all.map(({ep, s}) => {
+        const h = last !== ep.id ? `<div class="eph">Ép. ${ep.num} — ${esc(ep.title)}</div>` : ""; last = ep.id;
+        if (!S.cards.includes(s.id)) return h + `<div class="mcard locked">🔒 Carte à débloquer dans l'épisode ${ep.num}</div>`;
+        const c = s.card;
+        return h + `<div class="mcard"><div class="ch">🃏 CARTE À RETENIR</div><h3>${md(c.t)}</h3><p>📖 ${md(c.def)}</p><p class="ex">💡 ${md(c.ex)}</p><p class="art">📌 ${md(c.art)}</p></div>`;
+      }).join("");
+  }
+  if (kind === "set") {
+    $("#drTitle").textContent = "⚙️ Réglages";
+    const sw = (k, label) => `<div class="set"><span>${label}</span><button class="sw" role="switch" aria-checked="${!!S.settings[k]}" data-k="${k}" aria-label="${esc(label)}"></button></div>`;
+    const vopts = TTS.list.map(v => `<option value="${esc(v.name)}"${TTS.voice && v.name === TTS.voice.name ? " selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+    body.innerHTML = sw("voice", "🔊 Voix off") +
+      `<div class="set"><span>🗣️ Voix française</span>${TTS.ok ? (TTS.list.length ? `<select id="vSel">${vopts}</select>` : `<span style="color:var(--mut);font-size:14px">Voix par défaut du navigateur</span>`) : `<span style="color:var(--mut);font-size:14px">Non disponible ici : mode lecture</span>`}</div>` +
+      `<div class="set"><span>Tester la voix</span><button class="btn" id="vTest">▶ Tester</button></div>` +
+      sw("cc", "💬 Sous-titres") + sw("chrono", "⏱️ Chronos (vrai/faux, Grand Procès)") + sw("sfx", "🎵 Effets sonores") +
+      `<div class="set"><span>Progression : ${S.xp} XP, ${S.cards.length} cartes, ${S.badges.length} badges</span><button class="btn" id="rst">♻️ Tout effacer</button></div>
+       <p style="color:var(--mut);font-size:13.5px">Raccourcis clavier : Espace = lecture/pause · ← → = scène précédente/suivante · M = voix · C = sous-titres.</p>
+       <p style="color:var(--mut);font-size:13.5px">Astuce : sur ordinateur, les voix « Natural » / « Online » d'Edge ou « Google français » de Chrome sont les plus agréables.</p>`;
+    body.querySelectorAll(".sw").forEach(b => b.onclick = () => { const k = b.dataset.k; S.settings[k] = !S.settings[k]; b.setAttribute("aria-checked", S.settings[k]); save(); applySettings(); });
+    if ($("#vSel")) $("#vSel").onchange = e => { S.settings.voiceName = e.target.value; save(); loadVoices(); };
+    $("#vTest").onclick = () => { if (!S.settings.voice) { S.settings.voice = true; save(); applySettings(); openDrawer("set"); } sayFree("Bonjour ! Moi c'est Plume, ton prof de droit à plumes."); };
+    $("#rst").onclick = () => { if (confirm("Effacer toute ta progression (XP, cartes, badges) ?")) { S = defaults(); save(); updateHUD(); closeDrawer(); showView("home"); } };
+  }
+  setTimeout(() => $("#drClose").focus(), 30);
+}
+function closeDrawer(noResume) { drawer.hidden = scrim.hidden = true; stopSpeech(); if (wasPlaying && !noResume && !$("#playerView").hidden) play(); wasPlaying = false; }
+$("#drClose").onclick = () => closeDrawer(); scrim.onclick = () => closeDrawer();
+$("#bChap").onclick = () => openDrawer("chap"); $("#bBook").onclick = () => openDrawer("book"); $("#bSet").onclick = () => openDrawer("set");
+
+/* ---------- réglages ---------- */
+function applySettings() {
+  $("#bVoice").textContent = S.settings.voice ? "🔊" : "🔇"; $("#bVoice").classList.toggle("off", !S.settings.voice);
+  $("#bVoice").setAttribute("aria-label", S.settings.voice ? "Couper la voix (mode lecture)" : "Activer la voix");
+  $("#bCC").classList.toggle("off", !S.settings.cc); subs.classList.toggle("off", !S.settings.cc);
+  $("#speed").value = String(S.settings.speed);
+}
+$("#bVoice").onclick = () => { S.settings.voice = !S.settings.voice; save(); applySettings(); if (!S.settings.voice) stopSpeech(); restartLine(); toast(S.settings.voice ? "🔊 Voix off activée" : "🔇 Mode lecture : sous-titres seuls"); };
+$("#bCC").onclick = () => { S.settings.cc = !S.settings.cc; save(); applySettings(); };
+$("#speed").onchange = e => { S.settings.speed = +e.target.value; save(); restartLine(); updateBar(); };
+$("#bPlay").onclick = toggle; $("#bigplay").onclick = () => play();
+$("#bPrev").onclick = () => goto(E.ep, E.line > 0 && !E.ia ? E.i : E.i - 1, true);
+$("#bNext").onclick = () => goto(E.ep, E.i + 1, true);
+stage.addEventListener("click", () => { if (!E.ia) toggle(); });
+document.addEventListener("keydown", e => {
+  if (!drawer.hidden && e.key === "Escape") return closeDrawer();
+  if ($("#playerView").hidden || !drawer.hidden) return;
+  if (e.target.closest && e.target.closest("button,select,input,[role=button],.panel")) { if (e.key !== "Escape") return; }
+  if (e.key === " ") { e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowRight") goto(E.ep, E.i + 1, true);
+  else if (e.key === "ArrowLeft") goto(E.ep, E.i - 1, true);
+  else if (e.key === "m" || e.key === "M") $("#bVoice").click();
+  else if (e.key === "c" || e.key === "C") $("#bCC").click();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && E.playing) pause(); });
+
+/* =====================================================================
+   ACCUEIL
+   ===================================================================== */
+function showView(v) {
+  $("#home").hidden = v !== "home"; $("#playerView").hidden = v !== "player";
+  if (v === "home") { halt(); setPlaying(false); closeIA(); renderHome(); window.scrollTo(0, 0); }
+}
+function epProgress(ep) { if (ep.soon || !ep.scenes.length) return 0; const r = ep.scenes.filter(s => S.seen[s.id] || S.done[s.id] !== undefined).length; return Math.round(r / ep.scenes.length * 100); }
+function renderHome() {
+  const resume = EPISODES[S.ep] && !EPISODES[S.ep].soon && (S.i > 0 || S.seen[EPISODES[S.ep].scenes[0].id]);
+  const seasons = [[1, "Saison 1 — Le Croc'Truck", "Introduction au droit"], [2, "Saison 2 — Léa à Bruxelles", "Les institutions européennes"], [3, "Final", "Les deux saisons"]];
+  $("#home").innerHTML = `
+  <div class="hero"><div><h1>Droit <b>en Série</b></h1>
+   <p>Ton cours de droit de BUT GEA en <b>vidéo interactive</b> : Léa lance son food truck, et chaque notion du cours lui tombe dessus. Tu regardes, tu joues, tu retiens.</p>
+   <div class="act">${resume ? `<button class="btn main" id="hResume">▶ Reprendre : Ép. ${EPISODES[S.ep].num}, scène ${S.i + 1}</button><button class="btn" id="hStart">Recommencer l'épisode 1</button>` : `<button class="btn main" id="hStart">▶ Lancer l'épisode 1</button>`}</div>
+   <p style="font-size:13.5px;margin-top:12px">🎧 Monte le son (ou coupe la voix avec 🔊 pour lire seulement). Progression sauvegardée automatiquement.</p></div>
+   <div class="cast">${homeCast()}</div></div>
+  ${seasons.map(([n, h, sub]) => `<div class="season"><h2>${h} <small>${sub}</small></h2><div class="eps">${EPISODES.filter(e => e.season === n).map(ep => {
+    const p = epProgress(ep), got = S.badges.includes(ep.badge && ep.badge.id);
+    return `<button class="ep${ep.soon ? " soon" : ""}" data-ep="${EPISODES.indexOf(ep)}" ${ep.soon ? 'aria-disabled="true"' : ""}><span class="n">${ep.season === 3 ? "FINAL" : "ÉPISODE " + ep.num}${ep.soon ? " · 🔒 BIENTÔT" : ""}${got ? " · " + ep.badge.e : ""}</span><h3>${esc(ep.title)}</h3><p>${esc(ep.chapter)}</p>${ep.soon ? "" : `<p>${ep.scenes.length} scènes · ~${Math.round(ep.scenes.reduce((a, s) => a + sceneDur(s), 0) / 60)} min · ${p}% vu</p><span class="pb"><i style="width:${p}%"></i></span>`}</button>`;
+  }).join("")}</div></div>`).join("")}
+  <div class="how"><div><b>🎬 Ça se regarde comme une vidéo</b>Play/pause, vitesse, chapitres, sous-titres mot à mot.</div><div><b>🎮 Toutes les 90 s max, tu joues</b>QCM, vrai/faux chrono, glisser-déposer, « tu es le juge »…</div><div><b>📒 Le classeur</b>Chaque notion clé devient une carte à retenir, consultable à tout moment.</div><div><b>🔁 L'erreur ne coûte rien</b>Tu ne perds jamais de points : la question revient plus tard.</div></div>`;
+  if ($("#hResume")) $("#hResume").onclick = () => goto(S.ep, S.i, true);
+  $("#hStart").onclick = () => goto(0, 0, true);
+  document.querySelectorAll(".ep").forEach(b => b.onclick = () => { const ei = +b.dataset.ep, ep = EPISODES[ei]; if (ep.soon) { toast("🔒 Cet épisode est en cours de tournage !"); return; } goto(ei, S.ep === ei ? S.i : 0, true); });
+}
+$("#bLogo").onclick = () => showView("home");
+
+/* ---------- démarrage ---------- */
+updateHUD(); applySettings(); showView("home");
+window.__app = {E, S:() => S, goto, play, pause, EPISODES, QX, sceneDur, lineDur};
+</script>
+</body>
+</html>
