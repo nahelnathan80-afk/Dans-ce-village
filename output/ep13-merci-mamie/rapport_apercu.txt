@@ -1,0 +1,31 @@
+Épisode ep13-merci-mamie — mode apercu — 2026-12-06 22:20:18
+Durée : 79.1 s — fichier : output/ep13-merci-mamie/ep13-merci-mamie.mp4 (5.7 Mo) — son : -14.1 LUFS
+
+Plan     durée  cadrages  état      temps (dont rendu Blender)
+plan01    4.87s     3      rendu     1 min 11 s (1 min 06 s)
+plan02    4.37s     3      rendu     59 s (56 s)
+plan03    3.87s     2      rendu     51 s (48 s)
+plan03b   3.77s     2      rendu     49 s (46 s)
+plan04    3.57s     2      rendu     54 s (50 s)
+plan05    4.00s     2      rendu     56 s (52 s)
+plan06    4.30s     3      rendu     57 s (53 s)
+plan07    4.13s     3      rendu     53 s (49 s)
+plan08    3.93s     2      rendu     54 s (50 s)
+plan08b   7.37s     4      rendu     1 min 32 s (1 min 26 s)
+plan09    7.03s     4      rendu     1 min 24 s (1 min 20 s)
+plan10    4.53s     3      rendu     58 s (55 s)
+plan11    4.60s     3      rendu     1 min 01 s (57 s)
+plan12    5.00s     3      rendu     1 min 09 s (1 min 05 s)
+plan12b   4.27s     3      rendu     57 s (54 s)
+plan13    4.00s     3      rendu     56 s (53 s)
+plan14    5.00s     0      carte     3 s (0 s)
+
+Temps total : 17 min 02 s
+
+Checklist :
+  [OK] 1re phrase commence par « Dans cette ville, »
+  [OK] Aucune phrase de plus de 12 mots — max 12 mots : « Dans cette ville, au Nouvel An, tout un immeuble a dit merci. »
+  [OK] Un cadrage change au moins toutes les 2 s — cadrage le plus long : 2.00 s
+  [OK] Jamais de silence total (niveau mini -53 dBFS)
+  [i] Timing des sous-titres : whisper.cpp
+  [i] Voix : mp3 fourni
