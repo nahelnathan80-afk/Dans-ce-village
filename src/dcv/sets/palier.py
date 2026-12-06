@@ -30,6 +30,12 @@ def build(ctx):
     S.box("rambarde", (0.06, 2.4, 0.9), (2.0, 2.6, 0), "#495057", origin="bottom", bevel=0)
     # plafonnier
     S.box("ampoule", (0.3, 0.3, 0.2), (0, 2.6, 2.75), mat=S.material("#fff1c1", 0.3, emit=6.0), origin="bottom", bevel=0.05)
+    if (ctx.get("palier") or {}).get("cartons"):     # [ep13] pile de cartons pliés
+        for k in range(6):
+            S.box("carton_pile", (0.6, 0.45, 0.06), (-1.3 + (k % 2) * 0.03, 3.6, k * 0.07), "#d4a373", origin="bottom", bevel=0.01)
+        S.box("carton_feutre", (0.18, 0.03, 0.03), (-1.2, 3.55, 0.45), "#1d3557", origin="bottom", bevel=0.01)
+        w.add_anchor("pile_cartons", -1.3, 3.6, 0.3, "haut", 0.8)
+    w.add_anchor("devant_porte", 1.2, 3.8, 0.0, math.pi, 0.5)
     w.add_anchor("piece", 0, 2.6, 1.0, 0.0, 5)
     w.add_anchor("palier", 0, 2.6, 1.0, 0.0, 3.0)
     w.add_anchor("palier_gauche", -0.75, 2.5, 0.0, math.pi / 2, 0.5)

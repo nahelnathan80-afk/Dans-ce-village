@@ -1,0 +1,227 @@
+// Épisode 13 — « Merci Mamie » — suite de « La mer ». Nouvel An à la cité.
+// Tout public, chaleureux. Lina (19 ans) et Samy (20 ans).
+// [NOUVEAU] = élément réutilisable ajouté.
+{
+  "titre": "Merci Mamie",
+  "casting": ["samy", "lina"],
+  // [NOUVEAU] voix XTTS-v2 (gratuite, locale ; licence non commerciale acceptée par l'utilisateur)
+  "voix_off": { "moteur": "xtts", "voix": "Sofia Hellen", "vitesse_xtts": 1.0 },
+  "pause_apres_voix": 1.3,
+  "musique_theme": "par_defaut",
+
+  "compteur_haut": { "label": "MINUIT DANS (H:MIN)", "format": "temps" },
+
+  "plans": [
+    {
+      "id": "plan01", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.0,
+      "cite": { "fenetres_b": { "etat": "coeur" }, "carton_lina": "MERCI", "carton_samy": "MAMIE !" },
+      "effets_ecran": ["feux_artifice"],                                       // [NOUVEAU] feux d'artifice
+      "sons": [ { "type": "feux", "debut": "0%" } ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Dans cette ville, au Nouvel An, tout un immeuble a dit *merci*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan02", "decor": "cite", "mood": "coucher_soleil_orange",
+      "transition": "rembobinage",
+      "cite": { "bus": { "etat": "arret" } },
+      "personnages": [
+        { "qui": "lina", "position": [3.4, 3.6], "action": "attendre", "regarde": "camera", "objet": "valise", "expression": "joyeux" },
+        { "qui": "samy", "position": [3.6, 2.6], "action": "attendre", "regarde": "camera", "objet": "valise", "expression": "joyeux" }
+      ],
+      "invites": 360,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "bus", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Le trente et un décembre, un bus s'est arrêté devant le *B*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan03", "decor": "cite", "mood": "coucher_soleil_orange",
+      "personnages": [
+        { "qui": "samy", "position": [3.6, 2.6], "action": "attendre", "regarde": "camera", "objet": "valise", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": [3.4, 3.6], "action": "attendre", "regarde": "camera", "objet": "valise", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 350,
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "samy", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "tour_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Samy et Lina étaient revenus. Pour une seule *nuit*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan03b", "decor": "cite", "mood": "coucher_soleil_orange",
+      "personnages": [ { "qui": "lina", "position": "devant_porte_b", "action": "attendre", "regarde": "porte_b", "objet": "valise", "expression": "joyeux", "etiquette": false } ],
+      "invites": 345,
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "porte_b", "duree": 1 },
+        { "camera": "plan_large", "cible": "abribus", "duree": 1 }
+      ],
+      "voix": { "texte": "Rien n'avait changé. Même pas l'*ascenseur*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan04", "decor": "cite", "mood": "coucher_soleil_orange",
+      "personnages": [ { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "expression": "choque", "etiquette": true } ],
+      "invites": 340,
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "mamie_fenetre", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "mamie_fenetre", "duree": 1 }
+      ],
+      "voix": { "texte": "Mamie Yasmina les a vus la *première*." },
+      "bulles": [ { "qui": "mamie_fenetre", "texte": "Mes enfants !", "debut": "30%", "fin": "100%" } ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan05", "decor": "cite", "mood": "coucher_soleil_orange",
+      "personnages": [ { "qui": "epicier", "position": "devant_epicerie", "action": "attendre", "regarde": "camera", "objet": "cagette", "expression": "joyeux", "etiquette": false } ],
+      "invites": 330,
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "epicerie", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "epicier", "duree": 1 }
+      ],
+      "voix": { "texte": "Monsieur Karim a sorti ses *clémentines*." },
+      "bulles": [ { "qui": "epicier", "texte": "Pour tout le monde !", "debut": "30%", "fin": "100%" } ],
+      "musique": "normal"
+    },
+    {
+      "id": "plan06", "decor": "palier", "mood": "soir_lampe",
+      "palier": { "cartons": true },                                         // [NOUVEAU] pile de cartons
+      "personnages": [ { "qui": "lina", "position": [-0.6, 2.8], "action": "attendre", "regarde": "camera", "expression": "joyeux", "etiquette": false } ],
+      "invites": 300,
+      "cadrages": [
+        { "camera": "gros_plan_objet", "cible": "pile_cartons", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "Mais Lina avait un plan. Un plan avec des *cartons*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan07", "decor": "palier", "mood": "soir_lampe",
+      "palier": { "cartons": true },
+      "personnages": [ { "qui": "lina", "position": "devant_porte", "orientation": 180, "action": "frapper", "expression": "joyeux", "etiquette": false } ],
+      "invites": 240,
+      "sons": [ { "type": "porte_claque", "debut": "20%", "volume": 0.4 } ],
+      "cadrages": [
+        { "camera": "plan_large", "cible": "piece", "duree": 1 },
+        { "camera": "zoom_brusque", "cible": "numero", "duree": 1 }
+      ],
+      "voix": { "texte": "Elle a frappé à chaque porte. Du premier étage jusqu'en *haut*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan08", "decor": "palier", "mood": "soir_lampe",
+      "personnages": [ { "qui": "lina", "position": "palier", "action": "parler", "regarde": "camera", "objet": "carton:À MINUIT :\nON ÉTEINT,\nON RALLUME !", "expression": "joyeux", "etiquette": false } ],
+      "invites": 120,
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "lina", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "lina", "duree": 1 }
+      ],
+      "voix": { "texte": "À chaque voisin, elle a donné la même *consigne*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan08b", "decor": "cite", "mood": "nuit_festive",
+      "invites": { "de": 120, "a": 30 },
+      "cadrages": [
+        { "camera": "plan_large", "cible": "cite", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "tour_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Neuf étages. Trente-six familles. Toutes ont dit *oui*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan09", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.8,
+      "personnages": [ { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "expression": "neutre", "etiquette": false } ],
+      "invites": { "de": 10, "a": 1 }, "invites_style": "flash",
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "compteur_haut", "duree": 1 },
+        { "camera": "gros_plan_visage", "cible": "mamie_fenetre", "duree": 1 }
+      ],
+      "voix": { "texte": "Minuit moins dix. Mamie Yasmina regardait la rue, comme *toujours*." },
+      "musique": "baisse"
+    },
+    {
+      "id": "plan10", "decor": "cite", "mood": "nuit_festive", "duree_min": 3.6,
+      "cite": { "fenetres_b": { "eteint": "30%", "allume": ["300%", "300%"] } },
+      "invites": { "de": 1, "a": 0 },
+      "sons": [ { "type": "extinction", "debut": "30%" } ],
+      "cadrages": [
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Puis, d'un coup, tout le B est devenu *noir*." },
+      "musique": "coupe"
+    },
+    {
+      "id": "plan11", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.6,
+      "cite": { "fenetres_b": { "eteint": "0%", "allume": ["5%", "85%"] } },
+      "effets_ecran": ["feux_artifice"],
+      "invites": 0, "invites_style": "flash",
+      "sons": [ { "type": "feux", "debut": "40%" } ],
+      "cadrages": [
+        { "camera": "zoom_lent_avant", "cible": "coeur_b", "duree": 1.4 },
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Puis les fenêtres se sont rallumées, l'une après l'*autre*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan12", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.2,
+      "cite": { "fenetres_b": { "etat": "coeur" }, "carton_lina": "MERCI", "carton_samy": "MAMIE !" },
+      "effets_ecran": ["feux_artifice"],
+      "personnages": [
+        { "qui": "samy", "position": "fenetre_samy", "orientation": 90, "action": "attendre", "expression": "joyeux", "etiquette": false },
+        { "qui": "lina", "position": "fenetre_lina", "orientation": -90, "action": "attendre", "expression": "joyeux", "etiquette": false }
+      ],
+      "invites": 0,
+      "sons": [ { "type": "feux", "debut": "0%" } ],
+      "cadrages": [
+        { "camera": "zoom_brusque", "cible": "carton_lina", "duree": 1 },
+        { "camera": "zoom_brusque", "cible": "carton_samy", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Au neuvième et au huitième, deux cartons : merci, *mamie*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan12b", "decor": "cite", "mood": "nuit_festive",
+      "cite": { "fenetres_b": { "etat": "coeur" } },
+      "effets_ecran": ["feux_artifice"],
+      "sons": [ { "type": "feux", "debut": "0%" } ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "plan_large", "cible": "cite", "duree": 1 },
+        { "camera": "plan_large", "cible": "coeur_b", "duree": 1 }
+      ],
+      "voix": { "texte": "Les feux d'artifice ont commencé. Personne ne les *regardait*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan13", "decor": "cite", "mood": "nuit_festive", "duree_min": 4.0,
+      "cite": { "fenetres_b": { "etat": "coeur" } },
+      "effets_ecran": ["feux_artifice"],
+      "personnages": [ { "qui": "mamie_fenetre", "position": "fenetre_mamie", "orientation": 90, "action": "attendre", "expression": "joyeux", "etiquette": false } ],
+      "invites": 0,
+      "cadrages": [
+        { "camera": "gros_plan_visage", "cible": "mamie_fenetre", "duree": 1 },
+        { "camera": "zoom_lent_avant", "cible": "mamie_fenetre", "duree": 1 },
+        { "camera": "plan_large", "cible": "cite", "duree": 1 }
+      ],
+      "voix": { "texte": "Pour une fois, c'est elle qui n'a rien *dit*." },
+      "musique": "normal"
+    },
+    {
+      "id": "plan14", "type": "carte_question", "duree": 5.0,
+      "decor": "cite", "mood": "nuit_festive", "fond": "plan12",
+      "carte": { "question": "ET TOI, TU DIRAIS MERCI À QUI CE SOIR ?", "appel": "RÉPONDS EN COMMENTAIRE" },
+      "voix": null, "musique": "normal", "fin": { "noir": 0.5 }
+    }
+  ]
+}

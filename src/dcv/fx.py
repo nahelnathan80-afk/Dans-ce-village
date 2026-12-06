@@ -104,3 +104,37 @@ def brouillard(img, t):
     fog = np.array([0.78, 0.82, 0.92], dtype=np.float32)
     out = a * (1 - alpha[..., None]) + fog * alpha[..., None]
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
+
+
+def feux_artifice(img, t, seed=0):
+    """[ep13] Feux d'artifice 2D dans le haut de l'image : gerbes qui éclatent puis retombent."""
+    from PIL import ImageDraw
+    W, H = img.size
+    k = W / 1080
+    base = img.convert("RGBA")
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rng = np.random.default_rng(seed + 31)
+    cols = [(255, 90, 120), (255, 214, 102), (120, 220, 255), (190, 140, 255), (140, 255, 160)]
+    period = 0.9
+    for b in range(int(t / period) + 1):
+        t0 = b * period + rng.random() * 0.4
+        age = t - t0
+        cx = (0.15 + 0.7 * rng.random()) * W
+        cy = (0.18 + 0.22 * rng.random()) * H
+        col = cols[b % len(cols)]
+        n = 26
+        if age < 0 or age > 1.6:
+            continue
+        r = (160 + 80 * rng.random()) * k * (1 - (1 - min(1.0, age / 0.6)) ** 3)
+        a = int(255 * max(0.0, 1 - age / 1.6))
+        for j in range(n):
+            ang = 2 * np.pi * j / n
+            x = cx + np.cos(ang) * r
+            y = cy + np.sin(ang) * r + 60 * k * age * age
+            s = max(2, int(7 * k * (1 - age / 1.8)))
+            d.ellipse([x - s, y - s, x + s, y + s], fill=col + (a,))
+            x2 = cx + np.cos(ang) * r * 0.75
+            y2 = cy + np.sin(ang) * r * 0.75 + 50 * k * age * age
+            d.line([x2, y2, x, y], fill=col + (a // 2,), width=max(1, int(3 * k)))
+    return Image.alpha_composite(base, layer).convert("RGB")

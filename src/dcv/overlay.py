@@ -171,6 +171,8 @@ def compose(img, f, meta, spec, W, H):
         img = fx.pluie(img, t, seed=spec.get("index", 0))
     if "brouillard" in spec.get("effets_ecran", []):
         img = fx.brouillard(img, t)
+    if "feux_artifice" in spec.get("effets_ecran", []):
+        img = fx.feux_artifice(img, t, seed=spec.get("index", 0))
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     drew = False

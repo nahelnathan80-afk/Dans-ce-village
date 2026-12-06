@@ -152,7 +152,24 @@ def raclement(dur=1.0):
     return (s * env * 0.6).astype(np.float32)
 
 
-SONS = {"neon": neon, "craie": craie, "raclement": raclement, "coups_vitre": coups_vitre, "interrupteur": interrupteur, "cloche": cloche, "grincement": grincement, "porte_claque": porte_claque, "volet": volet,
+def feux(dur=4.0):
+    """Feux d'artifice lointains : sifflement + détonations + crépitements."""
+    n = int(dur * SR)
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(9)
+    t0 = 0.0
+    while t0 < dur - 0.6:
+        i = int((t0 + 0.4) * SR)
+        m = min(int(1.0 * SR), n - i)
+        tt = np.arange(m) / SR
+        boom = np.sin(2 * np.pi * (60 + 40 * np.exp(-tt * 20)) * tt) * np.exp(-tt * 6)
+        crack = rng.normal(0, 1, m) * (rng.random(m) < 0.02) * np.exp(-tt * 3) * 0.8
+        out[i:i + m] += (boom * 0.8 + crack)
+        t0 += 0.9
+    return out * 0.7
+
+
+SONS = {"feux": feux, "neon": neon, "craie": craie, "raclement": raclement, "coups_vitre": coups_vitre, "interrupteur": interrupteur, "cloche": cloche, "grincement": grincement, "porte_claque": porte_claque, "volet": volet,
         "pas_rapides": pas_rapides, "extinction": extinction}
 
 

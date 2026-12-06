@@ -214,7 +214,7 @@ class Shot:
                "villa": self.plan.get("villa"), "nuit": self.mood.get("lamps", 0) > 2,
                "guirlandes": self.mood.get("guirlandes", False), "duree": self.duree,
                "rue": self.plan.get("rue"), "maison": self.plan.get("maison"),
-               "n_frames": self.N, "fps": self.fps, "classe": self.plan.get("classe"), "cite": self.plan.get("cite"), "bus_int": self.plan.get("bus_int")}
+               "n_frames": self.N, "fps": self.fps, "classe": self.plan.get("classe"), "cite": self.plan.get("cite"), "bus_int": self.plan.get("bus_int"), "palier": self.plan.get("palier")}
         autel = self.plan.get("autel")
         if autel:
             ctx["photo_mat"] = self._photo_material(autel)
