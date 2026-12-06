@@ -335,6 +335,9 @@ select.cb{appearance:none;-webkit-appearance:none;padding:0 10px;font-size:14px;
 </aside>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<script>window.VOIX = window.VOIX || {};</script>
+<script src="voix/commun.js"></script>
+<script src="voix/e1.js"></script>
 <script>
 /*DATA-START*/
 /* =====================================================================
@@ -356,13 +359,15 @@ var EPISODES = [
     {c:"char", who:"karim", x:54, mood:"happy", at:1, from:"l"},
     {c:"char", who:"agent", x:80, mood:"angry", at:2, from:"r", flip:true},
     {c:"bubble", x:55, y:6, w:34, at:2, until:2, r:true, t:"Stationnement interdit ici. Amende !"},
-    {c:"bubble", x:40, y:16, w:30, at:3, until:3, cls:"shout", t:"C'est juste VOTRE avis !"},
-    {c:"title", x:4, y:5, w:92, at:4, k:"Le mystère", t:"Qu'est-ce qui fait une règle de DROIT ?"}
+    {c:"bubble", x:30, y:16, w:30, at:3, until:3, t:"Mais… on vient juste d'ouvrir !"},
+    {c:"bubble", x:40, y:16, w:30, at:4, until:4, cls:"shout", t:"C'est juste VOTRE avis !"},
+    {c:"title", x:4, y:5, w:92, at:5, k:"Le mystère", t:"Qu'est-ce qui fait une règle de DROIT ?"}
    ],
    lines:[
     "Samedi, 7 h 58, place du marché. Léa, 19 ans, étudiante en BUT GEA, ouvre son premier food truck : le Croc'Truck.",
     "Karim, son associé, allume la plancha. Ça sent déjà le wrap au poulet.",
     "@agent Police municipale. Stationnement interdit ici. C'est une amende.",
+    "@lea Mais… on vient juste d'ouvrir !",
     "@karim Le droit ? Quel droit ? C'est juste votre avis, ça !",
     "Qui a raison ? Qu'est-ce qui fait une règle de droit, et pas juste l'avis de quelqu'un ? Réponse dans trois minutes."
    ]},
@@ -674,16 +679,18 @@ var EPISODES = [
    vis:[
     {c:"truck", x:2, w:38},
     {c:"char", who:"lea", x:42, mood:"surprised"},
-    {c:"char", who:"karim", x:57, mood:"angry", at:1},
+    {c:"char", who:"karim", x:57, mood:"angry", at:2},
     {c:"icon", x:76, y:18, e:"✉️", size:11, anim:"spin"},
     {c:"bubble", x:54, y:6, w:42, at:0, until:0, r:true, t:"« Food trucks interdits dans le centre-ville. »"},
-    {c:"bubble", x:50, y:10, w:46, at:1, until:1, cls:"shout", t:"Un simple texte peut tout bloquer ?!"},
-    {c:"char", who:"client", x:80, mood:"angry", at:2, from:"r", flip:true},
-    {c:"bubble", x:56, y:10, w:40, at:2, until:2, r:true, t:"Je réclame 800 € !"},
-    {c:"title", x:4, y:4, w:92, at:3, k:"À suivre — Épisode 2", t:"La pyramide des chefs"}
+    {c:"bubble", x:30, y:10, w:40, at:1, until:1, t:"Interdits ?! Mais c'est tout notre projet…"},
+    {c:"bubble", x:50, y:10, w:46, at:2, until:2, cls:"shout", t:"Un simple texte peut tout bloquer ?!"},
+    {c:"char", who:"client", x:80, mood:"angry", at:3, from:"r", flip:true},
+    {c:"bubble", x:56, y:10, w:40, at:3, until:3, r:true, t:"Je réclame 800 € !"},
+    {c:"title", x:4, y:4, w:92, at:4, k:"À suivre — Épisode 2", t:"La pyramide des chefs"}
    ],
    lines:[
     "Le soir même, Léa trouve une lettre de la mairie : « Food trucks interdits dans tout le centre-ville. »",
+    "@lea Interdits ?! Mais c'est tout notre projet…",
     "@karim Un simple texte de la mairie peut tout bloquer ? Et s'il contredit la Constitution ?",
     "Pire : un client affirme que son wrap a taché sa chemise. Il réclame 800 euros et menace d'aller au tribunal.",
     "Qui commande qui, entre Constitution, traités, loi et règlement ? Et quel tribunal pour le client ? Épisode 2 : la pyramide des chefs."
@@ -753,7 +760,7 @@ function sceneDur(s) {
 }
 
 /* ---------- sauvegarde ---------- */
-function defaults() { return {ep:0, i:0, xp:0, streak:0, best:0, badges:[], cards:[], missed:[], done:{}, reached:{}, seen:{}, settings:{voice:true, cc:true, speed:1, voiceName:"", sfx:true, chrono:true}}; }
+function defaults() { return {ep:0, i:0, xp:0, streak:0, best:0, badges:[], cards:[], missed:[], done:{}, reached:{}, seen:{}, settings:{voice:true, engine:"studio", cc:true, speed:1, voiceName:"", sfx:true, chrono:true}}; }
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw), d = defaults(); return Object.assign(d, o, {settings:Object.assign(d.settings, o.settings || {})}); } } catch (e) {}
   return defaults();
@@ -970,6 +977,31 @@ function toSpeech(t) {
     .replace(/[→·]/g, ", ").replace(/\s+/g, " ").trim();
 }
 const rate = () => (+S.settings.speed || 1) * FAST;
+/* ---------- voix studio (pré-enregistrée, une voix par personnage) ---------- */
+const SILENT = "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABAAAAlgAenp6enp6enp6enp6enp6enp6enp6enp6pqampqampqampqampqampqampqampqamptPT09PT09PT09PT09PT09PT09PT09PT09P/////////////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCcQAAAAAAAAJY+/rsqgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+const VOIX = window.VOIX || {};
+const hasStudio = () => Object.keys(VOIX).length > 0;
+function vkey(who, text) { let h = 0x811c9dc5; const s = who + "|" + text; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+const useStudio = () => S.settings.engine !== "browser" && hasStudio();
+const clipFor = (who, text) => useStudio() ? VOIX[vkey(who, toSpeech(text))] : null;
+const AUD = new Audio(); AUD.preload = "auto";
+try { AUD.preservesPitch = true; AUD.webkitPreservesPitch = true; } catch (e) {}
+let audUnlocked = false;
+function unlockAudio() {   // iPhone : le son doit être « débloqué » par un premier geste
+  if (audUnlocked) return; audUnlocked = true;
+  try { AUD.src = SILENT; const p = AUD.play(); if (p) p.then(() => AUD.pause()).catch(() => {}); } catch (e) {}
+}
+document.addEventListener("pointerdown", unlockAudio, {once:false, capture:true});
+document.addEventListener("keydown", unlockAudio, {capture:true});
+function playClip(clip, done, fallbackMs) {
+  let fin = false; const finish = () => { if (fin) return; fin = true; AUD.onended = AUD.onerror = null; done(); };
+  AUD.onended = finish;
+  AUD.onerror = () => { if (fin) return; fin = true; later(done, fallbackMs); };
+  AUD.src = clip[0]; AUD.playbackRate = rate();
+  E.clip = clip; E.lineMs = clip[1] * 1000 / rate(); E.lineT0 = performance.now();
+  later(finish, E.lineMs + 4000);   // filet de sécurité
+  try { const pr = AUD.play(); if (pr) pr.catch(() => { if (!fin) { fin = true; E.clip = null; later(done, fallbackMs); } }); } catch (e) { fin = true; later(done, fallbackMs); }
+}
 const subs = $("#subs");
 function showSub(L, idle) {
   if (!L) { subs.innerHTML = ""; return; }
@@ -987,8 +1019,12 @@ function speakLine(L, done) {
   const ms = lineDur(L.t) * 1000 / rate();
   E.boundary = false; E.lineT0 = performance.now(); E.lineMs = ms;
   clearInterval(E.wordInt);
-  E.wordInt = setInterval(() => { if (!E.boundary) highlight((performance.now() - E.lineT0) / E.lineMs); }, 90);
-  if (!S.settings.voice || !TTS.ok || FAST > 1) { later(done, ms); return; }
+  E.clip = null;
+  E.wordInt = setInterval(() => { if (E.clip && AUD.duration) highlight(AUD.currentTime / AUD.duration); else if (!E.boundary) highlight((performance.now() - E.lineT0) / E.lineMs); }, 90);
+  if (!S.settings.voice || FAST > 1) { later(done, ms); return; }
+  const clip = clipFor(L.who, L.t);
+  if (clip) { playClip(clip, done, ms); return; }
+  if (useStudio() || !TTS.ok) { later(done, ms); return; }   // pas d'enregistrement : lecture silencieuse plutôt qu'une voix robotique
   let started = false, fin = false; const t0 = performance.now();
   const finish = () => {
     if (fin) return; fin = true;
@@ -998,7 +1034,7 @@ function speakLine(L, done) {
   try {
     const u = new SpeechSynthesisUtterance(toSpeech(L.t));
     u.lang = "fr-FR"; if (TTS.voice) u.voice = TTS.voice;
-    u.rate = Math.max(0.5, Math.min(2, +S.settings.speed || 1)); u.pitch = PITCH[L.who] || 1;
+    u.rate = Math.max(0.5, Math.min(2, +S.settings.speed || 1));
     u.onstart = () => { started = true; E.lineT0 = performance.now(); };
     u.onend = finish; u.onerror = finish;
     u.onboundary = e => { if (e.name && e.name !== "word") return; E.boundary = true; highlight(e.charIndex / Math.max(1, u.text.length)); };
@@ -1008,24 +1044,71 @@ function speakLine(L, done) {
     if (speechSynthesis.paused) speechSynthesis.resume();
   } catch (e) { later(done, ms); }
 }
-function sayFree(text) {   // voix pour les interactions (sans minuterie)
-  if (!S.settings.voice || !TTS.ok || FAST > 1 || !text) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(toSpeech(text).slice(0, 600));
-    u.lang = "fr-FR"; if (TTS.voice) u.voice = TTS.voice; u.rate = Math.max(0.5, Math.min(2, +S.settings.speed || 1));
-    speechSynthesis.speak(u);
-  } catch (e) {}
+/** Voix des interactions : lit une suite de phrases (sans minuterie). */
+function sayFree(texts) {
+  texts = [].concat(texts).filter(Boolean);
+  stopSpeech();
+  if (!S.settings.voice || FAST > 1 || !texts.length) return;
+  const tok = E.sayTok;
+  const next = i => {
+    if (tok !== E.sayTok || i >= texts.length) return;
+    const t = texts[i], clip = clipFor("plume", t);
+    if (clip) {
+      AUD.onended = () => next(i + 1); AUD.onerror = () => next(i + 1);
+      AUD.src = clip[0]; AUD.playbackRate = Math.max(0.5, +S.settings.speed || 1);
+      try { const pr = AUD.play(); if (pr) pr.catch(() => {}); } catch (e) {}
+    } else if (!useStudio() && TTS.ok) {
+      try {
+        const u = new SpeechSynthesisUtterance(toSpeech(t).slice(0, 600));
+        u.lang = "fr-FR"; if (TTS.voice) u.voice = TTS.voice; u.rate = Math.max(0.5, Math.min(2, +S.settings.speed || 1));
+        u.onend = () => next(i + 1); speechSynthesis.speak(u);
+      } catch (e) {}
+    } else next(i + 1);
+  };
+  next(0);
 }
-function stopSpeech() { try { if (TTS.ok) speechSynthesis.cancel(); } catch (e) {} }
+function stopSpeech() {
+  E.sayTok = (E.sayTok || 0) + 1;
+  try { AUD.onended = AUD.onerror = null; AUD.pause(); } catch (e) {}
+  try { if (TTS.ok) speechSynthesis.cancel(); } catch (e) {}
+}
+/* ---------- tout ce qui peut être dit (sert à pré-enregistrer les voix) ---------- */
+const STINGERS = ["Bien vu !", "Pas tout à fait.", "Verdict confirmé !", "Verdict cassé !", "Temps écoulé !"];
+const TEST_PHRASE = "Bonjour ! Moi c'est Plume, ton prof de droit à plumes. On y va ?";
+function explainTexts(q) {
+  switch (q.type) {
+    case "qcm": case "match": case "dnd": case "order": return [q.ex];
+    case "vf": return q.items.map(it => it.ex);
+    case "judge": return [q.sol];
+    case "choice": return q.opts.map(o => o.out).concat([q.lesson]);
+    case "error": return q.segs.filter(x => x.bad).map(x => x.fix);
+  }
+  return [];
+}
+function speechUnits(ei) {
+  const out = [], seen = new Set();
+  const add = (t, who) => { if (!t) return; who = who || "plume"; const text = toSpeech(t); const k = vkey(who, text); if (!text || seen.has(k)) return; seen.add(k); out.push({k, who, text}); };
+  if (ei === "commun") { STINGERS.concat([TEST_PHRASE]).forEach(t => add(t)); return out; }
+  const ep = EPISODES[ei];
+  ep.scenes.forEach(s => {
+    (s.lines || []).forEach(l => add(l.t, l.who));
+    if (IA_TYPES.has(s.type)) {
+      add(introSay(s));
+      if (s.type === "boss") s.qs.forEach(q => { add(introSay(q)); explainTexts(q).forEach(t => add(t)); });
+      else explainTexts(s).forEach(t => add(t));
+    }
+  });
+  add(`Épisode ${ep.num} terminé ! Bravo.`);
+  return out;
+}
 
 /* =====================================================================
    LECTURE
    ===================================================================== */
-const E = {ep:0, i:0, line:0, playing:false, tok:0, timers:[], ia:false, iaTok:0};
+const E = {ep:0, i:0, line:0, playing:false, tok:0, timers:[], ia:false, iaTok:0, sayTok:0};
 const cur = () => EPISODES[E.ep].scenes[E.i];
 function later(fn, ms) { const t = setTimeout(fn, ms); E.timers.push(t); return t; }
-function halt() { E.tok++; E.timers.forEach(clearTimeout); E.timers = []; clearInterval(E.wordInt); stopSpeech(); talk(null); }
+function halt() { E.tok++; E.timers.forEach(clearTimeout); E.timers = []; clearInterval(E.wordInt); stopSpeech(); E.clip = null; talk(null); }
 function setPlaying(p) {
   E.playing = p;
   $("#bPlay").textContent = p ? "⏸" : "▶"; $("#bPlay").setAttribute("aria-label", p ? "Pause" : "Lecture");
@@ -1180,7 +1263,7 @@ function introSay(s) {
   if (s.type === "qcm") return s.q;
   if (s.type === "judge") return "Tu es le juge. " + s.facts.join(" ") + " " + s.q;
   if (s.type === "choice") return s.sit + " " + (s.q || "");
-  if (s.type === "vf") return "Vrai ou faux ? Tu as 10 secondes par affirmation.";
+  if (s.type === "vf") return "Vrai ou faux ? À toi de jouer !";
   if (s.type === "boss") return "Mini-boss ! Cinq questions pour vaincre " + (EPISODES[s.ep].boss || "le boss") + ".";
   return s.q || s.intro || s.title;
 }
@@ -1194,7 +1277,7 @@ function feedback(host, ok, html, next, qid, opt) {
   fb.innerHTML = `<h4>${head}</h4><div>${html}</div>${again}<div class="act"><button class="btn main nx">${opt.label || "Continuer ▶"}</button></div>`;
   host.appendChild(fb);
   sfx(ok ? "ok" : "ko"); if (ok && gain) confetti();
-  sayFree(fb.querySelector("h4").textContent.replace(/\+\d+ XP.*$/, "") + ". " + fb.querySelector("div").textContent);
+  sayFree([ok ? (opt.okSay || "Bien vu !") : (opt.koSay || "Pas tout à fait.")].concat(opt.say || []));
   const b = fb.querySelector(".nx"); b.onclick = () => { stopSpeech(); next(ok); };
   setTimeout(() => { fb.scrollIntoView({behavior:reduceMotion ? "auto" : "smooth", block:"nearest"}); b.focus({preventScroll:true}); }, 50);
 }
@@ -1208,7 +1291,7 @@ IA.qcm = (q, host, done, o) => {
     const b = btn("opt", `<span class="k">${"ABCD"[k]}</span><span>${md(t)}</span>`);
     b.onclick = () => {
       const ok = k === q.a; box.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add("good"); else if (j === k) x.classList.add("bad"); else x.classList.add("dim"); });
-      feedback(host, ok, `<p>${md(q.ex)}</p>`, done, q.id, o);
+      feedback(host, ok, `<p>${md(q.ex)}</p>`, done, q.id, Object.assign({say:[q.ex]}, o));
     };
     box.appendChild(b);
   });
@@ -1226,7 +1309,7 @@ IA.vf = (q, host, done, o) => {
       const ok = val === it.a; if (!ok) allOk = false;
       (it.a ? bv : bf).classList.add("good"); if (val !== null && !ok) (val ? bv : bf).classList.add("bad");
       const last = k === q.items.length - 1;
-      feedback(host, ok, `<p>${val === null ? "⏰ Temps écoulé ! " : ""}${md(it.ex)}</p>`, () => { if (last) done(allOk); else { k++; step(); } }, qid, Object.assign({}, o, {label:last ? "Continuer ▶" : "Affirmation suivante ▶"}));
+      feedback(host, ok, `<p>${val === null ? "⏰ Temps écoulé ! " : ""}${md(it.ex)}</p>`, () => { if (last) done(allOk); else { k++; step(); } }, qid, Object.assign({}, o, {label:last ? "Continuer ▶" : "Affirmation suivante ▶", say:[it.ex], koSay:val === null ? "Temps écoulé !" : undefined}));
     };
     bv.onclick = () => answer(true); bf.onclick = () => answer(false);
     if (S.settings.chrono) {
@@ -1276,7 +1359,7 @@ IA.dnd = (q, host, done, o) => {
     locked = true; val.disabled = true; let ok = true;
     chips.forEach(c => { c.disabled = true; const good = c.parentElement.dataset.bin === c.item.b; if (!good) ok = false; c.classList.add(good ? "good" : "bad");
       const bin = q.bins.find(b => b.id === c.item.b); c.insertAdjacentHTML("beforeend", `<span class="why">${good ? "✔ " : "✘ → " + esc(plain(bin.l).replace(/^\W+/, "")) + " · "}${esc(c.item.w || "")}</span>`); });
-    feedback(host, ok, `<p>${md(q.ex)}</p>${ok ? "" : "<p>Regarde les étiquettes orange : la bonne case est indiquée.</p>"}`, done, q.id, o);
+    feedback(host, ok, `<p>${md(q.ex)}</p>${ok ? "" : "<p>Regarde les étiquettes orange : la bonne case est indiquée.</p>"}`, done, q.id, Object.assign({say:[q.ex]}, o));
   };
 };
 
@@ -1287,7 +1370,7 @@ IA.judge = (q, host, done, o) => {
     const b = btn("opt", `<span class="k">🔨</span><span>${md(v.t)}</span>`);
     b.onclick = () => {
       box.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (q.verdicts[j].ok) x.classList.add("good"); else if (j === k) x.classList.add("bad"); else x.classList.add("dim"); });
-      feedback(host, v.ok, `<p><span class="gavel">🔨</span> Ton verdict : <b>${md(v.t)}</b></p><div class="sol"><b>📜 La vraie solution</b><p>${md(q.sol)}</p></div>`, done, q.id, Object.assign({okHead:"✅ Verdict confirmé !", koHead:"⚖️ Verdict cassé !"}, o));
+      feedback(host, v.ok, `<p><span class="gavel">🔨</span> Ton verdict : <b>${md(v.t)}</b></p><div class="sol"><b>📜 La vraie solution</b><p>${md(q.sol)}</p></div>`, done, q.id, Object.assign({okHead:"✅ Verdict confirmé !", koHead:"⚖️ Verdict cassé !", okSay:"Verdict confirmé !", koSay:"Verdict cassé !", say:[q.sol]}, o));
     };
     box.appendChild(b);
   });
@@ -1301,7 +1384,7 @@ IA.choice = (q, host, done, o) => {
     b.onclick = () => {
       box.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (q.opts[j].best) x.classList.add("good"); else if (j === k) x.classList.add("bad"); else x.classList.add("dim"); });
       const best = q.opts.find(x => x.best);
-      feedback(host, v.best, `<div class="conseq">➡️ <b>Conséquence :</b> ${md(v.out)}</div>${v.best ? "" : `<p>👉 Le meilleur choix : <b>${md(best.t)}</b></p>`}<p>${md(q.lesson)}</p>`, done, q.id, o);
+      feedback(host, v.best, `<div class="conseq">➡️ <b>Conséquence :</b> ${md(v.out)}</div>${v.best ? "" : `<p>👉 Le meilleur choix : <b>${md(best.t)}</b></p>`}<p>${md(q.lesson)}</p>`, done, q.id, Object.assign({say:[v.out, q.lesson]}, o));
     };
     box.appendChild(b);
   });
@@ -1317,7 +1400,7 @@ IA.error = (q, host, done, o) => {
       const badSeg = [...doc.children].find((x, j) => q.segs[j].bad); const bad = q.segs.find(x => x.bad);
       badSeg.classList.add("bad"); badSeg.insertAdjacentHTML("beforeend", `<span class="fix">✏️ ${md(bad.fix)}</span>`);
       if (!sg.bad) b.classList.add("miss");
-      feedback(host, !!sg.bad, `<p>${sg.bad ? "Tu as trouvé l'intrus." : "Cette phrase-là était juste. L'erreur est barrée en rouge."}</p>${q.ex ? `<p>${md(q.ex)}</p>` : ""}`, done, q.id, o);
+      feedback(host, !!sg.bad, `<p>${sg.bad ? "Tu as trouvé l'intrus." : "Cette phrase-là était juste. L'erreur est barrée en rouge."}</p>${q.ex ? `<p>${md(q.ex)}</p>` : ""}`, done, q.id, Object.assign({say:[bad.fix]}, o));
     };
     doc.appendChild(b);
   });
@@ -1342,7 +1425,7 @@ IA.match = (q, host, done, o) => {
   val.onclick = () => {
     locked = true; val.disabled = true; let ok = true;
     lb.forEach((b, i) => { const good = link[i].k === i; if (!good) ok = false; b.classList.add(good ? "good" : "bad"); if (!good) b.insertAdjacentHTML("beforeend", `<span class="why">✔ ${md(q.pairs[i].r)}</span>`); });
-    feedback(host, ok, `<p>${md(q.ex || "")}</p>`, done, q.id, o);
+    feedback(host, ok, `<p>${md(q.ex || "")}</p>`, done, q.id, Object.assign({say:[q.ex]}, o));
   };
   paint();
 };
@@ -1373,7 +1456,7 @@ IA.order = (q, host, done, o) => {
   host.querySelector(".val").onclick = () => {
     locked = true; host.querySelector(".val").disabled = true; let ok = true;
     [...ol.children].forEach((li, i) => { const good = li.item.k === i; if (!good) ok = false; li.classList.add(good ? "good" : "bad"); li.querySelectorAll(".mv").forEach(b => b.disabled = true); });
-    feedback(host, ok, `${ok ? "" : `<p><b>Le bon ordre :</b></p><ol>${q.items.map(it => `<li>${md(it.t)}${it.s ? " — " + md(it.s) : ""}</li>`).join("")}</ol>`}<p>${md(q.ex || "")}</p>`, done, q.id, o);
+    feedback(host, ok, `${ok ? "" : `<p><b>Le bon ordre :</b></p><ol>${q.items.map(it => `<li>${md(it.t)}${it.s ? " — " + md(it.s) : ""}</li>`).join("")}</ol>`}<p>${md(q.ex || "")}</p>`, done, q.id, Object.assign({say:[q.ex]}, o));
   };
 };
 
@@ -1387,6 +1470,7 @@ IA.boss = (s, host, done) => {
     if (k >= s.qs.length) return finish();
     const q = s.qs[k]; const T = TYPES[q.type];
     bq.innerHTML = `<div class="qn">Question ${k + 1}/${s.qs.length} · ${T.i} ${T.n}</div><div class="qh"></div>`;
+    sayFree(introSay(q));
     IA[q.type](q, bq.querySelector(".qh"), ok => { if (ok) score++; hp.style.width = (100 - score / s.qs.length * 100) + "%"; k++; step(); }, {inBoss:true});
     panel.scrollTop = 0;
   };
@@ -1406,6 +1490,7 @@ IA.boss = (s, host, done) => {
       if (j >= ids.length) { bq.innerHTML = `<div class="summary"><div class="big">⚔️</div><h3>Revanche terminée !</h3><p>Les questions encore ratées reviendront au Grand Procès.</p><div class="act" style="justify-content:center"><button class="btn main">Continuer ▶</button></div></div>`; bq.querySelector("button").onclick = () => done(); return; }
       const q = QX[ids[j]]; const T = TYPES[q.type];
       bq.innerHTML = `<div class="qn">⚔️ Revanche ${j + 1}/${ids.length} · ${T.i} ${T.n}${q.title ? " · " + esc(q.title) : ""}</div><div class="qh"></div>`;
+      sayFree(introSay(q));
       IA[q.type](q, bq.querySelector(".qh"), () => { j++; nx(); }, {review:true});
       panel.scrollTop = 0;
     };
@@ -1471,16 +1556,19 @@ function openDrawer(kind) {
     $("#drTitle").textContent = "⚙️ Réglages";
     const sw = (k, label) => `<div class="set"><span>${label}</span><button class="sw" role="switch" aria-checked="${!!S.settings[k]}" data-k="${k}" aria-label="${esc(label)}"></button></div>`;
     const vopts = TTS.list.map(v => `<option value="${esc(v.name)}"${TTS.voice && v.name === TTS.voice.name ? " selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+    const eng = useStudio() ? "studio" : "browser";
     body.innerHTML = sw("voice", "🔊 Voix off") +
-      `<div class="set"><span>🗣️ Voix française</span>${TTS.ok ? (TTS.list.length ? `<select id="vSel">${vopts}</select>` : `<span style="color:var(--mut);font-size:14px">Voix par défaut du navigateur</span>`) : `<span style="color:var(--mut);font-size:14px">Non disponible ici : mode lecture</span>`}</div>` +
+      `<div class="set"><span>🎙️ Type de voix</span><select id="eSel"><option value="studio"${eng === "studio" ? " selected" : ""}${hasStudio() ? "" : " disabled"}>Voix studio (une par personnage)${hasStudio() ? "" : " : fichiers absents"}</option><option value="browser"${eng === "browser" ? " selected" : ""}>Voix de ton appareil</option></select></div>` +
+      (eng === "browser" ? `<div class="set"><span>🗣️ Voix de l'appareil</span>${TTS.ok ? (TTS.list.length ? `<select id="vSel">${vopts}</select>` : `<span style="color:var(--mut);font-size:14px">Voix par défaut</span>`) : `<span style="color:var(--mut);font-size:14px">Non disponible : mode lecture</span>`}</div>` : "") +
       `<div class="set"><span>Tester la voix</span><button class="btn" id="vTest">▶ Tester</button></div>` +
       sw("cc", "💬 Sous-titres") + sw("chrono", "⏱️ Chronos (vrai/faux, Grand Procès)") + sw("sfx", "🎵 Effets sonores") +
       `<div class="set"><span>Progression : ${S.xp} XP, ${S.cards.length} cartes, ${S.badges.length} badges</span><button class="btn" id="rst">♻️ Tout effacer</button></div>
        <p style="color:var(--mut);font-size:13.5px">Raccourcis clavier : Espace = lecture/pause · ← → = scène précédente/suivante · M = voix · C = sous-titres.</p>
        <p style="color:var(--mut);font-size:13.5px">Astuce : sur ordinateur, les voix « Natural » / « Online » d'Edge ou « Google français » de Chrome sont les plus agréables.</p>`;
     body.querySelectorAll(".sw").forEach(b => b.onclick = () => { const k = b.dataset.k; S.settings[k] = !S.settings[k]; b.setAttribute("aria-checked", S.settings[k]); save(); applySettings(); });
+    $("#eSel").onchange = e => { S.settings.engine = e.target.value; save(); stopSpeech(); openDrawer("set"); };
     if ($("#vSel")) $("#vSel").onchange = e => { S.settings.voiceName = e.target.value; save(); loadVoices(); };
-    $("#vTest").onclick = () => { if (!S.settings.voice) { S.settings.voice = true; save(); applySettings(); openDrawer("set"); } sayFree("Bonjour ! Moi c'est Plume, ton prof de droit à plumes."); };
+    $("#vTest").onclick = () => { if (!S.settings.voice) { S.settings.voice = true; save(); applySettings(); openDrawer("set"); } sayFree(TEST_PHRASE); };
     $("#rst").onclick = e => {   // double confirmation dans la page (pas de confirm(), bloqué dans certains lecteurs)
       const b = e.currentTarget;
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "⚠️ Sûr ? Toucher encore"; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "♻️ Tout effacer"; } }, 4000); return; }
@@ -1549,7 +1637,7 @@ $("#bLogo").onclick = () => showView("home");
 
 /* ---------- démarrage ---------- */
 updateHUD(); applySettings(); showView("home");
-window.__app = {E, S:() => S, goto, play, pause, EPISODES, QX, sceneDur, lineDur};
+window.__app = {E, S:() => S, goto, play, pause, EPISODES, QX, sceneDur, lineDur, speechUnits, vkey, VOIX};
 </script>
 </body>
 </html>

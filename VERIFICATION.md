@@ -7,8 +7,8 @@
 
 | # | Scène | Type | Durée | Passif cumulé | Contrôle |
 |---|---|---|---|---|---|
-| 1 | Accroche : l'amende du premier jour | 🎬 Accroche | 32 s | 32 s | ✅ |
-| 2 | Le droit, c'est quoi ? | 🎬 Narration | 26 s | 58 s | ✅ |
+| 1 | Accroche : l'amende du premier jour | 🎬 Accroche | 34 s | 34 s | ✅ |
+| 2 | Le droit, c'est quoi ? | 🎬 Narration | 26 s | 60 s | ✅ |
 | 3 | Règle de droit ou simple avis ? | 🎮 **QCM** | ~0:25 | — (remis à 0) | ✅ |
 | 4 | À quoi sert le droit ? | 🎬 Narration | 29 s | 29 s | ✅ |
 | 5 | Organiser la vie en société | 🎬 Narration | 20 s | 49 s | ✅ |
@@ -34,9 +34,9 @@
 | 25 | Public, privé ou mixte ? | 🎮 **Glisser-déposer** | ~1:00 | — (remis à 0) | ✅ |
 | 26 | Carte : Les branches du droit | 🃏 Carte | 8 s | 8 s | ✅ |
 | 27 | Mini-boss : le Flou Juridique | 🎮 **Mini-boss** | ~1:40 | — (remis à 0) | ✅ |
-| 28 | Cliffhanger : la lettre de la mairie | 🎬 Cliffhanger | 32 s | 32 s | ✅ |
+| 28 | Cliffhanger : la lettre de la mairie | 🎬 Cliffhanger | 35 s | 35 s | ✅ |
 
-**Bilan :** durée totale estimée **13:58** (dont 7:23 de vidéo et 6:35 d'interactions) · 9 interactions · plus longue séquence passive : **69 s**.
+**Bilan :** durée totale estimée **14:04** (dont 7:29 de vidéo et 6:35 d'interactions) · 9 interactions · plus longue séquence passive : **69 s**.
 Ordre des interactions : QCM → Tu es le juge → Choix narratif → Trouve l'erreur → Vrai/Faux chrono → Associe → QCM → Glisser-déposer → Mini-boss
 
 ## ✅ Toutes les règles sont respectées.

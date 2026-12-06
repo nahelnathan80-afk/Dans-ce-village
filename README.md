@@ -6,9 +6,11 @@ Le contenu juridique vient uniquement du cours (`DroitGea.pdf` et `Chapitre9_Ins
 
 ## ▶️ Comment l'ouvrir
 
-1. Télécharge **`index.html`** (un seul fichier, rien d'autre à installer).
-2. **Double-clique** dessus : il s'ouvre dans ton navigateur (Chrome, Edge, Firefox ou Safari), même **hors ligne**.
-3. Sur téléphone : envoie-toi le fichier (mail, Drive…) et ouvre-le avec le navigateur.
+1. Télécharge le dossier complet (sur GitHub : **Code → Download ZIP**), puis dézippe-le. Il te faut **`index.html`** et, juste à côté, le dossier **`voix/`** (les voix des personnages).
+2. **Double-clique** sur `index.html` : il s'ouvre dans ton navigateur (Chrome, Edge, Firefox ou Safari), même **hors ligne**.
+3. Sur téléphone : le plus simple est d'ouvrir le lien de la version en ligne. Si tu copies les fichiers, garde bien `voix/` à côté d'`index.html`.
+
+> Sans le dossier `voix/`, ça marche quand même : la vidéo prend la voix de ton appareil (ou le mode lecture).
 
 ## 🎮 Comment l'utiliser
 
@@ -22,7 +24,7 @@ Le contenu juridique vient uniquement du cours (`DroitGea.pdf` et `Chapitre9_Ins
 | CC | Affiche / masque les sous-titres, touche **C** |
 | ☰ Chapitres | Toutes les scènes, cliquables |
 | 📒 Classeur | Toutes tes « cartes à retenir » (définition, exemple, article) |
-| ⚙️ | Choix de la voix française, chronos, effets sonores, remise à zéro |
+| ⚙️ | Type de voix (studio ou appareil), chronos, effets sonores, remise à zéro |
 
 - **La vidéo se met en pause toute seule** à chaque interaction : QCM, vrai/faux chrono, glisser-déposer, « tu es le juge », associer, trouve l'erreur, choix narratif… puis elle reprend.
 - **Une erreur ne fait jamais perdre de points** : tu as l'explication tout de suite, et la question revient au mini-boss (« Revanche ») puis au Grand Procès final.
@@ -30,10 +32,11 @@ Le contenu juridique vient uniquement du cours (`DroitGea.pdf` et `Chapitre9_Ins
 - **Ta progression est sauvegardée** dans le navigateur : à la prochaine ouverture, le bouton « Reprendre » te ramène où tu en étais (si tu changes de navigateur ou de téléphone, tu repars de zéro).
 
 ### 🔊 La voix off
-Elle utilise les voix intégrées à ton appareil (synthèse vocale du navigateur), donc sa qualité dépend de lui :
-- **Ordinateur** : Edge (voix « Natural ») et Chrome (« Google français ») ont les plus belles voix. Choisis-la dans ⚙️.
-- **iPhone / Android** : la voix française du téléphone est utilisée. Si tu n'entends rien, vérifie que le mode silencieux est coupé et que le volume est monté.
-- Pas de voix disponible ? La vidéo passe automatiquement en mode lecture, avec les sous-titres.
+Chaque personnage a **sa propre voix**, enregistrée à l'avance (fichiers `voix/*.js`) : Plume le hibou raconte, Léa, Karim, l'agent et le client ont chacun la leur.
+- Les voix sont générées avec **Piper**, un moteur de synthèse vocale libre (voix françaises *siwis*, *upmc* et *tom*, licences libres). Elles marchent **hors ligne** et sont **les mêmes sur tous les appareils**.
+- Le son est réglé au même volume pour tous les personnages. La vitesse (0,75× à 1,5×) ne change pas la hauteur de la voix.
+- Dans ⚙️ **Type de voix**, tu peux repasser sur la voix de ton appareil (Edge « Natural », Chrome « Google français », voix de ton téléphone).
+- **iPhone** : si tu n'entends rien, coupe le mode silencieux et monte le volume.
 
 ## 📺 Épisodes
 
@@ -52,4 +55,5 @@ Elle utilise les voix intégrées à ton appareil (synthèse vocale du navigateu
 
 - **`SCRIPT.md`** : le texte complet de la voix off, scène par scène, avec toutes les questions, réponses et cartes. Pratique pour réviser en lisant.
 - **`VERIFICATION.md`** : le tableau de contrôle (durée de chaque scène, type d'interaction, aucune séquence passive de plus de 90 s, jamais deux interactions du même type à la suite).
-- `tools/` : outils pour les développeurs (`node tools/build-docs.js` régénère `SCRIPT.md` et `VERIFICATION.md` à partir de `index.html` ; `node tools/test.js` lance les tests automatiques sur ordinateur et téléphone, avec Playwright).
+- `voix/` : les voix des personnages (un fichier par épisode + `commun.js` pour les petites phrases « Bien vu ! », etc.).
+- `tools/` : outils pour les développeurs (`tools/list-units.js` + `tools/gen-voice.py` génèrent les voix avec Piper ; `node tools/build-docs.js` régénère `SCRIPT.md` et `VERIFICATION.md` à partir de `index.html` ; `node tools/test.js` lance les tests automatiques sur ordinateur et téléphone, avec Playwright).

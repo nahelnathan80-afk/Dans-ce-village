@@ -1,7 +1,7 @@
 // Test de bout en bout : node tools/test.js
 // - ouvre index.html (ordi + téléphone tactile), vérifie l'absence d'erreurs console
 // - joue tout l'épisode 1 en mode accéléré, en répondant à chaque type d'interaction (avec des erreurs volontaires)
-// - vérifie la voix off (speechSynthesis simulé), la sauvegarde localStorage et la reprise
+// - vérifie la voix off studio (lecture audio simulée, + décodage réel d'un extrait) et la voix du navigateur (speechSynthesis simulé), la sauvegarde localStorage et la reprise
 const { chromium, devices } = require("playwright");
 const path = require("path");
 const URL = "file://" + path.join(__dirname, "..", "index.html");
@@ -93,6 +93,13 @@ async function run(label, ctxOpts, touch) {
       addEventListener(){}, };
     Object.defineProperty(window, "speechSynthesis", {value: fake});
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+    // voix studio simulée : chaque extrait « dure » 60 ms (sauf le son muet de déverrouillage iOS)
+    window.__played = [];
+    const P = HTMLMediaElement.prototype;
+    P.play = function () { const me = this; clearTimeout(me.__t);
+      if (me.src.length > 3000) { window.__played.push(me.src.length); me.__t = setTimeout(() => { me.onended && me.onended(); }, 60); }
+      return Promise.resolve(); };
+    P.pause = function () { clearTimeout(this.__t); };
   });
   const p = await ctx.newPage();
   const errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
@@ -100,7 +107,7 @@ async function run(label, ctxOpts, touch) {
   ok(await p.locator("#hStart").isVisible(), "écran d'accueil affiché");
   if (touch) await p.locator("#hStart").tap(); else await p.locator("#hStart").click();
   await p.waitForTimeout(400);
-  ok(await p.evaluate(() => window.__spoken.length > 0), "la voix off parle (speechSynthesis appelé) : « " + (await p.evaluate(() => window.__spoken[0] || "")).slice(0, 60) + "… »");
+  ok(await p.evaluate(() => window.__played.length > 0 && window.__spoken.length === 0), "la voix studio parle (extrait audio lu, pas la voix robot du navigateur)");
   ok(await p.evaluate(() => document.querySelectorAll("#subs .w").length > 5), "sous-titres mot à mot affichés");
   // la voix simulée finit chaque phrase en 60 ms : la vidéo doit avancer toute seule jusqu'à la 1re interaction
   await p.waitForSelector("#panel:not([hidden])", {timeout: 15000});
@@ -144,10 +151,16 @@ async function run(label, ctxOpts, touch) {
   ok((await p.locator("#bPlay").innerText()) === "▶", "pause fonctionne");
   await p.selectOption("#speed", "1.5");
   await (touch ? p.locator("#bVoice").tap() : p.locator("#bVoice").click());
-  const before = await p.evaluate(() => window.__spoken.length);
+  const before = await p.evaluate(() => window.__spoken.length + window.__played.length);
   await (touch ? p.locator("#bPlay").tap() : p.locator("#bPlay").click());
   await p.waitForTimeout(1500);
-  ok(await p.evaluate(b => window.__spoken.length === b, before), "voix coupée : mode lecture (aucune parole), la vidéo avance quand même");
+  ok(await p.evaluate(b => window.__spoken.length + window.__played.length === b, before), "voix coupée : mode lecture (aucune parole), la vidéo avance quand même");
+  // voix du navigateur (réglage « Type de voix ») : speechSynthesis prend le relais
+  await (touch ? p.locator("#bVoice").tap() : p.locator("#bVoice").click());
+  await p.evaluate(() => { window.__app.S().settings.engine = "browser"; window.__app.goto(0, 3, true); });
+  await p.waitForTimeout(800);
+  ok(await p.evaluate(() => window.__spoken.length > 0), "voix du navigateur en secours : « " + (await p.evaluate(() => window.__spoken[0] || "")).slice(0, 50) + "… »");
+  await p.evaluate(() => { window.__app.pause(); window.__app.S().settings.engine = "studio"; });
   // débordements horizontaux (mobile)
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(overflow <= 1, "pas de défilement horizontal (débordement " + overflow + " px)");
@@ -155,7 +168,20 @@ async function run(label, ctxOpts, touch) {
   await browser.close();
 }
 
+// décodage RÉEL d'un extrait studio (sans simulation) : le MP3 embarqué doit être lisible par le navigateur
+async function realAudio() {
+  console.log("\n▶ Fichiers voix studio");
+  const browser = await chromium.launch(); const p = await browser.newPage();
+  await p.goto(URL);
+  const r = await p.evaluate(() => new Promise(res => { const V = window.__app.VOIX, ks = Object.keys(V), c = V[ks[Math.floor(ks.length / 2)]];
+    const a = new Audio(); a.onloadedmetadata = () => res({n: ks.length, d: a.duration, want: c[1]}); a.onerror = () => res({n: ks.length, err: a.error && a.error.code}); a.src = c[0]; }));
+  ok(r.n > 90, `${r.n} extraits studio chargés`);
+  ok(!r.err && Math.abs(r.d - r.want) < 0.3, `un extrait MP3 se décode (${r.d && r.d.toFixed(2)} s, attendu ${r.want} s)`);
+  await browser.close();
+}
+
 (async () => {
+  await realAudio();
   await run("Ordinateur 1280×800 (souris)", {viewport: {width: 1280, height: 800}}, false);
   await run("Téléphone (iPhone 13, tactile)", Object.assign({}, devices["iPhone 13"]), true);
   console.log(failures ? `\n❌ ${failures} échec(s)` : "\n✅ Tous les tests passent");

@@ -6,11 +6,12 @@
 *Chapitre 1 · L'identification de la règle de droit*
 
 ### 1. Accroche : l'amende du premier jour
-*🎣 Accroche · Narration · ~32 s*
+*🎣 Accroche · Narration · ~34 s*
 
 - **Plume :** Samedi, 7 h 58, place du marché. Léa, 19 ans, étudiante en BUT GEA, ouvre son premier food truck : le Croc'Truck.
 - **Plume :** Karim, son associé, allume la plancha. Ça sent déjà le wrap au poulet.
 - **L'agent :** Police municipale. Stationnement interdit ici. C'est une amende.
+- **Léa :** Mais… on vient juste d'ouvrir !
 - **Karim :** Le droit ? Quel droit ? C'est juste votre avis, ça !
 - **Plume :** Qui a raison ? Qu'est-ce qui fait une règle de droit, et pas juste l'avis de quelqu'un ? Réponse dans trois minutes.
 
@@ -296,9 +297,10 @@ Une de ces phrases est fausse. Laquelle ?
 
 
 ### 28. Cliffhanger : la lettre de la mairie
-*🎬 Cliffhanger · Narration · ~32 s*
+*🎬 Cliffhanger · Narration · ~35 s*
 
 - **Plume :** Le soir même, Léa trouve une lettre de la mairie : « Food trucks interdits dans tout le centre-ville. »
+- **Léa :** Interdits ?! Mais c'est tout notre projet…
 - **Karim :** Un simple texte de la mairie peut tout bloquer ? Et s'il contredit la Constitution ?
 - **Plume :** Pire : un client affirme que son wrap a taché sa chemise. Il réclame 800 euros et menace d'aller au tribunal.
 - **Plume :** Qui commande qui, entre Constitution, traités, loi et règlement ? Et quel tribunal pour le client ? Épisode 2 : la pyramide des chefs.
