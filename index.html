@@ -121,6 +121,22 @@ select.cb{appearance:none;-webkit-appearance:none;padding:0 10px;font-size:14px;
 .icon.spin{animation:wob 2.4s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 .quote{z-index:3;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;color:#fff;font-size:clamp(18px,5cqw,56px);text-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.6)}
+.pyr{z-index:3;display:flex;flex-direction:column;align-items:center;gap:.6cqw}
+.pyr .lv{background:var(--paper);color:var(--dark);border-radius:1cqw;padding:.7cqw 1.4cqw;text-align:center;font-weight:900;font-size:clamp(10px,2cqw,23px);line-height:1.15;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.3);border-bottom:.6cqw solid var(--vio)}
+.pyr .lv small{display:block;font-weight:600;font-size:.72em;color:#3d3a5c}
+.pyr .lv:nth-child(1){background:#ffe7a8;border-color:var(--acc)}.pyr .lv:nth-child(2){border-color:#7fb0ff}.pyr .lv:nth-child(3){border-color:var(--ok)}.pyr .lv:nth-child(4){border-color:var(--pink)}
+.pyr .lv.hl{outline:.5cqw solid #e2483d}
+.tl{z-index:3;display:grid;gap:.8cqw;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:2.2cqw;height:.5cqw;background:var(--acc);border-radius:1cqw}
+.tl .st{position:relative;text-align:center;font-size:clamp(9px,1.6cqw,18px);line-height:1.2;color:#fff;font-weight:600}
+.tl .st b{display:inline-block;background:var(--acc);color:#1d1b33;border-radius:99px;padding:.3cqw 1cqw;font-size:1.15em;margin-bottom:.6cqw;font-weight:900}
+.tl .st span{display:block;background:rgba(10,12,40,.78);border-radius:1cqw;padding:.6cqw .5cqw}
+.tl .st span i{color:var(--acc);font-style:normal;font-weight:800}
+.tbl{z-index:3;border-collapse:separate;border-spacing:0;background:var(--paper);color:var(--dark);border-radius:1.4cqw;overflow:hidden;box-shadow:0 .8cqw 3cqw rgba(0,0,0,.35);font-size:clamp(9px,1.75cqw,20px);line-height:1.2}
+.tbl th{background:#4a36c9;color:#fff;text-align:left;padding:.7cqw 1cqw;font-weight:900}
+.tbl td{padding:.6cqw 1cqw;border-top:1px solid #e8e1d0;font-weight:600}
+.tbl td:first-child{font-weight:900;color:#4a36c9}
+.tbl tr[data-at]:not(.on){opacity:0}
 .cardbig{left:50%;top:50%;width:76%;transform:translate(-50%,-50%)!important;background:var(--paper);color:var(--dark);border-radius:2cqw;overflow:hidden;box-shadow:0 1.6cqw 5cqw rgba(0,0,0,.5);z-index:3}
 .stage .cardbig[data-at]:not(.on){transform:translate(-50%,-46%) scale(.92)!important}
 .cardbig .ch{background:linear-gradient(90deg,#5b47e0,#9b5bd6);color:#fff;font-weight:900;letter-spacing:.2em;font-size:clamp(9px,1.5cqw,16px);padding:1cqw 2cqw}
@@ -223,6 +239,10 @@ select.cb{appearance:none;-webkit-appearance:none;padding:0 10px;font-size:14px;
 /* boss */
 .bossbar{display:flex;align-items:center;gap:10px;background:#2a1530;border:1px solid #6b2a55;border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .bossbar .mon{font-size:38px;animation:wob 1.6s infinite}
+.bossbar .clock{font-weight:900;background:#47213f;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.miss{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px;text-align:left}
+.miss li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:600}
+.miss li .btn{min-height:40px;font-size:14.5px;padding:0 12px;flex:none}
 .bossbar .hp{flex:1;height:12px;background:#47213f;border-radius:6px;overflow:hidden}
 .bossbar .hp i{display:block;height:100%;background:linear-gradient(90deg,#ff4d6d,#ff9a6b);transition:width .5s;width:100%}
 .qn{color:var(--mut);font-weight:800;font-size:13.5px;margin:6px 0}
@@ -338,6 +358,13 @@ select.cb{appearance:none;-webkit-appearance:none;padding:0 10px;font-size:14px;
 <script>window.VOIX = window.VOIX || {};</script>
 <script src="voix/commun.js"></script>
 <script src="voix/e1.js"></script>
+<script src="voix/e2.js"></script>
+<script src="voix/e3.js"></script>
+<script src="voix/e4.js"></script>
+<script src="voix/e5.js"></script>
+<script src="voix/e6.js"></script>
+<script src="voix/e7.js"></script>
+<script src="voix/fin.js"></script>
 <script>
 /*DATA-START*/
 /* =====================================================================
@@ -697,13 +724,1930 @@ var EPISODES = [
    ]}
   ]
 },
-{id:"e2", season:1, num:2, title:"La pyramide des chefs", chapter:"Chapitre 2 · Le système juridique français", soon:true, scenes:[]},
-{id:"e3", season:1, num:3, title:"Tout ce que Léa possède", chapter:"Chapitre 3 · Les notions essentielles du droit civil", soon:true, scenes:[]},
-{id:"e4", season:1, num:4, title:"L'arnaque du camion", chapter:"Chapitre 4 · Le droit des contrats", soon:true, scenes:[]},
-{id:"e5", season:1, num:5, title:"L'orage", chapter:"Chapitre 5 · La responsabilité civile contractuelle", soon:true, scenes:[]},
-{id:"e6", season:2, num:6, title:"Qui dirige l'Europe ?", chapter:"Chapitre 9 · Les institutions européennes", soon:true, scenes:[]},
-{id:"e7", season:2, num:7, title:"Le voyage d'une loi européenne", chapter:"Chapitre 9 · Les institutions européennes", soon:true, scenes:[]},
-{id:"fin", season:3, num:8, title:"Le Grand Procès", chapter:"Boss final · les deux saisons", soon:true, scenes:[]}
+{
+  id:"e2", season:1, num:2, title:"La pyramide des chefs", chapter:"Chapitre 2 · Le système juridique français",
+  badge:{id:"b-e2", e:"🏛️", name:"Architecte des normes"},
+  boss:"Le Chaos des Normes",
+  scenes:[
+  /* ---------- ACCROCHE ---------- */
+  {id:"e2-01", type:"narr", kind:"hook", title:"Accroche : la lettre et la chemise", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:38},
+    {c:"char", who:"lea", x:38, mood:"worried"},
+    {c:"char", who:"karim", x:52, mood:"happy", at:1},
+    {c:"bubble", x:44, y:8, w:40, at:1, until:1, cls:"shout", t:"On file voir le chef de la Constitution !"},
+    {c:"char", who:"client", x:78, mood:"angry", at:2, from:"r", flip:true},
+    {c:"bubble", x:52, y:8, w:44, at:2, until:2, r:true, t:"800 € pour ma chemise ! Devant le plus grand tribunal de France !"},
+    {c:"bubble", x:24, y:12, w:40, at:3, until:3, t:"Le plus grand tribunal… pour une chemise ?"},
+    {c:"title", x:4, y:5, w:92, at:4, k:"Le mystère", t:"Qui commande qui ? Et quel tribunal ?"}
+   ],
+   lines:[
+    "Lundi matin. Léa relit la lettre de la mairie pour la dixième fois. Karim, lui, a déjà un plan.",
+    "@karim Facile : on va voir le chef de la Constitution, et il annule la lettre !",
+    "@client Et moi, je vous attaque pour ma chemise. 800 euros, devant le plus grand tribunal de France !",
+    "@lea Le plus grand tribunal… pour une chemise ?",
+    "Deux mystères dans cet épisode : qui commande qui, entre les textes ? Et quel tribunal pour quel litige ? On grimpe la pyramide."
+   ]},
+  /* ---------- HIÉRARCHIE ---------- */
+  {id:"e2-02", type:"narr", title:"La hiérarchie des normes", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Qui commande qui ?", t:"La hiérarchie des normes"},
+    {c:"pyr", x:22, y:21, w:56, items:[
+      {t:"Bloc de constitutionnalité", at:1},
+      {t:"Traités européens et internationaux", at:1},
+      {t:"La loi", s:"votée par le Parlement", at:2},
+      {t:"Le règlement", s:"décrets, arrêtés", at:2}]},
+    {c:"mnemo", x:22, y:78, w:70, at:3, t:"C·T·L·R : « Ce Truck Livre des Repas » 🚚 — Constitution, Traités, Loi, Règlement."}
+   ],
+   lines:[
+    "Les règles de droit sont classées selon une hiérarchie des normes. Imagine une pyramide.",
+    "Tout en haut, le bloc de constitutionnalité. Juste en dessous, les traités européens et internationaux.",
+    "Puis la loi, votée par le Parlement. Et tout en bas, le règlement : les décrets et les arrêtés.",
+    "Règle d'or : chaque norme doit respecter celles qui sont au-dessus d'elle. Mnémo : Ce Truck Livre des Repas."
+   ]},
+  {id:"e2-q1", type:"order", title:"Reconstruis la pyramide",
+   q:"Remets les normes dans l'ordre, du sommet à la base de la pyramide.",
+   items:[{t:"Le bloc de constitutionnalité"}, {t:"Les traités européens et internationaux"}, {t:"La loi", s:"votée par le Parlement"}, {t:"Le règlement", s:"décrets, arrêtés"}],
+   ex:"Constitution, Traités, Loi, Règlement : « Ce Truck Livre des Repas ». Chaque norme doit respecter celles qui sont au-dessus d'elle."},
+  {id:"e2-03", type:"narr", title:"Le bloc de constitutionnalité", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Le sommet", t:"Le bloc de constitutionnalité"},
+    {c:"cols", x:20, y:22, w:78, items:[
+      {i:"📜", h:"Constitution", p:"4 octobre 1958 · Ve République", x:"existence, structure et fonctionnement des pouvoirs publics", at:0},
+      {i:"🗽", h:"DDHC", p:"26 août 1789", at:1},
+      {i:"✊", h:"Préambule de 1946", p:"droits économiques et sociaux", x:"droit de grève, liberté syndicale", at:2},
+      {i:"🌱", h:"Charte de l'environnement", p:"2004", at:2}]},
+    {c:"stamp", x:56, y:74, at:3, t:"Conseil constitutionnel", s:"contrôle les lois"}
+   ],
+   lines:[
+    "Au sommet, quatre textes. La Constitution de la Cinquième République, du 4 octobre 1958 : elle fixe l'existence, la structure et le fonctionnement des pouvoirs publics.",
+    "La Déclaration des droits de l'homme et du citoyen, la DDHC, du 26 août 1789.",
+    "Le Préambule de la Constitution de 1946, qui ajoute des droits économiques et sociaux, comme le droit de grève et la liberté syndicale. Et la Charte de l'environnement de 2004.",
+    "À retenir : c'est sur ce bloc que s'appuie le Conseil constitutionnel pour contrôler que les lois respectent la Constitution."
+   ]},
+  {id:"e2-q2", type:"vf", title:"Vrai ou faux ? 10 secondes chrono !",
+   items:[
+    {t:"La DDHC date du 26 août 1789.", a:true, ex:"Vrai : la Déclaration des droits de l'homme et du citoyen du 26 août 1789 fait partie du bloc de constitutionnalité."},
+    {t:"Le droit de grève vient de la Charte de l'environnement de 2004.", a:false, ex:"Faux : le droit de grève et la liberté syndicale viennent du Préambule de la Constitution de 1946."},
+    {t:"La Constitution de la Ve République date du 4 octobre 1958.", a:true, ex:"Vrai : elle fixe les règles relatives à l'existence, à la structure et au fonctionnement des pouvoirs publics."},
+    {t:"Le Conseil constitutionnel contrôle que les lois respectent la Constitution.", a:true, ex:"Vrai : il s'appuie pour cela sur le bloc de constitutionnalité."}]},
+  {id:"e2-c1", type:"card", card:{t:"La hiérarchie des normes",
+    def:"Chaque norme doit respecter celles qui sont **au-dessus** d'elle : bloc de constitutionnalité → traités européens et internationaux → loi → règlement.",
+    ex:"Bloc de constitutionnalité : Constitution du 4 octobre 1958, DDHC du 26 août 1789, Préambule de 1946 (grève, liberté syndicale), Charte de l'environnement de 2004.",
+    art:"Le Conseil constitutionnel s'appuie sur ce bloc pour contrôler les lois. Mnémo : C·T·L·R."},
+   lines:["Carte à retenir : la pyramide, et les quatre textes du sommet."]},
+  /* ---------- SOURCES EUROPÉENNES ---------- */
+  {id:"e2-04", type:"narr", title:"Les traités européens (1)", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"2e étage", t:"Les traités européens"},
+    {c:"tl", x:20, y:30, w:78, items:[
+      {y:"1951", t:"Traité de Paris", s:"la CECA : charbon et acier", at:1},
+      {y:"1957", t:"Traité de Rome", s:"la CEE : Communauté économique européenne", at:1},
+      {y:"1986", t:"Acte unique européen", s:"marché unique · l'Espagne et le Portugal entrent", at:2}]},
+    {c:"mnemo", x:20, y:78, w:78, at:3, t:"D'abord le charbon (1951), puis le marché (1957, 1986), enfin l'Union (1992)."}
+   ],
+   lines:[
+    "Deuxième étage : les sources européennes. Le droit de l'Union européenne, ce sont d'abord des traités.",
+    "1951, traité de Paris : la CECA, Communauté européenne du charbon et de l'acier. 1957, traité de Rome : la CEE, Communauté économique européenne.",
+    "1986, l'Acte unique européen réforme les institutions et crée le marché unique. La même année, l'Espagne et le Portugal entrent dans la Communauté.",
+    "Astuce : d'abord le charbon, puis le marché, enfin l'Union."
+   ]},
+  {id:"e2-05", type:"narr", title:"Les traités européens (2)", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"tl", x:20, y:12, w:78, items:[
+      {y:"1992", t:"Maastricht", s:"naissance de l'UE · euro · citoyenneté européenne", at:0},
+      {y:"1997", t:"Amsterdam", s:"réforme pour de nouveaux membres", at:1},
+      {y:"2001", t:"Nice", s:"fonctionner à 25 États", at:1},
+      {y:"2007", t:"Lisbonne", s:"en vigueur en 2009 · renforce le Parlement européen", at:2}]},
+    {c:"cols", x:20, y:62, w:78, at:3, items:[
+      {i:"📚", h:"Droit primaire", p:"l'ensemble des traités"},
+      {i:"🧾", h:"Droit dérivé", p:"les normes adoptées par les institutions", x:"règlements, directives"}]}
+   ],
+   lines:[
+    "1992, traité de Maastricht : naissance de l'Union européenne, préparation de l'euro, et citoyenneté européenne. Tu peux voter aux élections municipales et européennes dans le pays où tu résides.",
+    "1997, Amsterdam, et 2001, Nice, réforment les institutions pour accueillir de nouveaux membres. Nice, pour fonctionner à 25.",
+    "2007, Lisbonne, en vigueur en 2009 : il renforce les pouvoirs du Parlement européen.",
+    "L'ensemble des traités, c'est le droit primaire. Les normes adoptées par les institutions, comme les règlements et les directives, c'est le droit dérivé."
+   ]},
+  {id:"e2-q3", type:"match", title:"À chaque traité son exploit",
+   q:"Associe chaque traité à ce qu'il a apporté.",
+   pairs:[
+    {l:"1951 · Traité de Paris", r:"Crée la CECA (charbon et acier)"},
+    {l:"1957 · Traité de Rome", r:"Crée la CEE (Communauté économique européenne)"},
+    {l:"1986 · Acte unique européen", r:"Crée le marché unique"},
+    {l:"1992 · Traité de Maastricht", r:"Naissance de l'Union européenne et citoyenneté européenne"},
+    {l:"2007 · Traité de Lisbonne", r:"Renforce les pouvoirs du Parlement européen"}],
+   ex:"D'abord le charbon (Paris), puis le marché (Rome, Acte unique), enfin l'Union (Maastricht). Lisbonne renforce le Parlement européen."},
+  {id:"e2-06", type:"narr", title:"Les sources internationales", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Droits et libertés fondamentaux", t:"Les sources internationales"},
+    {c:"board", x:20, y:21, w:78, items:[
+      {i:"🌍", t:"1948 · Déclaration universelle des droits de l'homme", s:"adoptée par les Nations unies (ONU)", at:0},
+      {i:"🧒", t:"1989 · Convention internationale des droits de l'enfant", s:"signée à New York, ratifiée par la France en 1990", at:0},
+      {i:"📣", t:"Plainte possible devant le Comité des droits de l'homme de l'ONU", s:"mais aucun pouvoir de sanction directe", at:1},
+      {i:"⚖️", t:"1950 · Convention européenne des droits de l'homme (CEDH)", s:"Conseil de l'Europe · une vraie juridiction : la Cour européenne des droits de l'homme, à Strasbourg", at:2}]}
+   ],
+   lines:[
+    "Les sources internationales proclament et défendent les droits et libertés fondamentaux. 1948 : la Déclaration universelle des droits de l'homme, adoptée par l'ONU. 1989 : la Convention internationale des droits de l'enfant, ratifiée par la France en 1990.",
+    "Si ces textes ne sont pas respectés, on peut porter plainte devant le Comité des droits de l'homme de l'ONU. Mais il n'a aucun pouvoir de sanction directe.",
+    "1950 : la Convention européenne des droits de l'homme, la CEDH. Elle a une vraie juridiction : la Cour européenne des droits de l'homme, qui siège à Strasbourg."
+   ]},
+  {id:"e2-07", type:"narr", title:"Le piège : Conseil de l'Europe ≠ Union européenne", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Attention, piège !", t:"Conseil de l'Europe ≠ Union européenne"},
+    {c:"cols", x:20, y:25, w:78, items:[
+      {i:"🏰", h:"Conseil de l'Europe", p:"46 États", x:"la CEDH (1950) et sa Cour, à Strasbourg", at:0},
+      {i:"🇪🇺", h:"Union européenne", p:"27 États", x:"les traités : Paris, Rome… Lisbonne", at:1}]},
+    {c:"mnemo", x:20, y:72, w:78, at:2, t:"Le Conseil de l'Europe, c'est 46 et les droits de l'homme. L'Union européenne, c'est 27 et les traités."}
+   ],
+   lines:[
+    "Attention, piège classique ! La CEDH a été adoptée dans le cadre du Conseil de l'Europe, qui regroupe 46 États.",
+    "Le Conseil de l'Europe n'est pas l'Union européenne, qui compte 27 États.",
+    "Retiens : Conseil de l'Europe, 46, droits de l'homme. Union européenne, 27, les traités."
+   ]},
+  {id:"e2-q4", type:"error", title:"La fiche de Karim, version Europe",
+   intro:"Karim a encore fait une fiche. Une phrase est fausse : touche-la !",
+   segs:[
+    {t:"La Déclaration universelle des droits de l'homme a été adoptée par l'ONU en 1948."},
+    {t:"La CEDH a été adoptée dans le cadre de l'Union européenne, qui regroupe 27 États.", bad:true,
+     fix:"Faux : la CEDH (1950) a été adoptée dans le cadre du Conseil de l'Europe, qui regroupe 46 États. Ce n'est pas l'Union européenne."},
+    {t:"La Cour européenne des droits de l'homme siège à Strasbourg."},
+    {t:"Le Comité des droits de l'homme de l'ONU n'a aucun pouvoir de sanction directe."}],
+   ex:"Conseil de l'Europe : 46 États, la CEDH et sa Cour. Union européenne : 27 États."},
+  {id:"e2-c2", type:"card", card:{t:"Sources européennes et internationales",
+    def:"**Droit primaire** : l'ensemble des traités européens. **Droit dérivé** : les normes adoptées par les institutions (règlements, directives).",
+    ex:"Traités : Paris 1951 (CECA), Rome 1957 (CEE), Acte unique 1986, Maastricht 1992 (UE), Amsterdam 1997, Nice 2001, Lisbonne 2007 (en vigueur en 2009).",
+    art:"International : DUDH 1948 (ONU), CIDE 1989, CEDH 1950 (Conseil de l'Europe, 46 États ≠ UE, 27 États)."},
+   lines:["Carte à retenir : les traités, droit primaire et droit dérivé, et le piège du Conseil de l'Europe."]},
+  /* ---------- LOI ET RÈGLEMENT ---------- */
+  {id:"e2-08", type:"narr", title:"La loi", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"3e étage", t:"La loi"},
+    {c:"def", x:20, y:21, w:78, t:"Un texte **général et abstrait**, rédigé pour un nombre indéterminé de situations : l'égalité des citoyens devant la loi."},
+    {c:"board", x:20, y:46, w:78, items:[
+      {i:"📋", t:"Domaine fixé par l'article 34 de la Constitution", s:"droits civiques, libertés fondamentales, nationalité, crimes et délits, lois de finances…", at:1},
+      {i:"🔒", t:"Elle n'intervient que dans ces matières", s:"c'est une compétence d'attribution", at:2}]}
+   ],
+   lines:[
+    "Troisième étage : la loi. C'est un texte général et abstrait, rédigé pour un nombre indéterminé de situations. Ce qui garantit l'égalité des citoyens devant la loi.",
+    "Son domaine est fixé par l'article 34 de la Constitution : droits civiques, libertés fondamentales, nationalité, crimes et délits, lois de finances…",
+    "La loi n'intervient que dans ces matières : on parle de compétence d'attribution."
+   ]},
+  {id:"e2-09", type:"narr", title:"Qui fait la loi ?", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Toujours votée par le Parlement", t:"Assemblée nationale ⇄ Sénat"},
+    {c:"icon", x:48, y:20, e:"🏓", size:6, anim:"spin"},
+    {c:"cols", x:20, y:36, w:78, at:1, items:[
+      {i:"🙋", h:"Proposition de loi", p:"l'initiative vient du Parlement", x:"députés ou sénateurs"},
+      {i:"🏛️", h:"Projet de loi", p:"l'initiative vient du Gouvernement", x:"le Premier ministre"}]},
+    {c:"mnemo", x:20, y:76, w:78, at:2, t:"Les parlementaires PROPOSENT (proposition), le Gouvernement a des PROJETS (projet)."}
+   ],
+   lines:[
+    "La loi est toujours votée par le Parlement : l'Assemblée nationale et le Sénat. Le texte fait des allers-retours entre les deux chambres : c'est la navette.",
+    "L'initiative, elle, peut venir de deux endroits. Du Parlement : c'est une proposition de loi. Du Gouvernement, du Premier ministre : c'est un projet de loi.",
+    "Les parlementaires proposent, le Gouvernement a des projets. Et les lois doivent être simples, claires, précises et concises : c'est le principe de sécurité juridique."
+   ]},
+  {id:"e2-q5", type:"qcm", title:"Une loi pour les food trucks ?",
+   q:"Un groupe de députés dépose un texte pour aider les food trucks. Ce texte est…",
+   opts:["Un projet de loi", "Une proposition de loi", "Un décret", "Un arrêté"],
+   a:1,
+   ex:"L'initiative vient du Parlement (des députés) : c'est une **proposition de loi**. Si elle venait du Gouvernement (Premier ministre), ce serait un projet de loi."},
+  {id:"e2-10", type:"narr", title:"Le règlement", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"La base de la pyramide", t:"Le règlement"},
+    {c:"quote", x:20, y:20, w:78, t:"« Les matières autres que celles qui sont du domaine de la loi ont un caractère réglementaire. »"},
+    {c:"stamp", x:70, y:40, at:0, t:"Art. 37", s:"Constitution"},
+    {c:"cols", x:20, y:55, w:62, at:1, items:[
+      {i:"📃", h:"Décrets", p:"du Premier ministre"},
+      {i:"🗂️", h:"Arrêtés", p:"des ministres"}]},
+    {c:"mnemo", x:20, y:82, w:78, at:2, t:"Article 34 = la liste de la loi. Article 37 = tout le reste, pour le règlement."}
+   ],
+   lines:[
+    "Tout en bas : le règlement. Article 37 de la Constitution : tout ce qui ne relève pas de la loi relève du règlement. C'est une compétence de principe.",
+    "Les règlements sont produits par le pouvoir exécutif : les décrets du Premier ministre, les arrêtés des ministres.",
+    "Mnémo : article 34, la liste de la loi. Article 37, tout le reste."
+   ]},
+  {id:"e2-q6", type:"dnd", title:"Loi ou règlement ?",
+   q:"Range chaque étiquette du côté de la loi ou du règlement.",
+   bins:[{id:"loi", l:"📜 La loi"}, {id:"reg", l:"📃 Le règlement"}],
+   items:[
+    {t:"Son domaine est fixé par l'article 34", b:"loi", w:"compétence d'attribution"},
+    {t:"Tout ce qui ne relève pas de la loi (art. 37)", b:"reg", w:"compétence de principe"},
+    {t:"Votée grâce à la navette entre Assemblée et Sénat", b:"loi", w:"le Parlement"},
+    {t:"Un décret du Premier ministre", b:"reg", w:"pouvoir exécutif"},
+    {t:"Un arrêté d'un ministre", b:"reg", w:"pouvoir exécutif"},
+    {t:"La détermination des crimes et délits", b:"loi", w:"article 34"},
+    {t:"Les lois de finances", b:"loi", w:"article 34"},
+    {t:"Produit par le pouvoir exécutif", b:"reg", w:"décrets, arrêtés"}],
+   ex:"La loi : domaine limité (art. 34), votée par le Parlement. Le règlement : tout le reste (art. 37), produit par l'exécutif (décrets, arrêtés)."},
+  {id:"e2-c3", type:"card", card:{t:"La loi et le règlement",
+    def:"**Loi** : texte général et abstrait, votée par le Parlement (navette), dans les matières de l'art. 34 (compétence d'attribution). **Règlement** : tout le reste (art. 37, compétence de principe), produit par l'exécutif.",
+    ex:"Proposition de loi = initiative du Parlement · projet de loi = initiative du Gouvernement · décrets du Premier ministre, arrêtés des ministres.",
+    art:"Art. 34 et art. 37 de la Constitution · principe de sécurité juridique."},
+   lines:["Carte à retenir : article 34 pour la loi, article 37 pour le règlement."]},
+  {id:"e2-11", type:"narr", title:"Et la lettre de la mairie ?", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:38, mood:"happy"},
+    {c:"char", who:"karim", x:52, mood:"surprised"},
+    {c:"pyr", x:68, y:8, w:30, items:[{t:"Constitution"}, {t:"Traités"}, {t:"Loi"}, {t:"Règlement"}]},
+    {c:"bubble", x:30, y:10, w:38, at:0, until:0, t:"Un texte d'en bas doit respecter tout ce qui est au-dessus !"},
+    {c:"bubble", x:40, y:12, w:30, at:1, until:1, cls:"shout", t:"Donc pas de « chef de la Constitution » ?"},
+    {c:"bubble", x:26, y:12, w:42, at:2, t:"La lettre ne vise que le centre-ville. On déménage place du marché !"}
+   ],
+   lines:[
+    "@lea J'ai compris : un texte d'en bas de la pyramide doit respecter tout ce qui est au-dessus de lui.",
+    "@karim Donc il n'y a pas de « chef de la Constitution » qui annule les lettres ?",
+    "@lea Le Conseil constitutionnel contrôle les lois. Et cette lettre ne vise que le centre-ville : on déménage place du marché !",
+    "Premier mystère résolu. Reste le client à la chemise. Direction : les tribunaux."
+   ]},
+  /* ---------- LES JURIDICTIONS ---------- */
+  {id:"e2-12", type:"narr", title:"Les tribunaux du premier degré", bg:"tribunal",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Compétence générale", t:"Le premier degré"},
+    {c:"cols", x:20, y:23, w:78, items:[
+      {i:"🏠", h:"Tribunal de proximité", p:"antenne du tribunal judiciaire", x:"petits litiges jusqu'à 10 000 € · crédit à la consommation", at:0},
+      {i:"🏛️", h:"Tribunal judiciaire", p:"litiges de plus de 10 000 €", x:"et quel que soit le montant : divorce, filiation, succession, état civil, immobilier", at:1}]},
+    {c:"stamp", x:62, y:76, at:2, t:"Depuis 2020", s:"fusion TI + TGI"}
+   ],
+   lines:[
+    "Premier niveau : les juridictions du premier degré à compétence générale. Le tribunal de proximité, une antenne du tribunal judiciaire, juge les petits litiges, jusqu'à 10 000 euros, et les litiges liés au crédit à la consommation.",
+    "Le tribunal judiciaire juge les litiges de plus de 10 000 euros. Et, quel que soit le montant : divorce, filiation, succession, état civil, immobilier.",
+    "Ces tribunaux existent depuis 2020 : avant, il y avait le tribunal d'instance et le tribunal de grande instance, qui ont fusionné."
+   ]},
+  {id:"e2-q7", type:"judge", title:"L'affaire de la chemise", case:"Le client contre le Croc'Truck",
+   facts:["Un client affirme qu'un wrap du Croc'Truck a taché sa chemise.",
+          "Il réclame 800 euros à Léa et Karim.",
+          "Il veut aller « devant le plus grand tribunal de France »."],
+   q:"Devant quel tribunal ce litige doit-il aller ?",
+   verdicts:[
+    {t:"Le tribunal de proximité : c'est un petit litige, moins de 10 000 €.", ok:true},
+    {t:"Le tribunal judiciaire : il juge tous les litiges d'argent.", ok:false},
+    {t:"La Cour de cassation : c'est le plus haut tribunal.", ok:false}],
+   sol:"Le **tribunal de proximité** juge les petits litiges, jusqu'à 10 000 €. Le tribunal judiciaire, c'est au-delà de 10 000 € (ou certaines matières comme le divorce). Et la Cour de cassation ne juge pas les affaires en premier : elle est au sommet, juge du droit."},
+  {id:"e2-13", type:"narr", title:"Les juridictions spécialisées", bg:"tribunal",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Compétence spéciale", t:"Un tribunal pour chaque monde"},
+    {c:"cols", x:20, y:22, w:78, items:[
+      {i:"👷", h:"Conseil de prud'hommes", p:"salariés ou apprentis contre employeurs : le contrat de travail", x:"juges non professionnels, désignés parmi leurs pairs", at:0},
+      {i:"🏪", h:"Tribunal de commerce", p:"entre commerçants ou sociétés commerciales", x:"juges non professionnels : commerçants élus par leurs pairs", at:1},
+      {i:"🩺", h:"Pôle social du tribunal judiciaire", p:"sécurité sociale contre assurés", x:"ancien tribunal des affaires de sécurité sociale, supprimé en 2019", at:2},
+      {i:"🚜", h:"Baux ruraux", p:"tribunal paritaire : propriétaires contre exploitants agricoles", at:2}]}
+   ],
+   lines:[
+    "Certains litiges ont leur tribunal spécial. Le conseil de prud'hommes : les litiges entre salariés ou apprentis et employeurs sur le contrat de travail. Ses juges, les conseillers prud'hommes, ne sont pas des professionnels : ils sont désignés parmi leurs pairs.",
+    "Le tribunal de commerce : les litiges entre commerçants ou entre sociétés commerciales. Ses juges, non professionnels, sont des commerçants élus par leurs pairs.",
+    "Le pôle social du tribunal judiciaire : les litiges entre la sécurité sociale et les assurés. Et le tribunal paritaire des baux ruraux : propriétaires contre exploitants de terres agricoles."
+   ]},
+  {id:"e2-q8", type:"choice", title:"La facture du boulanger",
+   sit:"Le Croc'Truck est devenu une SAS. Son fournisseur de pain, une société commerciale, réclame une facture impayée. Karim veut « aller aux prud'hommes, c'est là qu'on gagne ».",
+   q:"Quel tribunal pour ce litige ?",
+   opts:[
+    {t:"Le conseil de prud'hommes, comme dit Karim.", best:false,
+     out:"Raté : les prud'hommes jugent les litiges entre salariés et employeurs sur le contrat de travail. Ici, pas de salarié."},
+    {t:"Le tribunal de commerce : un litige entre deux sociétés commerciales.", best:true,
+     out:"Exact ! Litige entre sociétés commerciales : tribunal de commerce, avec des juges commerçants élus par leurs pairs."},
+    {t:"Le pôle social du tribunal judiciaire.", best:false,
+     out:"Non : le pôle social juge les litiges entre les organismes de sécurité sociale et les assurés."}],
+   lesson:"**Tribunal de commerce** : litiges entre commerçants ou sociétés commerciales. **Prud'hommes** : salariés contre employeurs. **Pôle social** : sécurité sociale contre assurés."},
+  {id:"e2-14", type:"narr", title:"Les juridictions pénales", bg:"tribunal",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Quand on enfreint la loi pénale", t:"Les juridictions pénales"},
+    {c:"tbl", x:20, y:21, w:78, head:["Juridiction", "Ce qu'elle juge", "Exemples"], rows:[
+      {c:["Tribunal de police", "les contraventions", "excès de vitesse léger"], at:0},
+      {c:["Tribunal correctionnel", "les délits", "vol, escroquerie"], at:1},
+      {c:["Cour d'assises", "les crimes · jury populaire tiré au sort sur les listes électorales", "meurtre, assassinat"], at:2},
+      {c:["Cour criminelle départementale (depuis 2023)", "crimes punis de 15 ou 20 ans · magistrats professionnels, sans jury", "le viol"], at:3}]},
+    {c:"mnemo", x:20, y:84, w:78, at:4, t:"Plus c'est grave, plus ça monte : contravention → police · délit → correctionnel · crime → assises."}
+   ],
+   lines:[
+    "Côté pénal, trois juridictions. Le tribunal de police juge les contraventions, comme un excès de vitesse léger.",
+    "Le tribunal correctionnel juge les délits, comme le vol ou l'escroquerie.",
+    "La cour d'assises juge les crimes, comme le meurtre ou l'assassinat, avec un jury populaire tiré au sort sur les listes électorales.",
+    "Précision : depuis 2023, les crimes punis de 15 ou 20 ans de prison, comme le viol, sont jugés par la cour criminelle départementale, composée uniquement de magistrats professionnels, sans jury.",
+    "Mnémo : plus c'est grave, plus ça monte. Police, correctionnel, assises."
+   ]},
+  {id:"e2-q9", type:"match", title:"À chaque infraction son tribunal",
+   q:"Associe chaque affaire à la juridiction qui la juge.",
+   pairs:[
+    {l:"🚗 Un excès de vitesse léger (contravention)", r:"Tribunal de police"},
+    {l:"💰 Le vol de la caisse du Croc'Truck (délit)", r:"Tribunal correctionnel"},
+    {l:"🔪 Un assassinat (crime)", r:"Cour d'assises, avec un jury populaire"},
+    {l:"⚖️ Un crime puni de 15 ans, depuis 2023", r:"Cour criminelle départementale, sans jury"}],
+   ex:"Contravention → tribunal de police. Délit → tribunal correctionnel. Crime → cour d'assises (jury tiré au sort) ou, depuis 2023, cour criminelle départementale pour les crimes punis de 15 ou 20 ans."},
+  {id:"e2-c4", type:"card", card:{t:"Les juridictions du premier degré",
+    def:"**Proximité** : jusqu'à 10 000 € et crédit à la consommation. **Judiciaire** : plus de 10 000 € et divorce, filiation, succession, état civil, immobilier. **Prud'hommes**, **commerce**, **pôle social**, **baux ruraux**.",
+    ex:"Pénal : contravention → tribunal de police · délit → correctionnel · crime → assises (jury) ou cour criminelle départementale (depuis 2023).",
+    art:"Tribunal de proximité et tribunal judiciaire depuis 2020 (fusion TI + TGI)."},
+   lines:["Carte à retenir : quel tribunal pour quel litige."]},
+  {id:"e2-15", type:"narr", title:"L'appel et la cassation", bg:"tribunal",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"pyr", x:20, y:6, w:44, items:[
+      {t:"Cour de cassation", s:"juge du droit · une seule, à Paris", at:2},
+      {t:"Cour d'appel", s:"2nd degré · rejuge faits et droit", at:0},
+      {t:"Tribunaux du 1er degré", s:"judiciaire, prud'hommes, commerce…", at:0}]},
+    {c:"board", x:66, y:6, w:32, h:"Si la Cour de cassation…", at:3, items:[
+      {i:"💥", t:"casse", s:"renvoi devant une autre cour d'appel, qui suit son interprétation", at:3},
+      {i:"✅", t:"rejette le pourvoi", s:"la décision d'appel devient définitive", at:4}]},
+    {c:"mnemo", x:20, y:80, w:78, at:5, t:"La cassation ne rejuge pas l'histoire : elle vérifie la règle. « Juge du droit, pas des faits. »"}
+   ],
+   lines:[
+    "Pas d'accord avec le jugement ? Au second degré, la cour d'appel, divisée en chambres : civile, sociale, commerciale, pénale… Elle rejuge entièrement l'affaire : les faits et le droit.",
+    "On ne peut pas faire appel d'une décision de cour d'appel. Le seul recours possible : le pourvoi en cassation.",
+    "La Cour de cassation est unique, elle siège à Paris, au sommet. Elle est juge du droit, et non des faits : elle vérifie seulement que les règles de droit ont bien été appliquées.",
+    "Si elle casse l'arrêt d'appel, elle renvoie l'affaire devant une autre cour d'appel, qui rejuge en suivant son interprétation.",
+    "Si elle rejette le pourvoi, la décision d'appel devient définitive. À retenir : le pourvoi n'est ouvert que si la loi a été violée ou mal appliquée."
+   ]},
+  {id:"e2-q10", type:"order", title:"Le parcours d'une affaire",
+   q:"Une affaire va jusqu'au bout, et la Cour de cassation casse l'arrêt. Remets les étapes dans l'ordre.",
+   items:[
+    {t:"Jugement par un tribunal du 1er degré"},
+    {t:"Appel : la cour d'appel rejuge les faits et le droit"},
+    {t:"Pourvoi : la Cour de cassation vérifie l'application du droit"},
+    {t:"Renvoi devant une autre cour d'appel", s:"qui suit l'interprétation de la Cour de cassation"}],
+   ex:"1er degré → cour d'appel (faits et droit) → Cour de cassation (droit seulement) → si elle casse, renvoi devant une AUTRE cour d'appel."},
+  {id:"e2-c5", type:"card", card:{t:"L'appel et la cassation",
+    def:"**Cour d'appel** (2nd degré) : rejuge entièrement l'affaire, les faits et le droit. **Cour de cassation** : unique, à Paris, au sommet ; **juge du droit, pas des faits**.",
+    ex:"Cassation → renvoi devant une autre cour d'appel, qui suit son interprétation. Rejet du pourvoi → la décision d'appel devient définitive.",
+    art:"Le pourvoi n'est ouvert que si la loi a été violée ou mal appliquée."},
+   lines:["Dernière carte : appel, faits et droit. Cassation, le droit seulement."]},
+  /* ---------- MINI-BOSS ---------- */
+  {id:"e2-boss", type:"boss", title:"Mini-boss : le Chaos des Normes",
+   qs:[
+    {id:"e2-b1", type:"qcm", q:"Quelle norme est tout en bas de la pyramide ?",
+     opts:["La loi", "Le règlement", "Les traités", "La DDHC"], a:1,
+     ex:"Bloc de constitutionnalité → traités → loi → **règlement** (décrets, arrêtés)."},
+    {id:"e2-b2", type:"vf", items:[{t:"La Cour de cassation rejuge les faits de l'affaire.", a:false,
+     ex:"Faux : elle est juge du droit, et non des faits. C'est la cour d'appel qui rejuge les faits et le droit."}]},
+    {id:"e2-b3", type:"error", intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"Le traité de Maastricht (1992) donne naissance à l'Union européenne."},
+      {t:"Un projet de loi vient des députés ou des sénateurs.", bad:true, fix:"Faux : un projet de loi vient du Gouvernement (Premier ministre). Venant du Parlement, c'est une proposition de loi."},
+      {t:"Le Conseil de l'Europe regroupe 46 États."},
+      {t:"Le conseil de prud'hommes juge les litiges liés au contrat de travail."}],
+     ex:"Les parlementaires proposent, le Gouvernement a des projets."},
+    {id:"e2-b4", type:"qcm", q:"Un vol a été commis. Quelle juridiction le juge ?",
+     opts:["Le tribunal de police", "Le tribunal correctionnel", "La cour d'assises", "Le tribunal de commerce"], a:1,
+     ex:"Le vol est un **délit** : tribunal correctionnel. Contravention → police, crime → assises."},
+    {id:"e2-b5", type:"vf", items:[{t:"Le domaine de la loi est fixé par l'article 34 de la Constitution.", a:true,
+     ex:"Vrai : c'est une compétence d'attribution. Tout le reste relève du règlement (article 37)."}]}
+   ]},
+  /* ---------- CLIFFHANGER ---------- */
+  {id:"e2-16", type:"narr", kind:"cliff", title:"Cliffhanger : Noé veut investir", bg:"nuit",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:38, mood:"happy"},
+    {c:"char", who:"noe", x:54, mood:"happy", at:1, from:"r"},
+    {c:"bubble", x:44, y:8, w:46, at:1, until:1, cls:"shout", t:"J'ai 3 000 € d'économies : j'investis dans le Croc'Truck !"},
+    {c:"char", who:"karim", x:72, mood:"surprised", at:2, from:"r", flip:true},
+    {c:"bubble", x:50, y:8, w:46, at:2, until:2, r:true, t:"Et le nouveau camion, il est à qui ? À toi ? À moi ? À la société ?"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"À suivre — Épisode 3", t:"Tout ce que Léa possède"}
+   ],
+   lines:[
+    "Le client a finalement renoncé. Le soir, place du marché, tout va bien… jusqu'à l'arrivée de Noé, le petit frère de Léa. Seize ans.",
+    "@noe J'ai 3 000 euros d'économies. J'investis tout dans le Croc'Truck ! Je signe où ?",
+    "@karim Attends. Et le nouveau camion qu'on veut acheter, il sera à qui ? À toi, à moi, ou à la société ?",
+    "Un mineur peut-il signer seul ? Et qui possède quoi ? Épisode 3 : tout ce que Léa possède."
+   ]}
+  ]
+},
+{
+  id:"e3", season:1, num:3, title:"Tout ce que Léa possède", chapter:"Chapitre 3 · Les notions essentielles du droit civil",
+  badge:{id:"b-e3", e:"🎒", name:"Gardien·ne du patrimoine"},
+  boss:"Le Fouillis du Patrimoine",
+  scenes:[
+  /* ---------- ACCROCHE ---------- */
+  {id:"e3-01", type:"narr", kind:"hook", title:"Accroche : Noé veut signer", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"noe", x:38, mood:"happy"},
+    {c:"char", who:"karim", x:52, mood:"happy", at:1},
+    {c:"icon", x:44, y:30, e:"📝", size:7, at:1, anim:"spin"},
+    {c:"bubble", x:44, y:8, w:36, at:1, until:1, r:true, t:"Signe ici, associé !"},
+    {c:"char", who:"lea", x:72, mood:"angry", at:2, from:"r", flip:true},
+    {c:"bubble", x:50, y:8, w:46, at:2, until:2, r:true, cls:"shout", t:"STOP ! Il a 16 ans !"},
+    {c:"title", x:4, y:5, w:92, at:3, k:"Le mystère", t:"Qui peut signer ? Et qui possède quoi ?"}
+   ],
+   lines:[
+    "Samedi, 9 heures. Noé, seize ans, tend un billet de cinquante euros… et un contrat. Il veut mettre ses 3 000 euros d'économies dans le Croc'Truck.",
+    "@karim Super ! Signe ici, associé !",
+    "@lea Stop ! Il a seize ans. Il a le droit de signer ça tout seul ?",
+    "Un mineur peut-il tout faire ? Et quand on achète un camion pour la société, à qui est-il ? Réponse : la personnalité juridique."
+   ]},
+  /* ---------- PERSONNES ---------- */
+  {id:"e3-02", type:"narr", title:"Les personnes physiques", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Personne physique = un être humain", t:"La personnalité juridique"},
+    {c:"board", x:20, y:22, w:78, items:[
+      {i:"👶", t:"Elle s'acquiert à la naissance", s:"à deux conditions : naître vivant et viable (organes suffisamment formés pour vivre)", at:0, sat:1},
+      {i:"🤰", t:"Exception : l'enfant simplement conçu", s:"considéré comme déjà né chaque fois que c'est dans son intérêt, s'il naît ensuite vivant et viable → il peut hériter de son père décédé avant sa naissance", at:2},
+      {i:"🕯️", t:"Elle prend fin au décès", s:"au moment de la constatation médicale de la mort", at:3}]}
+   ],
+   lines:[
+    "Une personne physique, c'est un être humain. Elle acquiert la personnalité juridique à la naissance.",
+    "À deux conditions : naître vivant et viable, c'est-à-dire avec tous les organes nécessaires et suffisamment formés pour pouvoir vivre.",
+    "Exception : l'enfant simplement conçu peut être considéré comme déjà né chaque fois que c'est dans son intérêt, s'il naît ensuite vivant et viable. Exemple : il peut hériter de son père décédé avant sa naissance.",
+    "La personnalité juridique prend fin au décès, au moment de la constatation médicale de la mort."
+   ]},
+  {id:"e3-q1", type:"vf", title:"Vrai ou faux ? 10 secondes chrono !",
+   items:[
+    {t:"Pour avoir la personnalité juridique, il faut naître vivant et viable.", a:true, ex:"Vrai : ce sont les deux conditions à la naissance."},
+    {t:"Un enfant conçu, mais pas encore né, ne peut jamais hériter.", a:false, ex:"Faux : l'enfant simplement conçu peut être considéré comme déjà né chaque fois que c'est dans son intérêt (s'il naît vivant et viable). Il peut hériter de son père décédé avant sa naissance."},
+    {t:"La personnalité juridique prend fin au décès, à la constatation médicale de la mort.", a:true, ex:"Vrai : elle prend fin au décès, au moment de la constatation médicale."}]},
+  {id:"e3-03", type:"narr", title:"Les personnes morales", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:38, mood:"happy"},
+    {c:"char", who:"karim", x:51, mood:"happy"},
+    {c:"board", x:65, y:6, w:33, h:"Personne morale", items:[
+      {i:"🤝", t:"Un groupement de personnes", s:"société, association, syndicat", at:0},
+      {i:"🪪", t:"Elle a la personnalité juridique", s:"signer un contrat, agir en justice, avoir un patrimoine", at:1}]},
+    {c:"bubble", x:30, y:10, w:40, at:2, t:"Donc la SAS Croc'Truck peut acheter le camion… à son nom !"}
+   ],
+   lines:[
+    "Les personnes morales sont des groupements de personnes réunies pour accomplir quelque chose en commun : une société, une association, un syndicat.",
+    "Elles aussi ont la personnalité juridique, l'aptitude à participer à la vie juridique : signer un contrat, agir en justice, avoir un patrimoine.",
+    "@lea Donc notre SAS peut acheter le camion à son nom, comme une personne !"
+   ]},
+  {id:"e3-q2", type:"qcm", title:"Le camion est à qui ?",
+   q:"La SAS Croc'Truck, une société, signe l'achat d'un camion à son nom. Pourquoi peut-elle le faire ?",
+   opts:["Parce que Léa est majeure", "Parce qu'une personne morale a la personnalité juridique", "Parce qu'une société n'a pas de patrimoine", "Elle ne peut pas : seul un humain peut acheter"],
+   a:1,
+   ex:"Une société est une **personne morale** : elle a la personnalité juridique, elle peut signer un contrat, agir en justice et avoir un patrimoine."},
+  {id:"e3-c1", type:"card", card:{t:"La personnalité juridique",
+    def:"Aptitude à être titulaire de **droits et d'obligations**. **Personne physique** : un être humain, de la naissance (vivant et viable) au décès. **Personne morale** : un groupement (société, association, syndicat).",
+    ex:"L'enfant conçu peut hériter de son père décédé avant sa naissance · une société peut signer un contrat, agir en justice, avoir un patrimoine.",
+    art:"Fin : au décès, à la constatation médicale de la mort."},
+   lines:["Carte à retenir : personne physique, personne morale."]},
+  /* ---------- CAPACITÉ ---------- */
+  {id:"e3-04", type:"narr", title:"Capacité de jouissance, capacité d'exercice", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"La capacité juridique", t:"Avoir un droit ≠ pouvoir l'exercer"},
+    {c:"cols", x:20, y:23, w:78, items:[
+      {i:"🎁", h:"Capacité de jouissance", p:"aptitude à être titulaire de droits", x:"incapacité toujours limitée à certains droits : un mineur ne peut pas se marier", at:1},
+      {i:"🔑", h:"Capacité d'exercice", p:"exercer seul et librement ses droits", x:"incapacité : on a des droits mais on ne peut pas les exercer seul → mineurs, majeurs sous tutelle", at:2}]},
+    {c:"mnemo", x:20, y:78, w:78, at:3, t:"Jouissance = AVOIR le droit 🎁 · Exercice = UTILISER le droit tout seul 🔑"}
+   ],
+   lines:[
+    "La personnalité juridique donne la capacité juridique : l'aptitude à acquérir des droits et à accomplir soi-même les actes de la vie juridique.",
+    "La capacité de jouissance, c'est être titulaire de droits. Une incapacité de jouissance est toujours limitée à certains droits : par exemple, un mineur ne peut pas se marier.",
+    "La capacité d'exercice, c'est exercer seul et librement ses droits. Les mineurs et les majeurs sous tutelle ont des droits, mais ne peuvent pas les exercer seuls.",
+    "Retiens : jouissance, c'est avoir le droit. Exercice, c'est l'utiliser tout seul."
+   ]},
+  {id:"e3-q2b", type:"vf", title:"Avoir ou exercer ? 10 secondes chrono !",
+   items:[
+    {t:"Noé a 16 ans : ses 3 000 € d'économies lui appartiennent, il en est titulaire.", a:true, ex:"Vrai : il a la capacité de jouissance, il est titulaire de droits."},
+    {t:"Un mineur non émancipé peut exercer seul tous ses droits.", a:false, ex:"Faux : il a une incapacité générale d'exercice. Il lui faut son représentant légal pour la plupart des actes."}]},
+  {id:"e3-05", type:"narr", title:"Les 5 types d'actes pour un mineur", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"board", x:20, y:4, w:78, h:"Mineur non émancipé : incapacité générale d'exercice", items:[
+      {i:"🥖", t:"Vie courante : il les fait seul", s:"acheter du pain, un jeu vidéo", at:0},
+      {i:"🛠️", t:"Conservatoires : un seul parent", s:"une réparation urgente", at:1},
+      {i:"🏦", t:"D'administration : un seul parent", s:"placer l'argent du mineur sur un livret", at:1},
+      {i:"✍️", t:"De disposition : les deux parents", s:"vendre un bien, hypothèque, bail de longue durée", at:2},
+      {i:"⛔", t:"Interdits : personne, même pas les parents", s:"donner un bien du mineur", at:3}]},
+    {c:"mnemo", x:20, y:84, w:78, at:4, t:"Du plus léger au plus grave : Courant · Conservatoire · Administration · Disposition · Interdit."}
+   ],
+   lines:[
+    "Les mineurs non émancipés ont une incapacité générale d'exercice : il faut leur représentant légal, en général les parents, pour la plupart des actes. Il existe cinq types d'actes.",
+    "Les actes de la vie courante, le mineur les fait seul : acheter du pain, un jeu vidéo. Les actes conservatoires, pour préserver un bien, et d'administration, la gestion courante : un seul parent suffit.",
+    "Les actes de disposition ont des conséquences graves sur le patrimoine : vendre un bien, une hypothèque, un bail de longue durée. Il faut l'accord des deux parents.",
+    "Enfin, les actes interdits, trop dangereux : personne ne peut les accomplir, même pas les parents. Par exemple, donner un bien du mineur.",
+    "Du plus léger au plus grave : courant, conservatoire, administration, disposition, interdit."
+   ]},
+  {id:"e3-q3", type:"match", title:"Qui doit signer pour Noé ?",
+   q:"Associe chaque acte concernant Noé (16 ans) à la règle qui s'applique.",
+   pairs:[
+    {l:"🎮 Noé achète un jeu vidéo", r:"Il peut le faire seul (vie courante)"},
+    {l:"🛠️ Une réparation urgente sur son vélo", r:"Un seul parent (acte conservatoire)"},
+    {l:"🏦 Placer son argent sur un livret", r:"Un seul parent (acte d'administration)"},
+    {l:"🏷️ Vendre un bien de Noé", r:"Les deux parents (acte de disposition)"},
+    {l:"🎁 Donner un bien de Noé", r:"Personne, même pas les parents (acte interdit)"}],
+   ex:"Courant (seul) · conservatoire et administration (un parent) · disposition (deux parents) · interdit (personne)."},
+  {id:"e3-06", type:"narr", title:"Les majeurs protégés", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Même majeur, on peut être protégé", t:"Les majeurs protégés"},
+    {c:"cols", x:20, y:25, w:78, items:[
+      {i:"🩹", h:"Sauvegarde de justice", p:"protection temporaire et légère", at:0},
+      {i:"🤝", h:"Curatelle", p:"la personne est ASSISTÉE pour les actes importants", at:1},
+      {i:"🛡️", h:"Tutelle", p:"la personne est REPRÉSENTÉE pour la plupart des actes", at:2}]},
+    {c:"mnemo", x:20, y:72, w:78, at:3, t:"Du plus léger au plus fort : S · C · T — « Sans Casque, Tu tombes » : plus la protection est forte, plus on est encadré."}
+   ],
+   lines:[
+    "Même majeures, certaines personnes peuvent être protégées. Du plus léger au plus fort. La sauvegarde de justice : une protection temporaire et légère.",
+    "La curatelle : la personne est assistée pour les actes importants.",
+    "La tutelle : la personne est représentée pour la plupart des actes.",
+    "Mnémo, dans l'ordre : sauvegarde, curatelle, tutelle. Sans Casque, Tu tombes."
+   ]},
+  {id:"e3-q4", type:"judge", title:"L'affaire du contrat de Noé", case:"Noé, 16 ans, veut investir",
+   facts:["Noé a 16 ans. Il n'est pas émancipé.",
+          "Il veut signer seul un contrat pour mettre ses 3 000 € d'économies dans le Croc'Truck.",
+          "Karim dit : « Il est content, il a des sous, c'est bon ! »"],
+   q:"Noé peut-il signer seul ?",
+   verdicts:[
+    {t:"Oui : il est titulaire de ses économies, donc il fait ce qu'il veut.", ok:false},
+    {t:"Non : ce n'est pas un acte de la vie courante. Mineur non émancipé, il lui faut son représentant légal.", ok:true},
+    {t:"Oui, s'il a plus de 3 000 € sur son compte.", ok:false}],
+   sol:"Noé a la capacité de **jouissance** (ses économies sont à lui) mais pas la capacité d'**exercice** : un mineur non émancipé a une incapacité générale d'exercice. Seuls les actes de la vie courante (pain, jeu vidéo) peuvent être faits seul. Pour le reste, il faut son représentant légal."},
+  {id:"e3-c2", type:"card", card:{t:"La capacité juridique",
+    def:"**Jouissance** : être titulaire de droits. **Exercice** : les exercer seul et librement. Mineur non émancipé : incapacité générale d'exercice → représentant légal.",
+    ex:"5 actes : vie courante (seul) · conservatoire et administration (un parent) · disposition (deux parents) · interdits (personne).",
+    art:"Majeurs protégés : sauvegarde de justice → curatelle (assisté) → tutelle (représenté)."},
+   lines:["Carte à retenir : jouissance, exercice, et les cinq types d'actes."]},
+  /* ---------- PATRIMOINE ---------- */
+  {id:"e3-07", type:"narr", title:"Le patrimoine", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"💶", h:"Droits patrimoniaux", p:"une valeur en argent : on peut les vendre, les transmettre", x:"droit de propriété", at:0},
+      {i:"🪞", h:"Droits extrapatrimoniaux", p:"pas de valeur en argent : on ne peut pas les vendre", x:"droit au nom, droit à l'image", at:0}]},
+    {c:"def", x:20, y:48, w:78, at:1, t:"**Patrimoine** : l'ensemble des biens et des obligations, **évaluables en argent**, dont une personne est titulaire."},
+    {c:"mnemo", x:20, y:74, w:78, at:2, t:"Le patrimoine = un sac à dos 🎒 : tout le monde en a un, même vide. Dedans : l'actif (+) et le passif (−)."}
+   ],
+   lines:[
+    "Il existe deux grandes catégories de droits. Les droits patrimoniaux ont une valeur en argent : on peut les vendre, les transmettre, comme le droit de propriété. Les droits extrapatrimoniaux, comme le droit au nom ou à l'image, ne peuvent pas être vendus.",
+    "Le patrimoine, c'est l'ensemble des biens et des obligations, évaluables en argent, dont une personne est titulaire.",
+    "C'est un contenant dont le contenu peut varier. Tout le monde a un patrimoine, même vide. Il comprend du positif, l'actif, et du négatif, les dettes : le passif."
+   ]},
+  {id:"e3-q5", type:"error", title:"La théorie de Karim",
+   intro:"Karim explique le patrimoine à Noé. Une de ses phrases est fausse : touche-la !",
+   segs:[
+    {t:"Le patrimoine, c'est l'ensemble des biens et des obligations évaluables en argent."},
+    {t:"Toi, Noé, tu n'as pas de patrimoine : tu n'as presque rien !", bad:true,
+     fix:"Faux : tout le monde a un patrimoine, même vide. C'est un contenant dont le contenu peut varier."},
+    {t:"Le patrimoine contient un actif (des droits) et un passif (des dettes)."},
+    {t:"Le droit à l'image est un droit extrapatrimonial : on ne peut pas le vendre."}],
+   ex:"Le patrimoine est un contenant : tout le monde en a un, même vide."},
+  {id:"e3-08", type:"narr", title:"L'actif : trois sortes de droits", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Le positif", t:"L'actif"},
+    {c:"cols", x:20, y:22, w:78, items:[
+      {i:"🏠", h:"Droit réel", p:"exercé directement sur une chose", x:"droit de propriété", at:0},
+      {i:"🧾", h:"Droit personnel (de créance)", p:"le créancier peut exiger du débiteur qu'il fasse ou ne fasse pas quelque chose", x:"être payé par un client", at:1},
+      {i:"💡", h:"Droit intellectuel", p:"monopole d'exploitation d'une chose immatérielle", x:"droit d'auteur, brevet", at:2}]},
+    {c:"stamp", x:62, y:78, at:3, t:"Transmissibles", s:"et saisissables"}
+   ],
+   lines:[
+    "L'actif regroupe les droits patrimoniaux, en trois catégories. Le droit réel : un droit exercé directement sur une chose, comme le droit de propriété.",
+    "Le droit personnel, ou droit de créance : il permet au créancier d'exiger du débiteur qu'il fasse ou ne fasse pas quelque chose. Par exemple, être payé par un client.",
+    "Le droit intellectuel : le monopole d'exploitation d'une chose immatérielle, comme le droit d'auteur ou le brevet.",
+    "Tous les droits patrimoniaux sont transmissibles et saisissables."
+   ]},
+  {id:"e3-09", type:"narr", title:"Immeubles et meubles", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"🏡", h:"Immeubles", p:"par nature : le sol et ce qui y est attaché → terrain, maison, arbres", x:"par destination : le tracteur d'une exploitation agricole · la statue scellée dans un mur", at:0},
+      {i:"🚚", h:"Meubles", p:"par nature : meublants (table, canapé), immatriculés (voiture, moto), les animaux", x:"par détermination de la loi : actions en bourse, droits d'auteur", at:2}]},
+    {c:"mnemo", x:20, y:74, w:78, at:3, t:"Ça ne bouge pas → immeuble. Ça bouge → meuble. Le Croc'Truck roule : c'est un meuble immatriculé !"}
+   ],
+   lines:[
+    "On peut aussi voir l'actif comme l'ensemble des biens. Les immeubles par nature : des choses fixes, le sol et ce qui y est attaché. Un terrain, une maison, des arbres.",
+    "Les immeubles par destination : des meubles affectés à l'exploitation d'un immeuble, comme le tracteur d'une exploitation agricole. Ou fixés à perpétuelle demeure, comme une statue scellée dans un mur.",
+    "Tout le reste, ce sont des meubles. Par nature : les meubles meublants, les meubles immatriculés, et les animaux, êtres vivants doués de sensibilité mais soumis au régime des biens. Et par détermination de la loi : les actions en bourse, les droits d'auteur.",
+    "Ça ne bouge pas : immeuble. Ça bouge : meuble. Le Croc'Truck roule, c'est un meuble immatriculé !"
+   ]},
+  {id:"e3-q6", type:"dnd", title:"Meuble ou immeuble ?",
+   q:"Range chaque bien dans la bonne catégorie.",
+   bins:[{id:"imm", l:"🏡 Immeuble"}, {id:"meu", l:"🚚 Meuble"}],
+   items:[
+    {t:"Le Croc'Truck", b:"meu", w:"meuble immatriculé"},
+    {t:"Le terrain où Karim range le camion", b:"imm", w:"immeuble par nature"},
+    {t:"Les arbres de ce terrain", b:"imm", w:"immeuble par nature"},
+    {t:"Le tracteur d'une exploitation agricole", b:"imm", w:"immeuble par destination"},
+    {t:"Une statue scellée dans un mur", b:"imm", w:"immeuble par destination"},
+    {t:"La table et les chaises de Léa", b:"meu", w:"meubles meublants"},
+    {t:"Biscotte, le chien de Noé", b:"meu", w:"animal : régime des biens"},
+    {t:"Des actions en bourse", b:"meu", w:"meuble par détermination de la loi"}],
+   ex:"Immeubles : par nature (sol, maison, arbres) ou par destination (tracteur, statue scellée). Tout le reste est meuble : meublants, immatriculés, animaux, et par détermination de la loi."},
+  {id:"e3-10", type:"narr", title:"Corporels, incorporels, et le passif", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"💻", h:"Biens corporels", p:"existence physique", x:"une voiture, un ordinateur", at:0},
+      {i:"☁️", h:"Biens incorporels", p:"sans existence physique, et droits", x:"parts sociales, brevet", at:0}]},
+    {c:"board", x:20, y:44, w:78, h:"Le passif : les obligations (dettes)", at:1, items:[
+      {i:"🔧", t:"Obligation de faire", s:"livrer une marchandise, réaliser un travail", at:1},
+      {i:"🙅", t:"Obligation de ne pas faire", s:"clause de non-concurrence", at:2},
+      {i:"🔁", t:"Obligation de donner (transférer la propriété)", s:"le vendeur transfère la propriété du bien", at:2}]}
+   ],
+   lines:[
+    "Les biens corporels ont une existence physique : une voiture, un ordinateur. Les incorporels n'en ont pas : des parts sociales, un brevet.",
+    "Le passif regroupe les obligations à caractère financier : les dettes. Une obligation est un lien juridique entre un créancier et un débiteur. Obligation de faire : livrer une marchandise, réaliser un travail.",
+    "Obligation de ne pas faire : une clause de non-concurrence. Et obligation de donner, c'est-à-dire transférer la propriété : le vendeur transfère la propriété du bien."
+   ]},
+  {id:"e3-q7", type:"qcm", title:"La promesse de Karim",
+   q:"Karim promet par contrat de ne pas ouvrir un food truck concurrent dans la ville. Quelle obligation a-t-il ?",
+   opts:["Une obligation de faire", "Une obligation de ne pas faire", "Une obligation de donner", "Un droit intellectuel"],
+   a:1,
+   ex:"C'est une **obligation de ne pas faire**, comme une clause de non-concurrence. Faire = livrer, réaliser un travail ; donner = transférer la propriété."},
+  {id:"e3-c3", type:"card", card:{t:"Le patrimoine",
+    def:"Ensemble des biens et des obligations **évaluables en argent** dont une personne est titulaire. Tout le monde en a un, même vide. **Actif** : droits réels, personnels, intellectuels. **Passif** : obligations de faire, de ne pas faire, de donner.",
+    ex:"Droit de propriété (réel) · être payé par un client (créance) · brevet (intellectuel) · clause de non-concurrence (ne pas faire).",
+    art:"Droits patrimoniaux : transmissibles et saisissables · extrapatrimoniaux (nom, image) : pas vendables."},
+   lines:["Carte à retenir : le patrimoine, son actif et son passif."]},
+  {id:"e3-c4", type:"card", card:{t:"Les biens",
+    def:"**Immeubles** : par nature (sol, maison, arbres) ou par destination (affectation, ou attache à perpétuelle demeure). **Meubles** : par nature (meublants, immatriculés, animaux) ou par détermination de la loi.",
+    ex:"Tracteur d'une exploitation agricole, statue scellée (immeubles par destination) · actions en bourse, droits d'auteur (meubles par détermination de la loi).",
+    art:"Corporels (voiture, ordinateur) · incorporels (parts sociales, brevet)."},
+   lines:["Carte à retenir : meubles, immeubles, corporels, incorporels."]},
+  /* ---------- ACTES ET FAITS ---------- */
+  {id:"e3-11", type:"narr", title:"Acte juridique ou fait juridique ?", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"✍️", h:"Acte juridique", p:"manifestation de VOLONTÉ de créer des effets juridiques", x:"créer une société, une reconnaissance de dette, un avenant, un testament", at:0},
+      {i:"💥", h:"Fait juridique", p:"événement ou comportement aux effets juridiques NON voulus", x:"un accident de voiture, une naissance, atteindre la majorité", at:2}]},
+    {c:"board", x:20, y:56, w:78, at:1, items:[
+      {i:"👥", t:"Unilatéral · bilatéral · multilatéral", s:"testament · contrat de vente · statuts d'une société à 3 associés", at:1},
+      {i:"📜", t:"Authentique ou sous signature privée", s:"rédigé par un officier public (notaire…) · signé par les parties elles-mêmes (contrat de location)", at:1}]}
+   ],
+   lines:[
+    "Un acte juridique est la manifestation de la volonté d'une ou plusieurs personnes de créer des effets juridiques : créer, constater, modifier ou transmettre une situation. Créer une société, une reconnaissance de dette, un avenant au contrat de travail, un testament.",
+    "On le classe selon le nombre de personnes : unilatéral, comme le testament ; bilatéral, comme un contrat de vente ; multilatéral, comme les statuts d'une société à trois associés. Et selon la forme : authentique, rédigé par un officier public comme un notaire, ou sous signature privée, signé par les parties elles-mêmes.",
+    "Un fait juridique, lui, produit des effets juridiques non voulus par son auteur. Lié à l'homme, comme un accident de voiture ; extérieur à l'homme, comme une naissance, un décès ; ou lié au temps, comme atteindre la majorité, ou la prescription."
+   ]},
+  {id:"e3-q8", type:"vf", title:"Acte ou fait ? 10 secondes chrono !",
+   items:[
+    {t:"Le testament est un acte juridique unilatéral.", a:true, ex:"Vrai : il émane d'une seule personne, qui veut créer des effets juridiques."},
+    {t:"Un accident de voiture est un acte juridique.", a:false, ex:"Faux : c'est un fait juridique. Ses effets juridiques ne sont pas voulus par son auteur."},
+    {t:"Les statuts d'une société à 3 associés sont un acte multilatéral.", a:true, ex:"Vrai : plus de deux personnes."},
+    {t:"Un acte sous signature privée est rédigé par un notaire.", a:false, ex:"Faux : rédigé par un officier public (notaire…), c'est un acte authentique. Sous signature privée, il est signé par les parties elles-mêmes."}]},
+  /* ---------- LA PREUVE ---------- */
+  {id:"e3-12", type:"narr", title:"Qui doit prouver ?", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"quote", x:20, y:4, w:78, t:"« Celui qui réclame l'exécution d'une obligation doit la prouver. »"},
+    {c:"stamp", x:72, y:26, t:"Art. 1353", s:"Code civil"},
+    {c:"board", x:20, y:42, w:78, at:1, items:[
+      {i:"🙋", t:"La charge de la preuve revient au demandeur", s:"celui qui agit en justice", at:1},
+      {i:"🔄", t:"Elle peut être renversée par une présomption", s:"la loi ou le juge déduit un fait inconnu d'un fait connu", at:2},
+      {i:"🧱", t:"Simple · mixte · irréfragable", s:"le mari de la mère est présumé être le père (simple) · la mère est celle qui a accouché (irréfragable)", at:3}]}
+   ],
+   lines:[
+    "Article 1353 du Code civil : celui qui réclame l'exécution d'une obligation doit la prouver. Et celui qui se prétend libéré doit justifier le paiement.",
+    "À retenir : la charge de la preuve revient au demandeur, celui qui agit en justice. Mais elle peut être renversée par une présomption : un raisonnement qui déduit un fait inconnu d'un fait connu.",
+    "Les présomptions légales sont simples, mixtes ou irréfragables. Simple : on peut apporter la preuve contraire, comme le mari de la mère présumé être le père. Mixte : seulement par certains moyens ou à certaines conditions.",
+    "Irréfragable : impossible de prouver le contraire. La mère de l'enfant est celle qui a accouché. Et il y a les présomptions du fait de l'homme, ou judiciaires : le juge rassemble un faisceau d'indices."
+   ]},
+  {id:"e3-q8b", type:"qcm", title:"Le père présumé",
+   q:"« Le mari de la mère est présumé être le père. » Peut-on apporter la preuve contraire ?",
+   opts:["Non, jamais : c'est irréfragable", "Oui : c'est une présomption simple", "Seulement devant la Cour de cassation", "Non, c'est une preuve imparfaite"],
+   a:1,
+   ex:"C'est une **présomption simple** : on peut apporter la preuve contraire. Irréfragable, ce serait impossible (la mère est celle qui a accouché)."},
+  {id:"e3-13", type:"narr", title:"Les modes de preuve", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"🏆", h:"Preuves parfaites", p:"elles s'imposent au juge", x:"l'écrit, l'aveu judiciaire, le serment, la présomption légale irréfragable", at:0},
+      {i:"🤔", h:"Preuves imparfaites", p:"le juge les apprécie librement", x:"un mail, un SMS, les témoignages, les présomptions du fait de l'homme, l'aveu extrajudiciaire", at:1}]},
+    {c:"tbl", x:20, y:56, w:78, at:2, head:["Ce qu'il faut prouver", "Comment"], rows:[
+      {c:["Un acte juridique", "par écrit (obligatoire au-delà de 1 500 €)"], at:2},
+      {c:["Un fait juridique", "par tous moyens : témoins, photos, indices…"], at:3}]}
+   ],
+   lines:[
+    "Les preuves parfaites s'imposent au juge : l'écrit qui respecte certaines conditions de forme, l'aveu judiciaire fait devant le juge, le serment, et la présomption légale irréfragable.",
+    "Les preuves imparfaites, le juge les apprécie librement : un mail, un SMS, les témoignages, les présomptions du fait de l'homme, l'aveu fait en dehors du procès.",
+    "Pour prouver un acte juridique : par écrit. C'est obligatoire au-delà de 1 500 euros.",
+    "Pour prouver un fait juridique : par tous moyens. Témoins, photos, indices."
+   ]},
+  {id:"e3-q9", type:"choice", title:"La vente du vieux camion",
+   sit:"Léa a vendu l'ancien camion 2 000 € à un acheteur. Pas de contrat écrit, juste des SMS. L'acheteur refuse maintenant de payer. Léa veut aller en justice.",
+   q:"Qu'est-ce qui est juste ?",
+   opts:[
+    {t:"C'est à l'acheteur de prouver qu'il ne doit rien.", best:false,
+     out:"Non : c'est Léa qui réclame l'exécution de l'obligation. La charge de la preuve revient au demandeur (art. 1353 C. civ.)."},
+    {t:"C'est à Léa de prouver. Ses SMS sont une preuve imparfaite : il aurait fallu un écrit, au-delà de 1 500 €.", best:true,
+     out:"Exact ! Léa demande, Léa prouve. Pour un acte juridique de plus de 1 500 €, l'écrit est obligatoire. Des SMS, le juge les apprécie librement. Leçon pour le prochain camion : un écrit !"},
+    {t:"Le témoignage de Karim suffit : une vente se prouve par tous moyens.", best:false,
+     out:"Raté : « par tous moyens », c'est pour un fait juridique. Une vente est un acte juridique : par écrit au-delà de 1 500 €."}],
+   lesson:"**Charge de la preuve** : au demandeur. **Acte juridique** : par écrit au-delà de 1 500 €. **Fait juridique** : par tous moyens. SMS, mail, témoignages : preuves imparfaites."},
+  {id:"e3-c5", type:"card", card:{t:"La preuve",
+    def:"La **charge de la preuve** revient au demandeur, mais une **présomption** peut la renverser (simple, mixte, irréfragable, ou du fait de l'homme).",
+    ex:"Parfaites : écrit, aveu judiciaire, serment, présomption irréfragable · Imparfaites : mail, SMS, témoignages, aveu extrajudiciaire.",
+    art:"Art. 1353 C. civ. · acte juridique : par écrit au-delà de 1 500 € · fait juridique : par tous moyens."},
+   lines:["Dernière carte : qui prouve, et comment."]},
+  /* ---------- MINI-BOSS ---------- */
+  {id:"e3-boss", type:"boss", title:"Mini-boss : le Fouillis du Patrimoine",
+   qs:[
+    {id:"e3-b1", type:"qcm", q:"Vendre un bien d'un mineur, c'est un acte…",
+     opts:["De la vie courante", "Conservatoire", "De disposition : il faut les deux parents", "Interdit"], a:2,
+     ex:"Vendre un bien a des conséquences graves sur le patrimoine : **acte de disposition**, accord des deux parents."},
+    {id:"e3-b2", type:"vf", items:[{t:"Dans la curatelle, la personne est représentée pour la plupart des actes.", a:false,
+     ex:"Faux : en curatelle, elle est ASSISTÉE pour les actes importants. Représentée pour la plupart des actes : c'est la tutelle."}]},
+    {id:"e3-b3", type:"error", intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"Le droit d'auteur est un droit intellectuel."},
+      {t:"Le tracteur d'une exploitation agricole est un immeuble par destination."},
+      {t:"Un fait juridique se prouve uniquement par écrit.", bad:true, fix:"Faux : un fait juridique se prouve par tous moyens (témoins, photos, indices). C'est l'acte juridique qui se prouve par écrit au-delà de 1 500 €."},
+      {t:"Tout le monde a un patrimoine, même vide."}],
+     ex:"Acte juridique → écrit (au-delà de 1 500 €) · fait juridique → tous moyens."},
+    {id:"e3-b4", type:"qcm", q:"« La mère de l'enfant est celle qui a accouché. » C'est une présomption…",
+     opts:["Simple", "Mixte", "Irréfragable", "Du fait de l'homme"], a:2,
+     ex:"**Irréfragable** : impossible d'apporter la preuve contraire."},
+    {id:"e3-b5", type:"vf", items:[{t:"Un mineur ne peut pas se marier : c'est une incapacité de jouissance.", a:true,
+     ex:"Vrai : c'est l'exemple du cours. L'incapacité de jouissance est toujours limitée à certains droits."}]}
+   ]},
+  /* ---------- CLIFFHANGER ---------- */
+  {id:"e3-14", type:"narr", kind:"cliff", title:"Cliffhanger : le camion de rêve", bg:"place",
+   vis:[
+    {c:"char", who:"vendeur", x:6, mood:"happy", from:"l"},
+    {c:"bubble", x:4, y:8, w:42, at:0, until:0, t:"Camion comme neuf, jamais d'accident. 15 000 € !"},
+    {c:"char", who:"lea", x:44, mood:"happy", at:1},
+    {c:"char", who:"karim", x:58, mood:"happy", at:1},
+    {c:"icon", x:78, y:26, e:"💨", size:10, at:2, anim:"spin"},
+    {c:"bubble", x:44, y:8, w:46, at:2, until:2, cls:"shout", t:"Euh… pourquoi il fume, le moteur ?"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"À suivre — Épisode 4", t:"L'arnaque du camion"}
+   ],
+   lines:[
+    "Avec l'accord de leurs parents, tout est en ordre. La SAS achète enfin un vrai camion, à un vendeur très souriant.",
+    "@vendeur Comme neuf, jamais eu d'accident. 15 000 euros, une affaire ! Signez là.",
+    "Une semaine plus tard, le moteur fume. Et un garagiste est formel : ce camion a déjà eu un gros accident.",
+    "Le vendeur a menti. Le contrat est-il valable ? Peut-on l'annuler ? Épisode 4 : l'arnaque du camion."
+   ]}
+  ]
+},
+{
+  id:"e4", season:1, num:4, title:"L'arnaque du camion", chapter:"Chapitre 4 · Le droit des contrats",
+  badge:{id:"b-e4", e:"📝", name:"Pro du contrat"},
+  boss:"Le Contrat Piégé",
+  scenes:[
+  /* ---------- ACCROCHE ---------- */
+  {id:"e4-01", type:"narr", kind:"hook", title:"Accroche : le moteur qui fume", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:38},
+    {c:"icon", x:6, y:18, e:"💨", size:10, anim:"spin"},
+    {c:"char", who:"karim", x:40, mood:"angry"},
+    {c:"char", who:"lea", x:54, mood:"worried"},
+    {c:"bubble", x:30, y:8, w:36, at:1, until:1, cls:"shout", t:"Il nous a menti ! On annule tout !"},
+    {c:"char", who:"vendeur", x:78, mood:"happy", at:2, from:"r", flip:true},
+    {c:"bubble", x:52, y:8, w:44, at:2, until:2, r:true, t:"Un contrat, c'est un contrat. Vous avez signé !"},
+    {c:"title", x:4, y:5, w:92, at:3, k:"Le mystère", t:"Peut-on annuler un contrat signé ?"}
+   ],
+   lines:[
+    "Le garagiste est formel : le camion « comme neuf » a déjà eu un gros accident. Le vendeur le savait.",
+    "@karim Il nous a menti ! On annule tout et il nous rend nos 15 000 euros !",
+    "@vendeur Un contrat, c'est un contrat. Vous avez signé, c'est votre problème.",
+    "Qui a raison ? Pour le savoir, il faut comprendre comment un contrat naît, quand il est valable… et quand il tombe."
+   ]},
+  /* ---------- FORMATION ---------- */
+  {id:"e4-02", type:"narr", title:"Le contrat et la liberté contractuelle", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"def", x:20, y:4, w:78, t:"**Contrat** : un accord de volontés entre deux ou plusieurs personnes, destiné à créer, modifier, transmettre ou éteindre des obligations. (art. 1101 C. civ.)"},
+    {c:"cols", x:20, y:32, w:78, at:1, items:[
+      {i:"🚪", h:"Conclure ou pas", x:"refuser une offre d'achat"},
+      {i:"🤝", h:"Choisir son cocontractant", x:"choisir son fournisseur"},
+      {i:"✏️", h:"Fixer le contenu", x:"le prix, les délais"}]},
+    {c:"mnemo", x:20, y:70, w:78, at:2, t:"Limite : l'ORDRE PUBLIC 🚧 — un contrat de travail ne peut pas prévoir un salaire inférieur au SMIC."}
+   ],
+   lines:[
+    "Article 1101 du Code civil : le contrat est un accord de volontés entre deux ou plusieurs personnes, destiné à créer, modifier, transmettre ou éteindre des obligations.",
+    "Article 1102 : la liberté contractuelle. Triple liberté : conclure ou ne pas conclure, choisir son cocontractant, et déterminer le contenu du contrat.",
+    "Mais dans les limites fixées par la loi : on ne peut pas déroger à l'ordre public, les règles d'intérêt général qui organisent la vie en société. Un contrat de travail ne peut pas prévoir un salaire inférieur au SMIC."
+   ]},
+  {id:"e4-q1", type:"qcm", title:"Liberté… mais pas totale",
+   q:"Léa veut embaucher un étudiant et lui propose un salaire inférieur au SMIC. Il est d'accord. Le contrat peut-il le prévoir ?",
+   opts:["Oui : c'est la liberté contractuelle", "Oui, si c'est écrit", "Non : c'est contraire à l'ordre public", "Oui, s'il est mineur"],
+   a:2,
+   ex:"La liberté contractuelle ne permet pas de déroger à l'**ordre public** (art. 1102 C. civ.). Une règle d'ordre public est obligatoire : le contrat ne peut pas l'écarter, même si tout le monde est d'accord."},
+  {id:"e4-03", type:"narr", title:"Les 3 conditions de validité", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Article 1128 du Code civil", t:"3 conditions de validité"},
+    {c:"cols", x:20, y:24, w:78, items:[
+      {i:"🙋", h:"1. Le consentement", p:"libre et éclairé", at:0},
+      {i:"🪪", h:"2. La capacité", p:"de contracter", at:1},
+      {i:"📄", h:"3. Un contenu", p:"licite et certain", at:1}]},
+    {c:"mnemo", x:20, y:62, w:78, at:2, t:"3 C : Consentement, Capacité, Contenu. Il en manque un ? Le contrat boite."},
+    {c:"stamp", x:62, y:82, at:3, t:"Vices du consentement", s:"erreur · dol · violence"}
+   ],
+   lines:[
+    "Pour qu'un contrat soit valable, il faut trois éléments, article 1128 du Code civil.",
+    "Le consentement des parties, leur capacité de contracter, et un contenu licite et certain.",
+    "Trois C : consentement, capacité, contenu.",
+    "Le consentement n'engage que s'il est libre et éclairé. Ce n'est pas le cas s'il est affecté par un vice : l'erreur, le dol ou la violence."
+   ]},
+  {id:"e4-04", type:"narr", title:"L'erreur", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Vice n°1", t:"L'erreur : une fausse croyance"},
+    {c:"board", x:20, y:20, w:78, items:[
+      {i:"👤", t:"Sur la personne : qualités essentielles du cocontractant", s:"si le contrat est conclu en considération de la personne → un expert-comptable qui n'a pas le diplôme", at:0},
+      {i:"🖼️", t:"Sur les qualités essentielles : in abstracto", s:"essentielles pour tout le monde → l'authenticité d'un tableau de maître", at:1},
+      {i:"🏗️", t:"In concreto : attente propre à une partie", s:"l'autre devait le savoir → un terrain acheté pour construire, mais non constructible", at:1},
+      {i:"💸", t:"Sur la valeur : PAS de nullité", s:"payer une voiture trop cher", at:2}]},
+    {c:"stamp", x:66, y:80, at:3, t:"Déterminante", s:"et excusable"}
+   ],
+   lines:[
+    "L'erreur, c'est une fausse croyance. Sur la personne : ses qualités essentielles, dans un contrat conclu en considération de la personne, si c'était déterminant. Par exemple, engager un expert-comptable qui n'a pas le diplôme.",
+    "Sur les qualités essentielles de la prestation. In abstracto : essentielles pour tout le monde, comme l'authenticité d'un tableau de maître. In concreto : une attente propre, que l'autre partie devait connaître. Acheter un terrain pour construire, alors qu'il n'est pas constructible.",
+    "L'erreur sur la valeur, une simple mauvaise estimation du prix, ne permet pas la nullité. Payer une voiture trop cher, c'est dommage, mais c'est tout.",
+    "À retenir : pour être un vrai vice du consentement, l'erreur doit être déterminante et excusable. La personne ne doit pas avoir été négligente."
+   ]},
+  {id:"e4-q2", type:"dnd", title:"Erreur : annulable ou pas ?",
+   q:"Pour chaque erreur, la nullité est-elle possible ?",
+   bins:[{id:"oui", l:"✅ Nullité possible"}, {id:"non", l:"❌ Pas de nullité"}],
+   items:[
+    {t:"L'expert-comptable engagé n'a en réalité pas le diplôme", b:"oui", w:"erreur sur la personne"},
+    {t:"Le « tableau de maître » acheté est un faux", b:"oui", w:"in abstracto"},
+    {t:"Terrain non constructible, alors que le vendeur savait que c'était pour construire", b:"oui", w:"in concreto, l'autre savait"},
+    {t:"Karim a payé sa moto trop cher", b:"non", w:"erreur sur la valeur"},
+    {t:"Terrain non constructible, mais le vendeur ignorait ce projet", b:"non", w:"in concreto : l'autre devait savoir"},
+    {t:"Léa n'a même pas lu l'annonce, par pure négligence", b:"non", w:"erreur inexcusable"}],
+   ex:"L'erreur doit être **déterminante et excusable**. Erreur sur la valeur : jamais de nullité. In concreto : seulement si l'autre partie savait que c'était important."},
+  {id:"e4-05", type:"narr", title:"Le dol", bg:"place",
+   vis:[
+    {c:"char", who:"vendeur", x:4, mood:"happy"},
+    {c:"bubble", x:3, y:8, w:30, at:0, until:0, t:"Jamais eu d'accident !"},
+    {c:"board", x:28, y:6, w:70, h:"Vice n°2 : le dol, une tromperie", items:[
+      {i:"🎭", t:"Élément matériel", s:"mensonge, manœuvre ou silence volontaire → cacher qu'une voiture a déjà eu un accident", at:1},
+      {i:"😈", t:"Élément intentionnel", s:"l'intention de tromper, de mauvaise foi", at:2},
+      {i:"⚖️", t:"S'il est déterminant", s:"nullité + dommages et intérêts possibles", at:3}]}
+   ],
+   lines:[
+    "Le dol, c'est une tromperie : un comportement malhonnête et intentionnel pour pousser l'autre à conclure le contrat, ou à le conclure à certaines conditions.",
+    "Il faut deux éléments. Un élément matériel : un mensonge, une manœuvre, ou un silence volontaire. Exemple du cours : cacher qu'une voiture a déjà eu un accident.",
+    "Et un élément intentionnel : l'intention de tromper son cocontractant, de mauvaise foi.",
+    "Pour entraîner la nullité, le dol doit être déterminant. Et en plus de la nullité, la victime peut obtenir des dommages et intérêts. Tiens, tiens…"
+   ]},
+  {id:"e4-q3", type:"judge", title:"L'affaire du camion « comme neuf »", case:"SAS Croc'Truck contre le vendeur",
+   facts:["Le vendeur affirme : « Comme neuf, jamais eu d'accident. »",
+          "Il savait que le camion avait eu un gros accident.",
+          "Léa et Karim disent : « Si on l'avait su, on n'aurait jamais acheté. »"],
+   q:"Ton verdict, Votre Honneur ?",
+   verdicts:[
+    {t:"Contrat valable : ils ont signé, tant pis pour eux.", ok:false},
+    {t:"Nullité pour dol, et dommages et intérêts possibles pour la SAS.", ok:true},
+    {t:"Nullité pour erreur sur la valeur : ils ont payé trop cher.", ok:false}],
+   sol:"C'est un **dol** : élément matériel (mensonge sur l'accident), élément intentionnel (il savait, mauvaise foi), et il est **déterminant** (ils n'auraient pas acheté). Nullité, plus des dommages et intérêts possibles. L'erreur sur la valeur, elle, n'entraîne jamais la nullité."},
+  {id:"e4-06", type:"narr", title:"La violence", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Vice n°3", t:"La violence"},
+    {c:"def", x:20, y:21, w:78, t:"Une **contrainte** pour forcer à conclure : la peur que soi-même, ses proches ou ses biens soient exposés à un danger."},
+    {c:"cols", x:20, y:46, w:78, at:1, items:[{i:"👊", h:"Physique"}, {i:"😰", h:"Morale"}, {i:"💼", h:"Économique", x:"menacer de rompre toutes les commandes d'un fournisseur qui dépend de vous"}]},
+    {c:"stamp", x:64, y:80, at:2, t:"Déterminante", s:"et illégitime"}
+   ],
+   lines:[
+    "La violence est une contrainte exercée sur un contractant pour le forcer à conclure : il craint que lui-même, ses proches ou ses biens soient exposés à un danger.",
+    "Elle peut être physique, morale ou économique. Par exemple, menacer de rompre toutes les commandes d'un fournisseur qui dépend entièrement de vous.",
+    "Pour entraîner la nullité, elle doit être déterminante et illégitime. Elle peut aussi donner lieu à des dommages et intérêts."
+   ]},
+  {id:"e4-c1", type:"card", card:{t:"Formation du contrat",
+    def:"**Contrat** : accord de volontés pour créer, modifier, transmettre ou éteindre des obligations (art. 1101). **Liberté contractuelle** (art. 1102) : conclure ou non, choisir son cocontractant, fixer le contenu, dans le respect de l'**ordre public**.",
+    ex:"3 conditions (art. 1128) : consentement, capacité, contenu licite et certain.",
+    art:"Vices du consentement : erreur (déterminante et excusable) · dol (matériel + intentionnel) · violence (déterminante et illégitime)."},
+   lines:["Carte à retenir : les trois C, et les trois vices du consentement."]},
+  {id:"e4-07", type:"narr", title:"Capacité et contenu", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"🪪", h:"Capacité : 3 exceptions", p:"mineurs non émancipés (sauf vie courante) · majeurs protégés · personnes morales", x:"par un représentant, dans le cadre de leur objet → le gérant d'une SARL", at:0},
+      {i:"📄", h:"Contenu licite et certain (art. 1162)", p:"licéité : prestations et but légaux → vente de stupéfiants : nulle", x:"objet possible, déterminé ou déterminable → appartement sur plan · équilibre → pas une maison pour 1 €", at:1}]}
+   ],
+   lines:[
+    "La capacité : en principe, tout le monde peut contracter. Trois exceptions : les mineurs non émancipés, sauf actes de la vie courante ; les majeurs protégés ; et les personnes morales, qui agissent dans le cadre de leur objet, par un représentant, comme le gérant d'une SARL.",
+    "Le contenu, article 1162 : le contrat ne peut déroger à l'ordre public. Licéité : chaque prestation et le but du contrat doivent être légaux. Un contrat de vente de stupéfiants est nul.",
+    "L'objet : une chose qui existe ou qui va exister, comme un appartement vendu sur plan, possible, déterminée ou déterminable. Et l'équilibre : la contrepartie ne doit pas être illusoire ou dérisoire. Vendre une maison pour un euro, non."
+   ]},
+  {id:"e4-q4", type:"match", title:"Qu'est-ce qui cloche ?",
+   q:"Associe chaque contrat à la condition de validité qui pose problème.",
+   pairs:[
+    {l:"💊 Un contrat de vente de stupéfiants", r:"Le contenu est illicite"},
+    {l:"🏠 Une maison vendue 1 €", r:"La contrepartie est dérisoire (équilibre)"},
+    {l:"😨 Un contrat signé sous la menace", r:"Le consentement : violence"},
+    {l:"🧒 Noé, 16 ans, signe seul un gros contrat", r:"La capacité"},
+    {l:"🚚 Le vendeur cache l'accident du camion", r:"Le consentement : dol"}],
+   ex:"3 C : consentement (erreur, dol, violence), capacité (mineurs, majeurs protégés, personnes morales), contenu licite et certain (licéité, objet, équilibre)."},
+  /* ---------- NULLITÉ ---------- */
+  {id:"e4-08", type:"narr", title:"La nullité : relative ou absolue", bg:"tribunal",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Il faut saisir le juge", t:"La nullité"},
+    {c:"tbl", x:20, y:21, w:78, head:["", "Nullité relative", "Nullité absolue"], rows:[
+      {c:["Protège", "un intérêt privé (un contractant)", "l'intérêt général"], at:0},
+      {c:["Cas", "incapacité, vices du consentement, déséquilibre", "contenu illicite, indéterminé ou inexistant"], at:1},
+      {c:["Qui agit ?", "seul le contractant protégé (la victime)", "toute personne qui y a intérêt"], at:2},
+      {c:["Délai", "5 ans", "5 ans"], at:3}]},
+    {c:"mnemo", x:20, y:82, w:78, at:3, t:"Relative = « ma » nullité, à moi la victime. Absolue = l'affaire de tous."}
+   ],
+   lines:[
+    "Pour obtenir la nullité d'un contrat, il faut saisir le juge. Deux types. La nullité relative protège un intérêt privé, celui d'un des contractants. La nullité absolue protège l'intérêt général.",
+    "Nullité relative : incapacité, vices du consentement, déséquilibre du contrat. Nullité absolue : contenu illicite, indéterminé ou inexistant.",
+    "Qui peut agir ? Pour la relative, seul le contractant protégé, la victime. Pour l'absolue, toute personne qui y a intérêt.",
+    "Et dans les deux cas, le délai pour agir est de 5 ans."
+   ]},
+  {id:"e4-q5", type:"error", title:"Le plan d'attaque de Karim",
+   intro:"Karim prépare le procès contre le vendeur. Une phrase est fausse : touche-la !",
+   segs:[
+    {t:"Le dol est un vice du consentement : c'est une nullité relative."},
+    {t:"Seule la victime, notre SAS, peut demander cette nullité."},
+    {t:"On a toute la vie pour agir : rien ne presse.", bad:true,
+     fix:"Faux : le délai pour agir est de 5 ans, pour la nullité relative comme pour la nullité absolue."},
+    {t:"Il faut saisir le juge pour obtenir la nullité."}],
+   ex:"Nullité relative (vices, incapacité, déséquilibre) : seule la victime agit. Délai : 5 ans dans les deux cas."},
+  {id:"e4-09", type:"narr", title:"Les effets de la nullité", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"quote", x:20, y:3, w:78, t:"« Le contrat annulé est censé n'avoir jamais existé. »"},
+    {c:"stamp", x:74, y:20, t:"Art. 1178", s:"Code civil"},
+    {c:"board", x:20, y:34, w:78, at:1, items:[
+      {i:"🔁", t:"Restitutions : chacun rend ce qu'il a reçu", s:"impossible de rendre la chose ? on rend sa valeur en argent → la voiture détruite : on rembourse son prix", at:1},
+      {i:"🍎", t:"Les fruits (intérêts, loyers)", s:"de bonne foi : depuis la demande en annulation · de mauvaise foi : depuis le jour où on a reçu la chose", at:2},
+      {i:"🔧", t:"Frais de conservation et améliorations", s:"remboursés à celui qui les a payés → l'acheteur a refait la toiture", at:3}]}
+   ],
+   lines:[
+    "Article 1178 : le contrat annulé est censé n'avoir jamais existé. La nullité est rétroactive : on revient à la situation d'avant le contrat, qu'elle soit relative ou absolue.",
+    "Si le contrat a commencé à être exécuté, chacun rend ce qu'il a reçu, dans l'état où c'était. Si on ne peut pas rendre la chose, on rend sa valeur en argent.",
+    "Les fruits, ce que la chose a rapporté, comme des intérêts ou des loyers : de bonne foi, on rend ceux perçus depuis la demande en annulation. De mauvaise foi, tous ceux perçus depuis le jour où on a reçu la chose.",
+    "Et celui qui récupère le bien rembourse les frais de conservation, et indemnise si le bien a été amélioré. Par exemple, l'acheteur a refait la toiture de la maison."
+   ]},
+  {id:"e4-c2", type:"card", card:{t:"La nullité du contrat",
+    def:"**Relative** : protège un intérêt privé (incapacité, vices, déséquilibre), seule la victime agit. **Absolue** : intérêt général (contenu illicite, indéterminé, inexistant), toute personne intéressée agit. Délai : **5 ans**.",
+    ex:"Effets : rétroactifs. Restitutions (ou valeur en argent) · fruits depuis la demande (bonne foi) ou depuis la réception (mauvaise foi) · frais de conservation remboursés.",
+    art:"Art. 1178 C. civ. : le contrat annulé est censé n'avoir jamais existé."},
+   lines:["Carte à retenir : relative, absolue, et retour à la case départ."]},
+  /* ---------- EXÉCUTION ---------- */
+  {id:"e4-q6", type:"choice", title:"Le camion repart",
+   sit:"Le juge annule la vente pour dol. Entre-temps, Karim a payé une révision des freins pour garder le camion en état. Le vendeur, lui, a placé les 15 000 € et touché des intérêts.",
+   q:"Que se passe-t-il ?",
+   opts:[
+    {t:"La SAS garde le camion et récupère juste 5 000 €.", best:false,
+     out:"Non : le contrat annulé est censé n'avoir jamais existé. On revient à la situation d'avant : chacun rend ce qu'il a reçu."},
+    {t:"La SAS rend le camion, le vendeur rend les 15 000 €, rembourse la révision et, de mauvaise foi, rend les intérêts depuis le premier jour.", best:true,
+     out:"Exact ! Restitutions réciproques, frais de conservation remboursés à la SAS, et le vendeur de mauvaise foi rend tous les fruits perçus depuis qu'il a reçu l'argent."},
+    {t:"Rien : un contrat exécuté ne peut plus être annulé.", best:false,
+     out:"Raté : si le contrat a déjà été exécuté, les restitutions sont obligatoires. La nullité est rétroactive."}],
+   lesson:"Nullité **rétroactive** (art. 1178 C. civ.) : restitutions, fruits selon la bonne ou la mauvaise foi, frais de conservation remboursés."},
+  {id:"e4-10", type:"narr", title:"La force obligatoire du contrat", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"quote", x:20, y:3, w:78, t:"« Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits. »"},
+    {c:"stamp", x:74, y:20, t:"Art. 1103", s:"Code civil"},
+    {c:"board", x:20, y:34, w:78, at:1, items:[
+      {i:"🤝", t:"Bonne foi : négocier, former, exécuter (art. 1104)", s:"règle d'ordre public : impossible d'y déroger", at:1},
+      {i:"🔍", t:"Contrat pas clair ? Le juge cherche la commune intention (art. 1188)", s:"il peut requalifier : un « contrat de prestation » qui est en réalité un contrat de travail", at:2},
+      {i:"🚫", t:"Pas de modification par une seule partie (art. 1193)", s:"il faut un commun accord ou le juge", at:3}]}
+   ],
+   lines:[
+    "Le nouveau camion est enfin là, acheté avec un vrai contrat écrit. Article 1103 : les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits. Pour les parties, le contrat a la force d'une loi.",
+    "À retenir : les contrats doivent être négociés, formés et exécutés de bonne foi, article 1104. Règle d'ordre public : impossible d'y déroger.",
+    "Contrat pas clair ? Le juge l'interprète en cherchant la commune intention des parties, article 1188. Il n'est pas lié par le nom du contrat : il peut requalifier un « contrat de prestation » en contrat de travail, interpréter les clauses douteuses, combler les oublis.",
+    "Et le contrat ne peut pas être révoqué ou modifié par une seule partie : il faut un commun accord ou une décision du juge, article 1193."
+   ]},
+  {id:"e4-11", type:"narr", title:"L'imprévision", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:40, mood:"worried"},
+    {c:"icon", x:58, y:14, e:"📈", size:9, anim:"spin"},
+    {c:"board", x:66, y:6, w:32, h:"Imprévision (art. 1195)", items:[
+      {i:"🌪️", t:"Changement imprévisible", s:"exécution beaucoup trop chère, risque non accepté", at:0},
+      {i:"🗣️", t:"Demander à renégocier", at:1},
+      {i:"⚖️", t:"Refus ?", s:"fin du contrat, ou le juge l'adapte", at:1}]}
+   ],
+   lines:[
+    "Dernière règle utile : l'imprévision, article 1195. Si un changement imprévisible de circonstances rend l'exécution beaucoup trop chère pour une partie, qui n'avait pas accepté ce risque…",
+    "Elle peut demander à l'autre de renégocier. En cas de refus, les parties peuvent mettre fin au contrat, ou demander au juge de l'adapter. Exemple du cours : le prix des matières premières multiplié par cinq à cause d'une guerre."
+   ]},
+  {id:"e4-q7", type:"vf", title:"Vrai ou faux ? 10 secondes chrono !",
+   items:[
+    {t:"Un contrat peut prévoir qu'une partie n'a pas besoin d'être de bonne foi.", a:false, ex:"Faux : la bonne foi (art. 1104) est d'ordre public. Impossible d'y déroger."},
+    {t:"Le juge est obligé de garder le nom que les parties ont donné au contrat.", a:false, ex:"Faux : il peut requalifier le contrat, par exemple un « contrat de prestation » en contrat de travail."},
+    {t:"Le fournisseur de Léa ne peut pas augmenter seul le prix prévu au contrat.", a:true, ex:"Vrai : pas de modification unilatérale. Il faut un commun accord ou une décision du juge (art. 1193)."},
+    {t:"En cas d'imprévision, on peut demander à l'autre partie de renégocier.", a:true, ex:"Vrai : article 1195. En cas de refus, fin du contrat ou adaptation par le juge."}]},
+  {id:"e4-12", type:"narr", title:"L'effet relatif du contrat", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"🔒", h:"Effet relatif (art. 1199)", p:"le contrat ne crée d'obligations qu'entre les parties", at:0},
+      {i:"📢", h:"Opposabilité (art. 1200)", p:"mais les tiers doivent reconnaître et respecter la situation qu'il crée", at:0}]},
+    {c:"board", x:20, y:40, w:78, at:1, items:[
+      {i:"👥", t:"Assimilés aux parties", s:"personnes représentées (le mineur), cessionnaires, ayants cause universels (les héritiers)", at:1},
+      {i:"👀", t:"Vrais tiers / faux tiers", s:"totalement étrangers · ou intermédiaires, à qui on peut opposer le contrat → les créanciers", at:2},
+      {i:"🕵️", t:"Le tiers complice engage sa responsabilité civile", s:"il embauche un salarié en sachant qu'il viole sa clause de non-concurrence", at:3},
+      {i:"💧", t:"Un tiers victime peut invoquer le contrat", s:"le plombier installe mal la chaudière : l'appartement du voisin est inondé", at:4}]}
+   ],
+   lines:[
+    "En principe, le contrat ne produit d'effets qu'entre les parties : il ne crée pas d'obligations pour ceux qui ne l'ont pas signé, article 1199. Mais il est opposable aux tiers, article 1200 : ils doivent reconnaître et respecter la situation qu'il crée.",
+    "Sont assimilés aux parties : les personnes représentées, comme le mineur dont les parents ont signé ; les cessionnaires ; et les ayants cause universels, les héritiers.",
+    "Les vrais tiers sont totalement étrangers au contrat. Les faux tiers sont une catégorie intermédiaire, à qui on peut opposer le contrat, comme les créanciers. Et chacun a une obligation passive universelle : respecter le droit d'autrui.",
+    "Un tiers qui aide une partie à violer le contrat engage sa responsabilité civile et doit des dommages et intérêts. Son propre contrat peut être déclaré inopposable.",
+    "À l'inverse, un tiers peut invoquer le contrat si sa mauvaise exécution lui cause un dommage. Le plombier installe mal une chaudière : l'appartement du voisin est inondé."
+   ]},
+  {id:"e4-q8", type:"qcm", title:"Le cuisinier débauché",
+   q:"Le cuisinier de Léa a une clause de non-concurrence. Un food truck rival l'embauche en le sachant parfaitement. Que risque le rival ?",
+   opts:["Rien : il n'a pas signé le contrat du cuisinier", "Sa responsabilité civile : des dommages et intérêts", "La nullité de tous ses contrats", "Une amende du tribunal de police"],
+   a:1,
+   ex:"Le contrat est **opposable aux tiers** (art. 1200). Un tiers qui aide une partie à violer le contrat engage sa **responsabilité civile** : dommages et intérêts. Son contrat avec le cuisinier peut aussi être déclaré inopposable."},
+  {id:"e4-c3", type:"card", card:{t:"Exécution et effets du contrat",
+    def:"**Force obligatoire** (art. 1103) : le contrat tient lieu de loi aux parties. **Bonne foi** obligatoire (art. 1104, ordre public). **Effet relatif** (art. 1199) mais **opposable aux tiers** (art. 1200).",
+    ex:"Interprétation : commune intention (art. 1188), requalification · pas de modification unilatérale (art. 1193) · imprévision : renégocier (art. 1195).",
+    art:"Tiers complice → responsabilité civile · tiers victime d'une mauvaise exécution → peut invoquer le contrat."},
+   lines:["Dernière carte : force obligatoire, bonne foi, effet relatif."]},
+  /* ---------- MINI-BOSS ---------- */
+  {id:"e4-boss", type:"boss", title:"Mini-boss : le Contrat Piégé",
+   qs:[
+    {id:"e4-b1", type:"qcm", q:"Quelles sont les 3 conditions de validité d'un contrat (art. 1128) ?",
+     opts:["Écrit, signature, notaire", "Consentement, capacité, contenu licite et certain", "Prix, délai, livraison", "Offre, acceptation, paiement"], a:1,
+     ex:"Les 3 C : **consentement, capacité, contenu** licite et certain."},
+    {id:"e4-b2", type:"vf", items:[{t:"L'erreur sur la valeur permet d'obtenir la nullité.", a:false,
+     ex:"Faux : une simple mauvaise estimation du prix ne permet pas d'obtenir la nullité."}]},
+    {id:"e4-b3", type:"error", intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"Le dol suppose un élément matériel et un élément intentionnel."},
+      {t:"La nullité absolue ne peut être demandée que par la victime.", bad:true, fix:"Faux : la nullité absolue peut être demandée par toute personne qui y a intérêt. Seule la victime agit pour la nullité RELATIVE."},
+      {t:"La violence peut être économique."},
+      {t:"Le contrat annulé est censé n'avoir jamais existé."}],
+     ex:"Relative : la victime. Absolue : toute personne qui y a intérêt."},
+    {id:"e4-b4", type:"qcm", q:"Un contrat n'est pas clair. Que cherche le juge ?",
+     opts:["Le sens le plus favorable au plus riche", "La commune intention des parties", "Le nom donné au contrat", "Rien : il l'annule"], a:1,
+     ex:"Le juge cherche la **commune intention des parties** (art. 1188 C. civ.). Il n'est pas lié par le nom du contrat."},
+    {id:"e4-b5", type:"vf", items:[{t:"Un contrat de vente de stupéfiants est nul.", a:true,
+     ex:"Vrai : le contenu doit être licite. C'est une nullité absolue (contenu illicite)."}]}
+   ]},
+  /* ---------- CLIFFHANGER ---------- */
+  {id:"e4-13", type:"narr", kind:"cliff", title:"Cliffhanger : le festival", bg:"nuit",
+   vis:[
+    {c:"truck", x:2, w:38},
+    {c:"char", who:"lea", x:40, mood:"happy"},
+    {c:"char", who:"karim", x:54, mood:"happy"},
+    {c:"icon", x:76, y:10, e:"🎪", size:11, at:0},
+    {c:"bubble", x:30, y:8, w:42, at:1, until:1, t:"500 pains livrés à 8 h, c'est signé !"},
+    {c:"icon", x:72, y:6, e:"⛈️", size:13, at:2, anim:"spin"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"À suivre — Épisode 5", t:"L'orage"}
+   ],
+   lines:[
+    "Le camion neuf est arrivé, et avec lui le plus gros contrat de l'année : le festival de l'été. Mille clients attendus.",
+    "@lea Le boulanger s'est engagé par contrat : 500 pains livrés à 8 heures précises. Rien ne peut rater !",
+    "Le jour J, à 7 h 30, un orage historique éclate. Les routes sont coupées. 8 heures : pas de pain. 10 heures : toujours rien.",
+    "Le festival tourne au désastre. Le boulanger doit-il payer ? Ou l'orage l'excuse-t-il ? Épisode 5 : l'orage."
+   ]}
+  ]
+},
+{
+  id:"e5", season:1, num:5, title:"L'orage", chapter:"Chapitre 5 · La responsabilité civile contractuelle",
+  badge:{id:"b-e5", e:"⛈️", name:"Maître·sse de la responsabilité"},
+  boss:"Le Nuage Judiciaire",
+  scenes:[
+  /* ---------- ACCROCHE ---------- */
+  {id:"e5-01", type:"narr", kind:"hook", title:"Accroche : pas de pain au festival", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:38},
+    {c:"icon", x:44, y:4, e:"⛈️", size:9},
+    {c:"char", who:"lea", x:40, mood:"worried"},
+    {c:"char", who:"karim", x:54, mood:"angry", at:1},
+    {c:"bubble", x:40, y:8, w:36, at:1, until:1, cls:"shout", t:"3 000 € de ventes perdues ! Il paie !"},
+    {c:"char", who:"boulanger", x:78, mood:"worried", at:2, from:"r", flip:true},
+    {c:"bubble", x:52, y:8, w:44, at:2, until:2, r:true, t:"Les routes étaient coupées ! C'est l'orage, pas moi !"},
+    {c:"title", x:4, y:5, w:92, at:3, k:"Le mystère", t:"Le boulanger doit-il payer ?"}
+   ],
+   lines:[
+    "Festival de l'été, 10 heures. Mille clients, zéro pain. Le Croc'Truck ne vend presque rien.",
+    "@karim 3 000 euros de ventes perdues ! Le boulanger a signé un contrat : il nous rembourse tout !",
+    "@boulanger Les routes étaient coupées par l'inondation ! C'est l'orage, pas moi !",
+    "Le boulanger doit-il réparer le dommage ? Pour trancher, il te faut trois ingrédients… et une exception."
+   ]},
+  /* ---------- LE TRIPTYQUE ---------- */
+  {id:"e5-02", type:"narr", title:"La responsabilité contractuelle", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Entre les parties d'un contrat valable", t:"La responsabilité contractuelle"},
+    {c:"cols", x:20, y:26, w:78, items:[
+      {i:"1️⃣", h:"Fait générateur", p:"l'inexécution, la mauvaise exécution, le retard", at:1},
+      {i:"2️⃣", h:"Dommage", p:"le préjudice subi", at:1},
+      {i:"3️⃣", h:"Lien de causalité", p:"entre les deux", at:2}]},
+    {c:"mnemo", x:20, y:70, w:78, at:3, t:"F + D + L : « Fais Des Liens » 🔗 — sans les trois, pas de réparation."}
+   ],
+   lines:[
+    "La responsabilité civile contractuelle ne s'applique qu'entre les parties d'un contrat valablement formé. Ici, le Croc'Truck et le boulanger.",
+    "Elle repose sur un triptyque. Un : un fait générateur. Deux : un dommage.",
+    "Trois : un lien de causalité entre les deux.",
+    "Fait générateur, dommage, lien : Fais Des Liens. Il faut les trois."
+   ]},
+  {id:"e5-q1", type:"qcm", title:"Les trois ingrédients",
+   q:"Pour engager la responsabilité contractuelle du boulanger, que faut-il ?",
+   opts:["Un fait générateur, un dommage et un lien de causalité", "Une faute pénale et une amende", "Un dommage, même sans contrat", "Un contrat oral et un témoin"],
+   a:0,
+   ex:"Le triptyque : **fait générateur + dommage + lien de causalité**, entre les parties d'un contrat valablement formé."},
+  /* ---------- FAIT GÉNÉRATEUR ---------- */
+  {id:"e5-03", type:"narr", title:"Obligation de moyens ou de résultat", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Le fait générateur", t:"Moyens ou résultat ?"},
+    {c:"tbl", x:20, y:21, w:78, head:["", "Obligation de moyens", "Obligation de résultat"], rows:[
+      {c:["Principe", "tout mettre en œuvre, sans garantir la réussite", "un résultat à atteindre"], at:0},
+      {c:["Exemple", "le médecin ne peut pas promettre de guérir", "le transporteur doit livrer le colis intact"], at:1},
+      {c:["Preuve", "prouver que le débiteur n'a pas tout fait : plus difficile", "prouver que le résultat n'est pas atteint : plus facile"], at:2}]},
+    {c:"mnemo", x:20, y:80, w:78, at:3, t:"La charge de la preuve revient au créancier, celui qui subit l'inexécution."}
+   ],
+   lines:[
+    "Le fait générateur, c'est l'inexécution ou la mauvaise exécution. Tout dépend de l'intensité de l'obligation. Obligation de moyens : je dois tout mettre en œuvre pour atteindre le résultat, mais je peux ne pas réussir. Obligation de résultat : je n'ai exécuté le contrat que si le résultat est atteint.",
+    "Exemples : le médecin ne peut pas promettre de guérir, c'est une obligation de moyens. Le transporteur doit livrer le colis intact, c'est une obligation de résultat.",
+    "Côté preuve : pour une obligation de moyens, le créancier doit prouver que le débiteur n'a pas tout fait, c'est plus difficile. Pour une obligation de résultat, il suffit de prouver que le résultat n'est pas atteint.",
+    "À retenir : la charge de la preuve revient au créancier, celui qui subit l'inexécution."
+   ]},
+  {id:"e5-q2", type:"dnd", title:"Moyens ou résultat ?",
+   q:"Range chaque étiquette du côté de l'obligation de moyens ou de résultat.",
+   bins:[{id:"moy", l:"🏃 Obligation de moyens"}, {id:"res", l:"🎯 Obligation de résultat"}],
+   items:[
+    {t:"Le médecin soigne Karim", b:"moy", w:"il ne peut pas promettre de guérir"},
+    {t:"Le transporteur livre le colis intact", b:"res", w:"exemple du cours"},
+    {t:"Le coach promet de tout mettre en œuvre pour que Karim finisse le marathon, sans le garantir", b:"moy", w:"tout mettre en œuvre"},
+    {t:"Le boulanger s'engage à livrer 500 pains à 8 h", b:"res", w:"un résultat à atteindre"},
+    {t:"Le créancier doit prouver que le débiteur n'a pas tout fait", b:"moy", w:"preuve plus difficile"},
+    {t:"Il suffit de prouver que le résultat n'est pas atteint", b:"res", w:"preuve plus facile"}],
+   ex:"Moyens : tout mettre en œuvre, sans garantie (le médecin). Résultat : un résultat à atteindre (le transporteur). Plus facile à prouver pour le créancier : le résultat."},
+  {id:"e5-04", type:"narr", title:"Le retard et la mise en demeure", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:40, mood:"neutral"},
+    {c:"icon", x:58, y:22, e:"✉️", size:9, at:1, anim:"spin"},
+    {c:"board", x:66, y:6, w:32, h:"Retard = préjudice", items:[
+      {i:"⏰", t:"Prouver le retard", at:0},
+      {i:"📮", t:"Avoir mis en demeure le débiteur", s:"demande officielle, en général par lettre recommandée avec accusé de réception", at:1},
+      {i:"🏁", t:"Point de départ (art. 1231)", s:"sans elle, pas de dommages et intérêts pour retard", at:2}]}
+   ],
+   lines:[
+    "Le simple fait d'être en retard est un préjudice qui peut donner lieu à des dommages et intérêts. Il faut prouver le retard, et avoir mis en demeure le débiteur.",
+    "La mise en demeure, c'est une demande officielle adressée au débiteur pour qu'il exécute son obligation, en général par lettre recommandée avec accusé de réception.",
+    "Elle sert de point de départ : sans elle, pas de dommages et intérêts pour retard. Article 1231 du Code civil."
+   ]},
+  {id:"e5-q3", type:"choice", title:"Le retard de mardi",
+   sit:"La semaine d'avant, sans orage, le boulanger avait déjà livré avec deux heures de retard… et ça recommence cette semaine. Léa veut des dommages et intérêts pour ces retards.",
+   q:"Que doit faire Léa d'abord ?",
+   opts:[
+    {t:"Lui envoyer un SMS énervé avec trois emojis.", best:false,
+     out:"Défoulant, mais insuffisant : il faut une demande officielle pour que le boulanger exécute son obligation."},
+    {t:"Le mettre en demeure, en général par lettre recommandée avec accusé de réception.", best:true,
+     out:"Exact ! La mise en demeure est le point de départ : sans elle, pas de dommages et intérêts pour retard (art. 1231 C. civ.)."},
+    {t:"Saisir directement la Cour de cassation.", best:false,
+     out:"Raté : la Cour de cassation n'est pas un tribunal de premier degré. Et sans mise en demeure, pas d'indemnisation du retard."}],
+   lesson:"Retard : il faut **prouver le retard** et **mettre en demeure** le débiteur (art. 1231 C. civ.)."},
+  {id:"e5-c1", type:"card", card:{t:"Le fait générateur",
+    def:"Responsabilité contractuelle : **fait générateur + dommage + lien de causalité**, entre les parties d'un contrat valable. Fait générateur : inexécution, mauvaise exécution ou retard.",
+    ex:"Moyens : le médecin ne peut pas promettre de guérir · résultat : le transporteur doit livrer le colis intact.",
+    art:"Preuve : au créancier · retard : mise en demeure obligatoire (art. 1231 C. civ.)."},
+   lines:["Carte à retenir : moyens, résultat, et mise en demeure."]},
+  /* ---------- DOMMAGE ---------- */
+  {id:"e5-05", type:"narr", title:"Le dommage réparable", bg:"classe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Le dommage doit être", t:"Direct · Prévisible · Certain · Légitime"},
+    {c:"cols", x:20, y:24, w:78, items:[
+      {i:"➡️", h:"Direct", p:"découle directement de l'inexécution", at:0},
+      {i:"🔮", h:"Prévisible", p:"prévisible à la conclusion du contrat (art. 1231-3)", at:0},
+      {i:"✅", h:"Certain", p:"vraisemblable, pas hypothétique", at:1},
+      {i:"⚖️", h:"Légitime", p:"licite, conforme à l'ordre public et aux bonnes mœurs", at:1}]},
+    {c:"mnemo", x:20, y:68, w:78, at:2, t:"Exception : faute lourde ou dolosive → on répare même l'imprévisible. On ne protège pas la mauvaise foi."}
+   ],
+   lines:[
+    "Pour être réparé, le dommage doit être direct : il découle directement de l'inexécution. Et prévisible : on n'indemnise que ce qui pouvait être prévu au moment de la conclusion du contrat, article 1231-3.",
+    "Il doit être certain, suffisamment vraisemblable, pas juste hypothétique. Et légitime : licite, conforme à l'ordre public et aux bonnes mœurs.",
+    "Exception à la prévisibilité : si le débiteur a commis une faute lourde ou dolosive, très grave ou volontaire, il répare même le dommage imprévisible. On ne protège pas celui qui a agi de mauvaise foi."
+   ]},
+  {id:"e5-q4", type:"judge", title:"La liste de Karim", case:"Les dommages réclamés au boulanger",
+   facts:["Supposons que le boulanger soit responsable.",
+          "Karim réclame : 1) les 3 000 € de ventes perdues ce jour-là, prouvées par les ventes des autres festivals.",
+          "Et 2) 50 000 €, car « une chaîne de télé aurait peut-être filmé le Croc'Truck et on serait devenus célèbres »."],
+   q:"Quel dommage est réparable ?",
+   verdicts:[
+    {t:"Les deux : tout ce que Karim imagine compte.", ok:false},
+    {t:"Seulement les 3 000 € : la célébrité télé est hypothétique, pas certaine.", ok:true},
+    {t:"Aucun : un dommage n'est jamais réparable en contrat.", ok:false}],
+   sol:"Le dommage doit être **direct, prévisible, certain et légitime**. Les ventes perdues découlent directement de l'absence de pain et sont vraisemblables. La célébrité télé est **hypothétique** : pas certaine, donc pas réparée."},
+  /* ---------- LIEN DE CAUSALITÉ ---------- */
+  {id:"e5-06", type:"narr", title:"Le lien de causalité et la force majeure", bg:"nuit",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"icon", x:22, y:6, e:"⛈️", size:10, anim:"spin"},
+    {c:"def", x:36, y:6, w:62, t:"**Lien de causalité** : c'est bien l'inexécution qui a causé le dommage."},
+    {c:"board", x:20, y:36, w:78, h:"Exception : la FORCE MAJEURE (art. 1218) exonère le débiteur", at:1, items:[
+      {i:"🌍", t:"Extérieure", s:"elle échappe au contrôle du débiteur", at:2},
+      {i:"❓", t:"Imprévisible", s:"au moment de la conclusion du contrat", at:2},
+      {i:"🧱", t:"Irrésistible", s:"on ne peut ni l'éviter, ni éviter ses effets", at:2}]},
+    {c:"mnemo", x:20, y:84, w:78, at:3, t:"E·I·I : « Elle Interdit Inexorablement » — Extérieure, Imprévisible, Irrésistible."}
+   ],
+   lines:[
+    "Troisième ingrédient : le lien de causalité. Le rapport de cause à effet : c'est bien l'inexécution qui a causé le dommage subi.",
+    "Exception : la force majeure, article 1218 du Code civil. Elle exonère le débiteur de sa responsabilité.",
+    "C'est un événement extérieur, qui échappe au contrôle du débiteur ; imprévisible au moment de la conclusion du contrat ; et irrésistible : on ne peut ni l'éviter, ni en éviter les effets.",
+    "Extérieure, imprévisible, irrésistible. Exemple du cours : une inondation exceptionnelle bloque toutes les routes et empêche la livraison. Ça te rappelle quelque chose ?"
+   ]},
+  {id:"e5-q5", type:"vf", title:"Vrai ou faux ? 10 secondes chrono !",
+   items:[
+    {t:"La force majeure doit être extérieure, imprévisible et irrésistible.", a:true, ex:"Vrai : les trois critères de l'article 1218 du Code civil."},
+    {t:"Une panne du réveil du boulanger est un cas de force majeure.", a:false, ex:"Faux : ce n'est pas extérieur, ça ne lui échappe pas. Et ce n'est ni imprévisible, ni irrésistible."},
+    {t:"Une inondation exceptionnelle qui bloque toutes les routes peut être un cas de force majeure.", a:true, ex:"Vrai : c'est l'exemple du cours. Elle empêche la livraison."},
+    {t:"En cas de force majeure, le débiteur doit quand même tout rembourser.", a:false, ex:"Faux : la force majeure exonère le débiteur de sa responsabilité."}]},
+  {id:"e5-07", type:"narr", title:"Le verdict de l'orage", bg:"place",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:38, mood:"neutral"},
+    {c:"char", who:"karim", x:51, mood:"worried"},
+    {c:"char", who:"boulanger", x:78, mood:"happy", flip:true},
+    {c:"bubble", x:30, y:8, w:42, at:0, until:0, t:"Orage historique, routes coupées, personne ne pouvait le prévoir…"},
+    {c:"bubble", x:40, y:10, w:36, at:1, until:1, cls:"shout", t:"Donc… il ne paie rien ?"},
+    {c:"stamp", x:62, y:18, at:2, t:"Force majeure", s:"art. 1218"}
+   ],
+   lines:[
+    "@lea Un orage historique, toutes les routes coupées, personne ne pouvait le prévoir ni l'éviter…",
+    "@karim Donc il ne paie rien ? Même pas un croissant ?",
+    "Exact. Extérieur, imprévisible, irrésistible : c'est un cas de force majeure. Le boulanger est exonéré. Ce jour-là, le Croc'Truck encaisse le coup."
+   ]},
+  {id:"e5-q6", type:"error", title:"La lettre (très énervée) de Karim",
+   intro:"Karim écrit au boulanger. Une phrase est juridiquement fausse : touche-la !",
+   segs:[
+    {t:"Notre contrat était valablement formé : la responsabilité contractuelle s'applique entre nous."},
+    {t:"Livrer 500 pains à 8 h, c'était un résultat à atteindre."},
+    {t:"Même avec la force majeure, vous devez réparer tout notre dommage.", bad:true,
+     fix:"Faux : la force majeure (extérieure, imprévisible, irrésistible) exonère le débiteur de sa responsabilité (art. 1218 C. civ.)."},
+    {t:"Pour vos retards habituels, nous vous mettons en demeure par lettre recommandée."}],
+   ex:"La force majeure casse le lien : le débiteur est exonéré."},
+  {id:"e5-c2", type:"card", card:{t:"Le dommage et le lien de causalité",
+    def:"Dommage **direct, prévisible** (art. 1231-3), **certain, légitime**. Exception : faute lourde ou dolosive → même l'imprévisible est réparé. **Lien de causalité** : c'est bien l'inexécution qui a causé le dommage.",
+    ex:"Force majeure : une inondation exceptionnelle bloque toutes les routes et empêche la livraison.",
+    art:"Force majeure (art. 1218 C. civ.) : extérieure, imprévisible, irrésistible → exonère le débiteur."},
+   lines:["Carte à retenir : direct, prévisible, certain, légitime. Et la force majeure."]},
+  /* ---------- MINI-BOSS ---------- */
+  {id:"e5-boss", type:"boss", title:"Mini-boss : le Nuage Judiciaire",
+   qs:[
+    {id:"e5-b1", type:"qcm", q:"Qui supporte la charge de la preuve de l'inexécution ?",
+     opts:["Le débiteur", "Le créancier, celui qui subit l'inexécution", "Le juge", "Personne"], a:1,
+     ex:"La charge de la preuve revient au **créancier**, celui qui subit l'inexécution."},
+    {id:"e5-b2", type:"vf", items:[{t:"Sans mise en demeure, pas de dommages et intérêts pour retard.", a:true,
+     ex:"Vrai : la mise en demeure sert de point de départ (art. 1231 C. civ.)."}]},
+    {id:"e5-b3", type:"error", intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"Le médecin a une obligation de moyens."},
+      {t:"Un dommage hypothétique est réparable.", bad:true, fix:"Faux : le dommage doit être certain, suffisamment vraisemblable, pas juste hypothétique."},
+      {t:"La force majeure exonère le débiteur."},
+      {t:"La faute dolosive oblige à réparer même le dommage imprévisible."}],
+     ex:"Dommage : direct, prévisible, certain, légitime."},
+    {id:"e5-b4", type:"qcm", q:"Lequel n'est PAS un critère de la force majeure ?",
+     opts:["Extérieure", "Imprévisible", "Irrésistible", "Coûteuse"], a:3,
+     ex:"Force majeure : **extérieure, imprévisible, irrésistible** (art. 1218 C. civ.)."},
+    {id:"e5-b5", type:"vf", items:[{t:"Pour une obligation de résultat, il suffit de prouver que le résultat n'est pas atteint.", a:true,
+     ex:"Vrai : c'est plus facile pour le créancier que pour une obligation de moyens."}]}
+   ]},
+  /* ---------- CLIFFHANGER ---------- */
+  {id:"e5-08", type:"narr", kind:"cliff", title:"Fin de saison 1 : direction Bruxelles", bg:"nuit",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:40, mood:"surprised"},
+    {c:"icon", x:58, y:16, e:"📧", size:9, at:0, anim:"spin"},
+    {c:"bubble", x:46, y:6, w:50, at:0, until:0, r:true, t:"« Stage accepté : 6 semaines à Bruxelles et Strasbourg. Mission : suivre une loi européenne. »"},
+    {c:"char", who:"karim", x:72, mood:"surprised", at:1, flip:true},
+    {c:"bubble", x:46, y:8, w:48, at:1, until:1, r:true, cls:"shout", t:"Et c'est qui, le président de l'Europe ?"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"Saison 2 — Épisode 6", t:"Qui dirige l'Europe ?"}
+   ],
+   lines:[
+    "Fin de saison. Le Croc'Truck tourne enfin. Et ce soir-là, Léa reçoit un mail : « Stage accepté. Six semaines à Bruxelles et à Strasbourg. Mission : suivre une loi européenne de A à Z. »",
+    "@karim Bruxelles ? Et tu vas bosser pour qui, le président de l'Europe ?",
+    "@lea Euh… il y a un président de l'Europe ?",
+    "Spoiler : ce n'est pas si simple. Saison 2, épisode 6 : qui dirige l'Europe ?"
+   ]}
+  ]
+},
+{
+  id:"e6", season:2, num:6, title:"Qui dirige l'Europe ?", chapter:"Chapitre 9 · Les institutions européennes (1/2)",
+  badge:{id:"b-e6", e:"🇪🇺", name:"Euro-stagiaire"},
+  boss:"Le Brouillard de Bruxelles",
+  scenes:[
+  /* ---------- ACCROCHE ---------- */
+  {id:"e6-01", type:"narr", kind:"hook", title:"Accroche : trois portes, un piège", bg:"europe",
+   vis:[
+    {c:"char", who:"lea", x:6, mood:"happy", from:"l"},
+    {c:"char", who:"ines", x:24, mood:"happy", at:1},
+    {c:"bubble", x:16, y:8, w:40, at:1, until:1, t:"Bienvenue ! Ici, pas de président unique."},
+    {c:"cols", x:44, y:22, w:54, at:2, items:[{i:"🚪", h:"Conseil européen"}, {i:"🚪", h:"Conseil de l'UE"}, {i:"🚪", h:"Conseil de l'Europe"}]},
+    {c:"bubble", x:8, y:8, w:46, at:3, until:3, cls:"shout", t:"Trois conseils avec le même nom ?!"},
+    {c:"title", x:4, y:4, w:92, at:4, k:"Le mystère", t:"Qui dirige vraiment l'Europe ?"}
+   ],
+   lines:[
+    "Lundi, 9 heures, Bruxelles. Léa, badge de stagiaire autour du cou, retrouve sa tutrice : Inès, juriste.",
+    "@ines Bienvenue à Bruxelles ! Première leçon : ici, il n'y a pas de président de l'Europe. Pas de gouvernement non plus.",
+    "@ines Ton premier test : la réunion de ce matin est derrière l'une de ces trois portes. Conseil européen, Conseil de l'Union européenne, ou Conseil de l'Europe.",
+    "@lea Trois conseils qui s'appellent presque pareil ? C'est un piège !",
+    "Alors, qui dirige l'Europe ? Réponse : plusieurs institutions. Et à la fin de l'épisode, tu ne confondras plus jamais les trois conseils."
+   ]},
+  /* ---------- PRÉSENTATION ---------- */
+  {id:"e6-02", type:"narr", title:"Les 7 institutions de l'UE", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Pas de président unique ni de gouvernement", t:"7 institutions"},
+    {c:"cols", x:20, y:21, w:78, at:1, items:[
+      {i:"🗳️", h:"Parlement européen", p:"Strasbourg"},
+      {i:"👑", h:"Conseil européen"},
+      {i:"🧑‍💼", h:"Conseil de l'UE"},
+      {i:"🏢", h:"Commission européenne"}]},
+    {c:"cols", x:20, y:47, w:78, at:2, items:[
+      {i:"⚖️", h:"Cour de justice de l'UE"},
+      {i:"💶", h:"Banque centrale européenne"},
+      {i:"🧮", h:"Cour des comptes européenne"}]},
+    {c:"mnemo", x:20, y:76, w:78, at:3, t:"2 Conseils + 2 Cours + 1 Banque + 1 Parlement + 1 Commission = 7 ✌️"}
+   ],
+   lines:[
+    "L'Union européenne n'a pas de président unique, ni de gouvernement : elle fonctionne avec plusieurs institutions. Sept, exactement.",
+    "Le Parlement européen, à Strasbourg. Le Conseil européen. Le Conseil de l'Union européenne. La Commission européenne.",
+    "La Cour de justice de l'Union européenne, la Banque centrale européenne, et la Cour des comptes européenne.",
+    "Mnémo : deux conseils, deux cours, une banque, un parlement, une commission. Sept."
+   ]},
+  {id:"e6-q0", type:"qcm", title:"Le président de l'Europe ?",
+   q:"Karim demande à Léa : « Alors, c'est qui le président de l'Europe ? » Que répond-elle ?",
+   opts:["Le président du Parlement européen", "Il n'y en a pas : l'UE fonctionne avec plusieurs institutions", "Le président de la BCE", "La présidente de la Cour de justice"],
+   a:1,
+   ex:"L'UE n'a **ni président unique, ni gouvernement** : elle fonctionne avec **7 institutions**, assistées de 2 organes consultatifs."},
+  {id:"e6-03", type:"narr", title:"Les 2 organes consultatifs", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Ils assistent les institutions", t:"2 organes consultatifs"},
+    {c:"cols", x:20, y:24, w:78, items:[
+      {i:"👷", h:"Comité économique et social européen", p:"les intérêts des catégories de la vie économique et sociale", x:"les travailleurs", at:0},
+      {i:"🏘️", h:"Comité des régions", p:"les intérêts des collectivités régionales et locales des États membres", at:1}]}
+   ],
+   lines:[
+    "Les institutions sont assistées de deux organes consultatifs. Le Comité économique et social européen représente les intérêts des différentes catégories de la vie économique et sociale, par exemple les travailleurs.",
+    "Et le Comité des régions représente les intérêts des collectivités régionales et locales des États membres."
+   ]},
+  {id:"e6-q1", type:"dnd", title:"Qui fait partie de l'UE ?",
+   q:"Range chaque organisme : institution de l'UE, organe consultatif… ou intrus qui n'est pas l'UE ?",
+   bins:[{id:"ins", l:"🏛️ Institution de l'UE"}, {id:"org", l:"💬 Organe consultatif"}, {id:"non", l:"🚫 Pas l'UE"}],
+   items:[
+    {t:"La Banque centrale européenne", b:"ins", w:"une des 7 institutions"},
+    {t:"La Cour des comptes européenne", b:"ins", w:"une des 7 institutions"},
+    {t:"La Commission européenne", b:"ins", w:"une des 7 institutions"},
+    {t:"Le Conseil européen", b:"ins", w:"une des 7 institutions"},
+    {t:"Le Comité des régions", b:"org", w:"collectivités régionales et locales"},
+    {t:"Le Comité économique et social européen", b:"org", w:"vie économique et sociale"},
+    {t:"Le Conseil de l'Europe", b:"non", w:"46 États, la CEDH"},
+    {t:"La Cour européenne des droits de l'homme", b:"non", w:"Conseil de l'Europe, Strasbourg"}],
+   ex:"7 institutions : Parlement, Conseil européen, Conseil de l'UE, Commission, CJUE, BCE, Cour des comptes. 2 organes consultatifs. Et le Conseil de l'Europe (46 États) n'est PAS l'Union européenne."},
+  /* ---------- CONSEIL EUROPÉEN ---------- */
+  {id:"e6-04", type:"narr", title:"Le Conseil européen", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Les chefs", t:"👑 Le Conseil européen"},
+    {c:"board", x:20, y:21, w:78, items:[
+      {i:"📅", t:"Pas prévu au départ", s:"réunions régulières à partir de 1974 · statut officiel avec Maastricht (1992)", at:0},
+      {i:"🧭", t:"Fonction : donner les impulsions", s:"définir les orientations politiques générales de l'UE", at:1},
+      {i:"👥", t:"Composition", s:"les chefs d'État et de gouvernement, le président du Conseil européen et la présidente de la Commission", at:2},
+      {i:"🇵🇹", t:"Président : António Costa (Portugal)", s:"mandat de 2 ans et demi, renouvelable une fois", at:3}]}
+   ],
+   lines:[
+    "Le Conseil européen n'était pas prévu au départ. À partir de 1974, les chefs d'État et de gouvernement se réunissent régulièrement. C'est le traité de Maastricht, en 1992, qui lui donne un statut officiel.",
+    "Sa fonction : donner les impulsions et définir les orientations politiques générales de l'Union.",
+    "Il réunit les chefs d'État et de gouvernement des États membres, le président du Conseil européen et la présidente de la Commission.",
+    "Son président actuel : António Costa, du Portugal. Mandat de deux ans et demi, renouvelable une fois."
+   ]},
+  /* ---------- CONSEIL DE L'UE ---------- */
+  {id:"e6-q1b", type:"vf", title:"Vrai ou faux ? 10 secondes chrono !",
+   items:[
+    {t:"Le Conseil européen a reçu un statut officiel avec le traité de Maastricht (1992).", a:true, ex:"Vrai : les chefs d'État se réunissaient depuis 1974, mais le statut officiel date de Maastricht."},
+    {t:"Le mandat du président du Conseil européen est de 5 ans.", a:false, ex:"Faux : 2 ans et demi, renouvelable une fois. Président actuel : António Costa."}]},
+  {id:"e6-05", type:"narr", title:"Le Conseil de l'Union européenne", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Ou « Conseil des ministres »", t:"🧑‍💼 Le Conseil de l'UE"},
+    {c:"board", x:20, y:21, w:78, items:[
+      {i:"✋", t:"Il crée la législation européenne avec le Parlement européen", s:"il décide en adoptant les propositions de la Commission", at:0},
+      {i:"🇪🇺", t:"Il représente l'intérêt des gouvernements des États", s:"les ministres concernés des 27, selon les sujets", at:1},
+      {i:"🧾", t:"Il adopte le droit dérivé", s:"règlements, directives, décisions", at:1},
+      {i:"📍", t:"Siège : Bruxelles", s:"présidence tournante de 6 mois : actuellement l'Irlande, puis la Lituanie", at:2}]}
+   ],
+   lines:[
+    "Le Conseil de l'Union européenne, ou Conseil des ministres. Il crée la législation européenne conjointement avec le Parlement européen : il décide en adoptant les propositions de la Commission.",
+    "Il représente l'intérêt des gouvernements : il réunit les ministres concernés des 27 pays, selon les sujets. Les ministres de l'agriculture pour l'agriculture, par exemple. Il adopte le droit dérivé : règlements, directives, décisions.",
+    "Son siège : Bruxelles. La présidence est exercée à tour de rôle par les États membres, pour six mois. D'après ton cours : actuellement l'Irlande, puis la Lituanie."
+   ]},
+  {id:"e6-06", type:"narr", title:"Comment vote le Conseil de l'UE ?", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"3 modalités de décision", t:"Comment vote le Conseil de l'UE ?"},
+    {c:"tbl", x:20, y:21, w:78, head:["Règle", "Comment ?"], rows:[
+      {c:["Majorité simple", "accord d'au moins 14 États membres"], at:0},
+      {c:["Majorité qualifiée (la plus courante)", "55 % des membres (au moins 15 sur 27) représentant au moins 65 % de la population de l'UE"], at:1},
+      {c:["Unanimité", "sujets sensibles : politique étrangère, sécurité commune"], at:2}]},
+    {c:"mnemo", x:20, y:76, w:78, at:3, t:"Majorité qualifiée = double clé 🔑🔑 : 55 % des États (15) ET 65 % de la population."}
+   ],
+   lines:[
+    "Le Conseil de l'UE a trois façons de décider. La majorité simple : l'accord d'au moins 14 États membres.",
+    "La majorité qualifiée, la plus courante : 55 % des membres du Conseil, soit au moins 15 sur 27, représentant au moins 65 % de la population de l'Union.",
+    "Et l'unanimité, pour les sujets sensibles : la politique étrangère, la sécurité commune.",
+    "La majorité qualifiée, c'est une double clé : 55 % des États, et 65 % de la population."
+   ]},
+  {id:"e6-q2", type:"qcm", title:"La double clé",
+   q:"Un texte est soutenu par 16 États sur 27, qui représentent 60 % de la population de l'UE. Est-il adopté à la majorité qualifiée ?",
+   opts:["Oui : 16 États, c'est plus que 15", "Non : il faut aussi au moins 65 % de la population", "Oui : 60 %, c'est la majorité", "Non : il faut l'unanimité"],
+   a:1,
+   ex:"Majorité qualifiée = **double clé** : 55 % des membres (au moins 15 sur 27) **ET** au moins 65 % de la population. 16 États, OK. 60 % de la population, raté."},
+  /* ---------- LES 3 CONSEILS ---------- */
+  {id:"e6-07", type:"narr", title:"Scène mnémo : les 3 conseils", bg:"europe",
+   vis:[
+    {c:"char", who:"ines", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"👑", h:"Conseil EUROPÉEN", p:"les chefs d'État et de gouvernement", x:"ils donnent le CAP : les grandes orientations", at:0},
+      {i:"🧑‍💼", h:"Conseil DE L'UE", p:"les ministres des 27", x:"ils VOTENT les textes, avec le Parlement", at:1},
+      {i:"🚫", h:"Conseil DE L'EUROPE", p:"46 États, la CEDH", x:"l'intrus : ce n'est PAS l'Union européenne", at:2}]},
+    {c:"mnemo", x:20, y:62, w:78, at:3, t:"« Les CHEFS sont EUROPÉENS, les MINISTRES sont DE L'UNION, et le Conseil DE L'EUROPE n'est pas de la maison. » 🏠"}
+   ],
+   lines:[
+    "@ines Retiens-les comme trois portes. Porte un : le Conseil européen. Les chefs d'État et de gouvernement. Ils donnent le cap, les grandes orientations.",
+    "@ines Porte deux : le Conseil de l'Union européenne. Les ministres des 27. Eux, ils votent les textes, avec le Parlement.",
+    "@ines Porte trois : le Conseil de l'Europe. 46 États, la Convention européenne des droits de l'homme. C'est l'intrus : ce n'est pas l'Union européenne.",
+    "@ines Ma phrase magique : les chefs sont européens, les ministres sont de l'Union, et le Conseil de l'Europe n'est pas de la maison."
+   ]},
+  {id:"e6-q3", type:"choice", title:"La bonne porte",
+   sit:"Inès glisse un indice à Léa : « Ce matin, les ministres de l'agriculture des 27 votent un texte proposé par la Commission. » Trois portes. Une seule est la bonne.",
+   q:"Quelle porte Léa ouvre-t-elle ?",
+   opts:[
+    {t:"🚪 Conseil européen", best:false,
+     out:"Raté : derrière cette porte, ce sont les chefs d'État et de gouvernement. Ils donnent les grandes orientations, ils ne votent pas les textes."},
+    {t:"🚪 Conseil de l'Union européenne", best:true,
+     out:"Bingo ! Les ministres concernés des 27, selon le sujet, qui votent la législation avec le Parlement européen. Léa entre, discrète, au fond de la salle."},
+    {t:"🚪 Conseil de l'Europe", best:false,
+     out:"Raté : le Conseil de l'Europe, c'est 46 États et la CEDH. Ce n'est même pas l'Union européenne !"}],
+   lesson:"Les **chefs** sont européens (Conseil européen : orientations). Les **ministres** sont de l'Union (Conseil de l'UE : votent les textes). Le **Conseil de l'Europe** n'est pas de la maison."},
+  {id:"e6-c1", type:"card", card:{t:"Les institutions et les 3 conseils",
+    def:"7 institutions : Parlement, Conseil européen, Conseil de l'UE, Commission, CJUE, BCE, Cour des comptes. 2 organes consultatifs : Comité économique et social, Comité des régions.",
+    ex:"**Conseil européen** : chefs d'État et de gouvernement, grandes orientations, président António Costa (2 ans et demi, renouvelable une fois). **Conseil de l'UE** : ministres des 27, vote les textes, Bruxelles.",
+    art:"Conseil de l'Europe = 46 États, la CEDH : ce n'est PAS l'UE. Mnémo : les chefs sont européens, les ministres sont de l'Union."},
+   lines:["Carte à retenir : les sept institutions, et les trois conseils."]},
+  {id:"e6-c2", type:"card", card:{t:"Le vote au Conseil de l'UE",
+    def:"**Majorité simple** : au moins 14 États. **Majorité qualifiée** (la plus courante) : 55 % des membres (au moins 15 sur 27) représentant au moins 65 % de la population. **Unanimité** : sujets sensibles.",
+    ex:"Unanimité : politique étrangère, sécurité commune.",
+    art:"Siège : Bruxelles · présidence tournante de 6 mois (d'après le cours : l'Irlande, puis la Lituanie)."},
+   lines:["Carte à retenir : la double clé de la majorité qualifiée."]},
+  /* ---------- PARLEMENT ---------- */
+  {id:"e6-08", type:"narr", title:"Le Parlement européen", bg:"hemicycle",
+   vis:[
+    {c:"char", who:"lea", x:2, mood:"surprised", from:"l"},
+    {c:"title", x:20, y:3, w:78, k:"Strasbourg", t:"🗳️ Le Parlement européen"},
+    {c:"board", x:22, y:20, w:76, items:[
+      {i:"🗳️", t:"Élus pour 5 ans au suffrage universel direct", s:"selon les règles électorales de chaque État · groupes politiques multinationaux", at:0},
+      {i:"🇲🇹", t:"Présidente : Roberta Metsola (Malte)", s:"mandat de 2 ans et demi", at:1},
+      {i:"✅", t:"Décisions : majorité absolue des suffrages exprimés", s:"avec un quorum d'un tiers des membres", at:2}]},
+    {c:"stamp", x:24, y:70, at:3, t:"720 députés", s:"depuis 2024"},
+    {c:"mnemo", x:52, y:70, w:46, at:3, t:"⚠️ Ancien chiffre 2019-2024 : 705 — vérifie celui que veut ta prof."}
+   ],
+   lines:[
+    "Mercredi, Strasbourg. Léa découvre l'hémicycle du Parlement européen. Ses membres sont élus pour cinq ans au suffrage universel direct, selon les règles électorales de chaque État. Ils se regroupent en groupes politiques multinationaux.",
+    "Sa présidente : Roberta Metsola, de Malte, pour un mandat de deux ans et demi.",
+    "Il décide à la majorité absolue des suffrages exprimés, avec un quorum d'un tiers des membres.",
+    "Combien de députés ? 720 depuis les élections de 2024. Attention : l'ancien chiffre, pour 2019-2024, était 705. Vérifie celui que veut ta prof."
+   ]},
+  {id:"e6-09", type:"narr", title:"Le Parlement contrôle la Commission", bg:"hemicycle",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Contrôle à 2 stades", t:"Le Parlement surveille la Commission"},
+    {c:"cols", x:20, y:24, w:78, items:[
+      {i:"1️⃣", h:"À sa formation", p:"le Conseil européen doit tenir compte du résultat des élections européennes dans ses nominations", at:0},
+      {i:"2️⃣", h:"Pendant son mandat", p:"la Commission est responsable devant le Parlement", x:"il peut voter une motion de censure pour la renverser", at:1}]}
+   ],
+   lines:[
+    "Le Parlement contrôle la Commission, à deux stades. Un : à sa formation. Le Conseil européen doit tenir compte du résultat des élections européennes dans ses nominations.",
+    "Deux : la Commission est responsable devant le Parlement, qui peut voter une motion de censure pour la renverser.",
+    "Et son siège, retiens-le bien : Strasbourg."
+   ]},
+  {id:"e6-q4", type:"judge", title:"La Commission dans le viseur", case:"Le Parlement contre la Commission",
+   facts:["Les députés européens sont très mécontents de la Commission.",
+          "Un député propose : « Renversons-la ! »",
+          "Un autre répond : « Impossible, seuls les chefs d'État peuvent le faire. »"],
+   q:"Que peut faire le Parlement européen ?",
+   verdicts:[
+    {t:"Rien : la Commission ne répond qu'aux chefs d'État.", ok:false},
+    {t:"Voter une motion de censure pour la renverser.", ok:true},
+    {t:"Saisir la Cour européenne des droits de l'homme.", ok:false}],
+   sol:"La Commission est **responsable devant le Parlement européen**, qui peut voter une **motion de censure** pour la renverser. C'est le 2e stade du contrôle (le 1er : à sa formation)."},
+  {id:"e6-q5", type:"vf", title:"Vrai ou faux ? 10 secondes chrono !",
+   items:[
+    {t:"Les députés européens sont élus pour 5 ans au suffrage universel direct.", a:true, ex:"Vrai : selon les règles électorales de chaque État."},
+    {t:"Le Parlement européen siège à Bruxelles.", a:false, ex:"Faux : son siège est à Strasbourg. Bruxelles, c'est le Conseil de l'UE et la Commission."},
+    {t:"Depuis les élections de 2024, le Parlement compte 720 députés.", a:true, ex:"Vrai. L'ancien chiffre (2019-2024) était 705 : vérifie celui que veut ta prof."},
+    {t:"Le Parlement décide à l'unanimité de ses membres.", a:false, ex:"Faux : à la majorité absolue des suffrages exprimés, avec un quorum d'un tiers des membres."}]},
+  {id:"e6-c3", type:"card", card:{t:"Le Parlement européen",
+    def:"Députés élus pour **5 ans** au **suffrage universel direct**, en groupes politiques multinationaux. Décide à la majorité absolue des suffrages exprimés (quorum : un tiers). Siège : **Strasbourg**.",
+    ex:"Présidente : Roberta Metsola (Malte), 2 ans et demi · contrôle la Commission : à sa formation, puis motion de censure.",
+    art:"720 députés depuis 2024 (ancien chiffre 2019-2024 : 705 — vérifie celui que veut ta prof)."},
+   lines:["Carte à retenir : le Parlement européen, à Strasbourg."]},
+  /* ---------- MINI-BOSS ---------- */
+  {id:"e6-boss", type:"boss", title:"Mini-boss : le Brouillard de Bruxelles",
+   qs:[
+    {id:"e6-b1", type:"qcm", q:"Qui donne les impulsions et définit les orientations politiques générales de l'UE ?",
+     opts:["Le Conseil de l'UE", "Le Conseil européen", "Le Conseil de l'Europe", "La Cour des comptes"], a:1,
+     ex:"Le **Conseil européen** : les chefs d'État et de gouvernement donnent le cap."},
+    {id:"e6-b2", type:"vf", items:[{t:"Le Conseil de l'UE vote à l'unanimité sur la politique étrangère.", a:true,
+     ex:"Vrai : l'unanimité est réservée aux sujets sensibles, comme la politique étrangère et la sécurité commune."}]},
+    {id:"e6-b3", type:"error", intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"Le Comité des régions représente les collectivités régionales et locales."},
+      {t:"La présidence du Conseil de l'UE tourne entre les États tous les 6 mois."},
+      {t:"Le président du Conseil européen a un mandat de 5 ans.", bad:true, fix:"Faux : 2 ans et demi, renouvelable une fois (António Costa)."},
+      {t:"C'est le traité de Maastricht qui a donné un statut officiel au Conseil européen."}],
+     ex:"Conseil européen : président pour 2 ans et demi, renouvelable une fois."},
+    {id:"e6-b4", type:"qcm", q:"Combien d'États faut-il au minimum pour une majorité qualifiée au Conseil de l'UE ?",
+     opts:["14", "15 (55 %), représentant au moins 65 % de la population", "27", "9"], a:1,
+     ex:"Majorité qualifiée : **55 % des membres, au moins 15 sur 27**, représentant au moins 65 % de la population."},
+    {id:"e6-b5", type:"vf", items:[{t:"L'UE a un président unique qui dirige tout.", a:false,
+     ex:"Faux : l'UE n'a ni président unique, ni gouvernement. Elle fonctionne avec 7 institutions."}]}
+   ]},
+  /* ---------- CLIFFHANGER ---------- */
+  {id:"e6-10", type:"narr", kind:"cliff", title:"Cliffhanger : la mission de Léa", bg:"europe",
+   vis:[
+    {c:"char", who:"ines", x:6, mood:"happy"},
+    {c:"char", who:"lea", x:22, mood:"surprised"},
+    {c:"icon", x:42, y:22, e:"📁", size:10, anim:"spin"},
+    {c:"bubble", x:4, y:6, w:52, at:0, until:0, t:"Demain, tu suis un texte de A à Z. Exemple imaginaire : un règlement sur les emballages réutilisables."},
+    {c:"bubble", x:16, y:8, w:46, at:1, until:1, cls:"shout", t:"Les emballages ? Karim va devenir fou !"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"À suivre — Épisode 7", t:"Le voyage d'une loi européenne"}
+   ],
+   lines:[
+    "@ines Demain, vraie mission : tu suis un texte de A à Z. On prend un exemple imaginaire, pour l'exercice : un règlement sur les emballages réutilisables.",
+    "@lea Des emballages ? Ça va toucher le Croc'Truck… Karim va devenir fou !",
+    "@ines Première question : qui a le droit d'écrire ce texte ? Indice : une seule institution peut proposer une loi européenne.",
+    "Qui propose ? Qui vote ? Qui contrôle ? Qui juge ? Épisode 7 : le voyage d'une loi européenne."
+   ]}
+  ]
+},
+{
+  id:"e7", season:2, num:7, title:"Le voyage d'une loi européenne", chapter:"Chapitre 9 · Les institutions européennes (2/2)",
+  badge:{id:"b-e7", e:"🚀", name:"Guide des lois européennes"},
+  boss:"Le Labyrinthe Législatif",
+  scenes:[
+  /* ---------- ACCROCHE ---------- */
+  {id:"e7-01", type:"narr", kind:"hook", title:"Accroche : le dossier mystère", bg:"europe",
+   vis:[
+    {c:"char", who:"ines", x:4, mood:"happy"},
+    {c:"char", who:"lea", x:20, mood:"happy"},
+    {c:"icon", x:38, y:24, e:"📁", size:9, anim:"spin"},
+    {c:"bubble", x:4, y:6, w:50, at:0, until:0, t:"Exemple imaginaire : un règlement sur les emballages réutilisables."},
+    {c:"bubble", x:44, y:8, w:40, at:1, until:1, r:true, cls:"shout", t:"📱 Karim : « Ils vont interdire nos boîtes ?! »"},
+    {c:"title", x:4, y:4, w:92, at:2, k:"Ta mission", t:"À chaque étape, choisis la bonne institution"}
+   ],
+   lines:[
+    "Jeudi, Bruxelles. Inès pose un dossier devant Léa. Un exemple imaginaire, pour l'exercice : un règlement européen sur les emballages réutilisables.",
+    "Le téléphone de Léa vibre. Karim : « Ils vont interdire nos boîtes à wraps ?! Fais quelque chose ! »",
+    "Ta mission : suivre ce texte de A à Z. À chaque étape, c'est toi qui choisis la bonne institution. Un mauvais choix ? Le texte se perd dans le labyrinthe."
+   ]},
+  /* ---------- ÉTAPE 1 : PROPOSER ---------- */
+  {id:"e7-02", type:"narr", title:"La Commission européenne", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"L'administration centrale de l'UE", t:"🏢 La Commission européenne"},
+    {c:"board", x:20, y:21, w:78, items:[
+      {i:"👥", t:"Un membre par État membre", s:"désignés par le Conseil européen et le Parlement européen, pour 5 ans", at:0},
+      {i:"✍️", t:"Le monopole de l'initiative législative", s:"il n'y a qu'elle qui peut proposer des textes au vote", at:1},
+      {i:"📍", t:"Siège : Bruxelles", at:2}]},
+    {c:"mnemo", x:20, y:72, w:78, at:2, t:"La Commission COMMENCE tout : elle seule propose. ✍️"}
+   ],
+   lines:[
+    "Première institution du voyage : la Commission européenne. Un membre par État membre, désignés par le Conseil européen et le Parlement européen, pour cinq ans.",
+    "C'est l'administration centrale de l'Union. Et elle a le monopole de l'initiative législative : il n'y a qu'elle qui peut proposer des textes au vote.",
+    "Son siège : Bruxelles. Mnémo : la Commission commence tout."
+   ]},
+  {id:"e7-q1", type:"choice", title:"Étape 1 : qui propose ?",
+   sit:"Les chefs d'État, réunis au Conseil européen, ont fixé une orientation générale : réduire les déchets. Maintenant, il faut rédiger un texte précis et le proposer au vote.",
+   q:"Quelle institution rédige et propose le texte ?",
+   opts:[
+    {t:"Le Parlement européen : ce sont les élus.", best:false,
+     out:"Le texte reste bloqué : le Parlement vote les textes, mais il ne peut pas les proposer. Le monopole de l'initiative appartient à la Commission."},
+    {t:"La Commission européenne.", best:true,
+     out:"Bien joué ! La Commission a le monopole de l'initiative législative. Elle rédige la proposition de règlement. Étape 1 validée."},
+    {t:"Le Conseil européen, puisqu'il a donné l'orientation.", best:false,
+     out:"Raté : le Conseil européen donne les impulsions et les orientations générales. Il ne propose pas les textes au vote."}],
+   lesson:"**Monopole de l'initiative législative** : seule la Commission peut proposer des textes au vote. Le Conseil européen donne les orientations."},
+  {id:"e7-03", type:"narr", title:"Les autres missions de la Commission", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"cols", x:20, y:4, w:78, items:[
+      {i:"👁️", h:"Veiller à l'application", p:"des traités et de la législation européenne", at:0},
+      {i:"💶", h:"Exécuter le budget", p:"le budget annuel de l'UE", at:0},
+      {i:"🌐", h:"Représenter l'UE", p:"sur la scène internationale", x:"négocier des accords commerciaux", at:0}]},
+    {c:"board", x:20, y:46, w:78, h:"Qui préside la Commission ?", at:1, items:[
+      {i:"1️⃣", t:"Le Conseil européen, à la majorité qualifiée, propose un candidat", s:"qui doit refléter le résultat des élections européennes", at:1},
+      {i:"2️⃣", t:"Le Parlement élit le président, à la majorité de ses membres", s:"présidente actuelle : Ursula von der Leyen", at:2}]}
+   ],
+   lines:[
+    "La Commission a d'autres tâches : veiller à l'application des traités et de la législation européenne, exécuter le budget annuel de l'Union, et représenter l'Union sur la scène internationale, par exemple pour négocier des accords commerciaux.",
+    "Qui la préside ? Le Conseil européen, statuant à la majorité qualifiée, propose un candidat au Parlement. Ce choix doit refléter le résultat des élections européennes.",
+    "Puis le Parlement élit le président, à la majorité de ses membres. Présidente actuelle : Ursula von der Leyen."
+   ]},
+  {id:"e7-q2", type:"order", title:"Comment naît une présidence",
+   q:"Remets dans l'ordre les étapes pour désigner la présidence de la Commission.",
+   items:[
+    {t:"Les élections européennes ont lieu"},
+    {t:"Le Conseil européen, à la majorité qualifiée, propose un candidat", s:"qui reflète le résultat des élections"},
+    {t:"Le Parlement européen élit le président", s:"à la majorité de ses membres"}],
+   ex:"Élections → proposition du Conseil européen (majorité qualifiée, en tenant compte des élections) → élection par le Parlement (majorité de ses membres)."},
+  {id:"e7-c1", type:"card", card:{t:"La Commission européenne",
+    def:"Un membre par État, désignés par le Conseil européen et le Parlement, pour **5 ans**. L'administration centrale de l'UE, avec le **monopole de l'initiative législative**. Siège : **Bruxelles**.",
+    ex:"Veille à l'application des traités · exécute le budget annuel · représente l'UE (accords commerciaux) · présidente : Ursula von der Leyen.",
+    art:"Présidence : proposée par le Conseil européen (majorité qualifiée, en tenant compte des élections), élue par le Parlement (majorité de ses membres)."},
+   lines:["Carte à retenir : la Commission, et son monopole de l'initiative."]},
+  /* ---------- ÉTAPE 2 : VOTER ---------- */
+  {id:"e7-04", type:"narr", title:"Le vote : deux institutions ensemble", bg:"hemicycle",
+   vis:[
+    {c:"char", who:"lea", x:2, mood:"happy"},
+    {c:"title", x:20, y:3, w:78, k:"La législation, à deux", t:"Parlement européen + Conseil de l'UE"},
+    {c:"cols", x:20, y:24, w:78, items:[
+      {i:"🗳️", h:"Parlement européen", p:"majorité absolue des suffrages exprimés", x:"quorum : un tiers des membres · Strasbourg", at:1},
+      {i:"🧑‍💼", h:"Conseil de l'UE", p:"en général à la majorité qualifiée", x:"55 % des États, 65 % de la population · Bruxelles", at:2}]},
+    {c:"mnemo", x:20, y:72, w:78, at:3, t:"La Commission PROPOSE ✍️, le Parlement et le Conseil de l'UE DISPOSENT ✋✋."}
+   ],
+   lines:[
+    "Étape 2 : le vote. Le texte de la Commission part à Strasbourg et à Bruxelles. Car la législation européenne est créée conjointement par deux institutions.",
+    "Le Parlement européen, qui décide à la majorité absolue des suffrages exprimés, avec un quorum d'un tiers des membres.",
+    "Et le Conseil de l'Union européenne, qui décide en adoptant les propositions de la Commission, le plus souvent à la majorité qualifiée.",
+    "La Commission propose. Le Parlement et le Conseil de l'UE disposent."
+   ]},
+  {id:"e7-q3", type:"qcm", title:"Étape 2 : qui vote ?",
+   q:"La proposition de règlement « emballages » est prête. Qui doit l'adopter ?",
+   opts:["La Commission seule, puisqu'elle l'a écrite", "Le Parlement européen et le Conseil de l'UE, ensemble", "Le Conseil européen, à l'unanimité", "La Cour de justice de l'UE"],
+   a:1,
+   ex:"Le **Conseil de l'UE** crée la législation **conjointement avec le Parlement européen**. La Commission propose, mais ne vote pas."},
+  {id:"e7-05", type:"narr", title:"Le texte est adopté", bg:"europe",
+   vis:[
+    {c:"char", who:"ines", x:4, mood:"happy"},
+    {c:"char", who:"lea", x:20, mood:"happy"},
+    {c:"stamp", x:44, y:14, t:"Adopté !", s:"droit dérivé"},
+    {c:"board", x:62, y:6, w:36, h:"Et après ?", at:1, items:[
+      {i:"📚", t:"C'est du droit dérivé", s:"règlements, directives, décisions", at:1},
+      {i:"👁️", t:"La Commission veille à son application", at:2}]}
+   ],
+   lines:[
+    "@ines Adopté ! Ton règlement fait maintenant partie du droit dérivé : les normes adoptées par les institutions, comme les règlements, les directives et les décisions.",
+    "@lea Et une fois adopté, qui vérifie que les États l'appliquent vraiment ?",
+    "@ines La Commission : elle veille à l'application des traités et de la législation européenne. Elle commence tout, et elle surveille tout."
+   ]},
+  /* ---------- ÉTAPE 3 : JUGER ---------- */
+  {id:"e7-06", type:"narr", title:"La Cour de justice de l'UE", bg:"tribunal",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"title", x:20, y:3, w:78, k:"Luxembourg · juges nommés pour 6 ans renouvelables", t:"⚖️ La Cour de justice de l'UE"},
+    {c:"cols", x:20, y:24, w:78, items:[
+      {i:"💬", h:"① Consultatives", p:"elle donne des avis", at:0},
+      {i:"🥊", h:"② Contentieux classique", p:"saisie directement par les parties au litige", x:"elle tranche elle-même", at:1},
+      {i:"🔎", h:"③ Contentieux préjudiciel", p:"saisie par les juridictions nationales", x:"avis sur la manière d'interpréter le droit communautaire", at:2}]},
+    {c:"mnemo", x:20, y:76, w:78, at:3, t:"CJUE = Luxembourg 🇱🇺 · CEDH = Strasbourg (Conseil de l'Europe). Ne mélange pas les cours !"}
+   ],
+   lines:[
+    "Dernière institution du voyage : la Cour de justice de l'Union européenne, la CJUE. Siège : Luxembourg. Ses juges sont nommés pour six ans renouvelables.",
+    "Trois types d'attributions. Un : consultatives. Deux : le contentieux classique. La Cour est saisie directement par les parties au litige, et le tranche elle-même.",
+    "Trois : le contentieux préjudiciel. La Cour est saisie par les juridictions nationales, pour donner un avis sur la manière dont le droit communautaire doit être interprété.",
+    "Piège : la CJUE, c'est Luxembourg. La Cour européenne des droits de l'homme, c'est Strasbourg, et c'est le Conseil de l'Europe."
+   ]},
+  {id:"e7-q4", type:"judge", title:"Étape 3 : le juge français hésite", case:"Le Croc'Truck devant le tribunal",
+   facts:["Un an plus tard, le Croc'Truck a un litige en France à propos du règlement « emballages ».",
+          "Le juge français ne sait pas comment interpréter une phrase du règlement.",
+          "Karim : « Il n'a qu'à demander à quelqu'un ! »"],
+   q:"Vers qui le juge français peut-il se tourner ?",
+   verdicts:[
+    {t:"La Cour européenne des droits de l'homme, à Strasbourg.", ok:false},
+    {t:"La CJUE, à Luxembourg : c'est le contentieux préjudiciel.", ok:true},
+    {t:"La Commission européenne : elle a écrit le texte.", ok:false}],
+   sol:"Une juridiction nationale peut saisir la **CJUE** pour qu'elle donne un avis sur l'interprétation du droit de l'Union : c'est le **contentieux préjudiciel**. La Cour européenne des droits de l'homme dépend du Conseil de l'Europe, ce n'est pas l'UE."},
+  {id:"e7-c2", type:"card", card:{t:"La Cour de justice de l'UE",
+    def:"Siège : **Luxembourg**. Juges nommés pour **6 ans renouvelables**. 3 attributions : consultatives, contentieux classique, contentieux préjudiciel.",
+    ex:"Contentieux préjudiciel : un juge national demande à la CJUE comment interpréter le droit de l'Union.",
+    art:"Ne pas confondre : CJUE (UE, Luxembourg) ≠ Cour européenne des droits de l'homme (Conseil de l'Europe, Strasbourg)."},
+   lines:["Carte à retenir : la CJUE, à Luxembourg, et le préjudiciel."]},
+  /* ---------- RÉCAP ---------- */
+  {id:"e7-07", type:"narr", title:"Le tableau des institutions", bg:"europe",
+   vis:[
+    {c:"char", who:"plume", x:1},
+    {c:"tbl", x:18, y:4, w:80, head:["Institution", "Qui ?", "Rôle", "Siège"], rows:[
+      {c:["Conseil européen", "chefs d'État et de gouvernement", "grandes orientations politiques", "—"], at:0},
+      {c:["Conseil de l'UE", "ministres des 27", "vote les textes avec le Parlement", "Bruxelles"], at:1},
+      {c:["Parlement européen", "députés élus pour 5 ans", "vote les textes, contrôle la Commission", "Strasbourg"], at:2},
+      {c:["Commission", "1 membre par État, 5 ans", "propose les textes, exécute le budget", "Bruxelles"], at:3},
+      {c:["CJUE", "juges, 6 ans renouvelables", "juge et interprète le droit de l'UE", "Luxembourg"], at:4}]}
+   ],
+   lines:[
+    "Le voyage est fini. Récapitulons. Le Conseil européen : les chefs d'État et de gouvernement, pour les grandes orientations politiques.",
+    "Le Conseil de l'UE : les ministres des 27. Il vote les textes avec le Parlement, à Bruxelles.",
+    "Le Parlement européen : des députés élus pour cinq ans. Il vote les textes et contrôle la Commission, à Strasbourg.",
+    "La Commission : un membre par État, pour cinq ans. Elle propose les textes et exécute le budget, à Bruxelles.",
+    "La CJUE : des juges nommés pour six ans renouvelables. Elle juge et interprète le droit de l'Union, à Luxembourg. À toi de reconstruire ce tableau !"
+   ]},
+  {id:"e7-q5", type:"dnd", title:"Reconstruis le tableau",
+   q:"Glisse chaque étiquette (qui, rôle, siège) dans la bonne institution.",
+   bins:[{id:"ce", l:"👑 Conseil européen"}, {id:"cue", l:"🧑‍💼 Conseil de l'UE"}, {id:"pe", l:"🗳️ Parlement européen"}, {id:"com", l:"🏢 Commission"}, {id:"cj", l:"⚖️ CJUE"}],
+   items:[
+    {t:"Chefs d'État et de gouvernement", b:"ce", w:"Qui"},
+    {t:"Grandes orientations politiques", b:"ce", w:"Rôle"},
+    {t:"Ministres des 27", b:"cue", w:"Qui"},
+    {t:"Vote les textes avec le Parlement", b:"cue", w:"Rôle"},
+    {t:"Députés élus pour 5 ans", b:"pe", w:"Qui"},
+    {t:"Contrôle la Commission", b:"pe", w:"Rôle"},
+    {t:"Strasbourg", b:"pe", w:"Siège"},
+    {t:"1 membre par État, 5 ans", b:"com", w:"Qui"},
+    {t:"Propose les textes, exécute le budget", b:"com", w:"Rôle"},
+    {t:"Juges, 6 ans renouvelables", b:"cj", w:"Qui"},
+    {t:"Juge et interprète le droit de l'UE", b:"cj", w:"Rôle"},
+    {t:"Luxembourg", b:"cj", w:"Siège"}],
+   ex:"Conseil européen : chefs, orientations. Conseil de l'UE : ministres, vote (Bruxelles). Parlement : députés 5 ans, vote et contrôle (Strasbourg). Commission : 1 par État, propose (Bruxelles). CJUE : juges 6 ans, interprète (Luxembourg)."},
+  {id:"e7-c3", type:"card", card:{t:"Le voyage d'une loi européenne",
+    def:"**Conseil européen** : orientations → **Commission** : propose (monopole de l'initiative) → **Parlement européen + Conseil de l'UE** : adoptent → **Commission** : veille à l'application → **CJUE** : juge et interprète.",
+    ex:"Mnémo : la Commission propose, le Parlement et le Conseil de l'UE disposent.",
+    art:"Sièges : Conseil de l'UE et Commission à Bruxelles · Parlement à Strasbourg · CJUE à Luxembourg."},
+   lines:["Carte à retenir : le voyage complet d'une loi européenne."]},
+  {id:"e7-q6", type:"error", title:"Le résumé de Karim",
+   intro:"Léa raconte son stage à Karim, qui résume. Une phrase est fausse : touche-la !",
+   segs:[
+    {t:"Les chefs d'État ont donné l'orientation au Conseil européen."},
+    {t:"Puis le Parlement européen a écrit et proposé le règlement.", bad:true,
+     fix:"Faux : c'est la Commission européenne qui a proposé le texte. Elle a le monopole de l'initiative législative."},
+    {t:"Le Parlement européen et le Conseil de l'UE l'ont adopté ensemble."},
+    {t:"En cas de doute sur son sens, un juge français peut interroger la CJUE."}],
+   ex:"La Commission propose, le Parlement et le Conseil de l'UE disposent, la CJUE interprète."},
+  /* ---------- MINI-BOSS ---------- */
+  {id:"e7-boss", type:"boss", title:"Mini-boss : le Labyrinthe Législatif",
+   qs:[
+    {id:"e7-b1", type:"qcm", q:"Où siège la Cour de justice de l'Union européenne ?",
+     opts:["Strasbourg", "Bruxelles", "Luxembourg", "Paris"], a:2,
+     ex:"La CJUE siège à **Luxembourg**. Strasbourg, c'est le Parlement européen (et la Cour européenne des droits de l'homme)."},
+    {id:"e7-b2", type:"vf", items:[{t:"La Commission exécute le budget annuel de l'UE.", a:true,
+     ex:"Vrai : avec la proposition des textes, c'est l'une de ses grandes missions."}]},
+    {id:"e7-b3", type:"error", intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"La Commission compte un membre par État membre."},
+      {t:"Les juges de la CJUE sont nommés pour 6 ans renouvelables."},
+      {t:"Dans le contentieux préjudiciel, la CJUE est saisie directement par les parties.", bad:true, fix:"Faux : dans le contentieux préjudiciel, elle est saisie par les juridictions nationales. Saisie directe par les parties : c'est le contentieux classique."},
+      {t:"Le Parlement élit le président de la Commission."}],
+     ex:"Classique : les parties saisissent la Cour. Préjudiciel : un juge national lui demande comment interpréter le droit de l'UE."},
+    {id:"e7-b4", type:"qcm", q:"Qui propose le candidat à la présidence de la Commission ?",
+     opts:["Le Parlement européen", "Le Conseil européen, à la majorité qualifiée", "La CJUE", "Les citoyens directement"], a:1,
+     ex:"Le **Conseil européen**, à la majorité qualifiée, propose un candidat (qui reflète les élections). Puis le Parlement l'élit."},
+    {id:"e7-b5", type:"vf", items:[{t:"Le Parlement européen peut proposer seul un texte au vote.", a:false,
+     ex:"Faux : seule la Commission a le monopole de l'initiative législative."}]}
+   ]},
+  /* ---------- CLIFFHANGER ---------- */
+  {id:"e7-08", type:"narr", kind:"cliff", title:"Cliffhanger : la convocation", bg:"nuit",
+   vis:[
+    {c:"truck", x:2, w:36},
+    {c:"char", who:"lea", x:38, mood:"happy"},
+    {c:"char", who:"karim", x:52, mood:"surprised"},
+    {c:"icon", x:72, y:18, e:"📜", size:11, anim:"spin"},
+    {c:"bubble", x:48, y:6, w:48, at:1, until:1, r:true, t:"« Convocation : le Grand Procès. Toutes vos connaissances seront jugées. »"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"Épisode final", t:"Le Grand Procès"}
+   ],
+   lines:[
+    "Retour place du marché. Léa raconte tout à Karim, qui a enfin compris pourquoi il n'y a pas de président de l'Europe.",
+    "Le lendemain, une enveloppe officielle les attend : « Convocation. Le Grand Procès. Toutes vos connaissances seront jugées. »",
+    "@karim Toutes ? Même la pyramide ? Même le dol ? Même les trois conseils ?",
+    "Même tout. Deux saisons, une seule audience. Épisode final : le Grand Procès."
+   ]}
+  ]
+},
+{
+  id:"fin", season:3, num:8, title:"Le Grand Procès", chapter:"Boss final · les deux saisons",
+  badge:{id:"b-fin", e:"⚖️", name:"Grand·e juriste"},
+  boss:"La Cour du Grand Procès",
+  scenes:[
+  {id:"fin-01", type:"narr", kind:"hook", title:"L'audience est ouverte", bg:"tribunal",
+   vis:[
+    {c:"char", who:"juge", x:42, mood:"neutral"},
+    {c:"char", who:"lea", x:6, mood:"worried", at:1, from:"l"},
+    {c:"char", who:"karim", x:20, mood:"worried", at:1, from:"l"},
+    {c:"char", who:"plume", x:80, mood:"happy", at:2, from:"r", small:true},
+    {c:"bubble", x:30, y:6, w:44, at:0, until:0, cls:"shout", t:"Silence ! Le Grand Procès est ouvert."},
+    {c:"bubble", x:50, y:8, w:42, at:2, until:2, r:true, t:"C'est toi qui réponds à leur place !"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"Boss final", t:"20 questions · 2 saisons · 1 verdict"}
+   ],
+   lines:[
+    "@juge Silence ! Le Grand Procès est ouvert. Léa, Karim : la cour va examiner tout ce que vous avez appris.",
+    "Léa et Karim s'avancent. La salle est pleine : Noé, Inès, le boulanger… et même le vendeur du camion, au fond.",
+    "Mais surprise : c'est toi qui vas répondre à leur place. Vingt questions sur les deux saisons. Une erreur ne te coûte rien : à la fin, tu sauras exactement quelles scènes revoir.",
+    "@juge Que l'audience commence !"
+   ]},
+  {id:"fin-boss", type:"boss", final:true, title:"Le Grand Procès",
+   qs:[
+    {id:"f-01", type:"qcm", from:"Épisode 1", notion:"Les caractères de la règle de droit (G·I·O·C)", see:"e1-06",
+     q:"Qu'est-ce qui distingue une règle de droit d'un simple avis ?",
+     opts:["Elle est générale, impersonnelle, obligatoire et coercitive", "Elle plaît à la majorité", "Elle est écrite sur un panneau", "Elle vise une personne précise"], a:0,
+     ex:"La règle de droit est **générale et impersonnelle**, **obligatoire et coercitive** : l'État peut sanctionner. G·I·O·C."},
+    {id:"f-02", type:"vf", from:"Épisode 1", notion:"Règle impérative et règle supplétive", see:"e1-07",
+     items:[{t:"On peut déroger à une règle supplétive.", a:true, ex:"Vrai : elle ne s'applique que si les personnes n'ont rien prévu d'autre. La roue de secours !"}]},
+    {id:"f-03", type:"judge", from:"Épisode 1", notion:"La non-rétroactivité de la loi (art. 2 C. civ.)", see:"e1-03",
+     case:"Les tarifs de Karim",
+     facts:["En janvier, Karim vend des wraps à un certain prix, sans aucune règle contraire.", "En avril, une loi nouvelle encadre ce type de vente.", "En mai, on veut le sanctionner pour ses ventes de janvier."],
+     q:"Ton verdict ?",
+     verdicts:[{t:"Sanction pour janvier : la loi s'applique à tout.", ok:false}, {t:"Pas de sanction pour janvier : une loi nouvelle ne vaut que pour l'avenir.", ok:true}, {t:"Sanction réduite de moitié.", ok:false}],
+     sol:"**Non-rétroactivité** (art. 2 C. civ.) : une loi nouvelle ne s'applique que pour l'avenir."},
+    {id:"f-04", type:"qcm", from:"Épisode 2", notion:"La hiérarchie des normes", see:"e2-02",
+     q:"Un décret contredit une loi. Que dit la hiérarchie des normes ?",
+     opts:["Le décret l'emporte : il est plus récent", "Le décret doit respecter la loi, qui est au-dessus de lui", "Ils ont la même valeur", "La loi doit respecter le décret"], a:1,
+     ex:"Chaque norme doit respecter celles qui sont **au-dessus** d'elle. Le règlement (décrets, arrêtés) est sous la loi."},
+    {id:"f-05", type:"vf", from:"Épisode 2", notion:"Conseil de l'Europe ≠ Union européenne", see:"e2-07",
+     items:[{t:"La CEDH a été adoptée dans le cadre de l'Union européenne.", a:false, ex:"Faux : dans le cadre du Conseil de l'Europe (46 États). L'UE, c'est 27 États."}]},
+    {id:"f-06", type:"order", from:"Épisode 2", notion:"L'appel et la cassation", see:"e2-15",
+     q:"Remets dans l'ordre le parcours d'une affaire jusqu'au sommet.",
+     items:[{t:"Tribunal du 1er degré"}, {t:"Cour d'appel", s:"rejuge les faits et le droit"}, {t:"Cour de cassation", s:"juge du droit"}],
+     ex:"1er degré → cour d'appel (faits et droit) → Cour de cassation (droit seulement)."},
+    {id:"f-07", type:"qcm", from:"Épisode 2", notion:"Les juridictions spécialisées", see:"e2-13",
+     q:"Le cuisinier du Croc'Truck conteste son contrat de travail. Quel tribunal ?",
+     opts:["Le tribunal de commerce", "Le conseil de prud'hommes", "Le tribunal de police", "La cour d'assises"], a:1,
+     ex:"Litiges entre salariés et employeurs sur le contrat de travail : **conseil de prud'hommes**."},
+    {id:"f-08", type:"vf", from:"Épisode 3", notion:"Les actes d'un mineur", see:"e3-05",
+     items:[{t:"Pour vendre un bien d'un mineur, l'accord d'un seul parent suffit.", a:false, ex:"Faux : c'est un acte de disposition, il faut l'accord des deux parents."}]},
+    {id:"f-09", type:"choice", from:"Épisode 3", notion:"La preuve des actes juridiques (écrit au-delà de 1 500 €)", see:"e3-13",
+     sit:"Karim prête 3 000 € à un ami. Pas de papier, juste une poignée de main. L'ami nie tout.",
+     q:"Que devait faire Karim ?",
+     opts:[
+      {t:"Rien : un prêt se prouve par tous moyens.", best:false, out:"Raté : « par tous moyens », c'est pour un fait juridique. Un prêt est un acte juridique."},
+      {t:"Faire un écrit : obligatoire pour prouver un acte juridique au-delà de 1 500 €.", best:true, out:"Exact ! Au-delà de 1 500 €, un acte juridique se prouve par écrit."},
+      {t:"Compter sur le juge : c'est à l'ami de prouver qu'il ne doit rien.", best:false, out:"Non : la charge de la preuve revient au demandeur, Karim."}],
+     lesson:"**Acte juridique** : par écrit au-delà de 1 500 €. **Fait juridique** : par tous moyens. La preuve incombe au demandeur."},
+    {id:"f-10", type:"qcm", from:"Épisode 3", notion:"Meubles et immeubles", see:"e3-09",
+     q:"Une statue scellée dans un mur, qu'on ne peut pas détacher sans l'abîmer, c'est…",
+     opts:["Un meuble meublant", "Un immeuble par destination", "Un bien incorporel", "Un meuble par détermination de la loi"], a:1,
+     ex:"Fixée à perpétuelle demeure : **immeuble par destination**."},
+    {id:"f-11", type:"judge", from:"Épisode 4", notion:"La violence, vice du consentement", see:"e4-06",
+     case:"Le fournisseur sous pression",
+     facts:["Une grande chaîne est le seul client d'un petit fournisseur.", "Elle menace de rompre toutes ses commandes s'il ne signe pas un contrat très défavorable.", "Le fournisseur signe, par peur."],
+     q:"Ton verdict ?",
+     verdicts:[{t:"Contrat valable : il a signé librement.", ok:false}, {t:"Violence économique : nullité possible si elle est déterminante et illégitime.", ok:true}, {t:"Erreur sur la valeur : pas de nullité.", ok:false}],
+     sol:"C'est l'exemple de la **violence économique**. Pour entraîner la nullité, la violence doit être **déterminante et illégitime**. Dommages et intérêts possibles."},
+    {id:"f-12", type:"vf", from:"Épisode 4", notion:"La nullité (relative et absolue)", see:"e4-08",
+     items:[{t:"Le délai pour agir en nullité est de 5 ans, relative ou absolue.", a:true, ex:"Vrai : 5 ans dans les deux cas."}]},
+    {id:"f-13", type:"error", from:"Épisode 4", notion:"La force obligatoire et l'effet relatif", see:"e4-12",
+     intro:"Une de ces phrases est fausse. Laquelle ?",
+     segs:[
+      {t:"Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits."},
+      {t:"Un contrat peut créer des obligations pour des personnes qui ne l'ont pas signé.", bad:true, fix:"Faux : effet relatif (art. 1199 C. civ.) : le contrat ne crée d'obligations qu'entre les parties. Il est seulement opposable aux tiers."},
+      {t:"La bonne foi est d'ordre public."},
+      {t:"Une partie ne peut pas modifier seule le contrat."}],
+     ex:"Effet relatif (art. 1199) mais opposabilité aux tiers (art. 1200)."},
+    {id:"f-14", type:"qcm", from:"Épisode 5", notion:"La force majeure (art. 1218)", see:"e5-06",
+     q:"Quel événement peut être un cas de force majeure pour un livreur ?",
+     opts:["Il a oublié de mettre son réveil", "Une inondation exceptionnelle bloque toutes les routes", "Son camion n'a plus d'essence", "Il préférait livrer un autre client"], a:1,
+     ex:"Force majeure : **extérieure, imprévisible, irrésistible**. C'est l'exemple du cours."},
+    {id:"f-15", type:"vf", from:"Épisode 5", notion:"Obligation de moyens, obligation de résultat", see:"e5-03",
+     items:[{t:"Le médecin a une obligation de résultat : il doit guérir.", a:false, ex:"Faux : il ne peut pas promettre de guérir. C'est une obligation de moyens."}]},
+    {id:"f-16", type:"choice", from:"Épisode 6", notion:"Les 3 conseils", see:"e6-07",
+     sit:"Les chefs d'État et de gouvernement des 27 se réunissent pour fixer les grandes orientations de l'UE.",
+     q:"Dans quelle institution sont-ils ?",
+     opts:[
+      {t:"Le Conseil de l'Union européenne", best:false, out:"Non : le Conseil de l'UE réunit les ministres, qui votent les textes."},
+      {t:"Le Conseil européen", best:true, out:"Oui ! Les chefs sont européens : le Conseil européen donne les impulsions."},
+      {t:"Le Conseil de l'Europe", best:false, out:"Piège : le Conseil de l'Europe (46 États, CEDH) n'est pas l'UE."}],
+     lesson:"Les chefs sont **européens**, les ministres sont **de l'Union**, et le Conseil **de l'Europe** n'est pas de la maison."},
+    {id:"f-17", type:"qcm", from:"Épisode 6", notion:"La majorité qualifiée", see:"e6-06",
+     q:"La majorité qualifiée au Conseil de l'UE, c'est…",
+     opts:["14 États", "55 % des membres (au moins 15) représentant au moins 65 % de la population", "L'unanimité", "La moitié des députés"], a:1,
+     ex:"La double clé : **55 % des membres (au moins 15 sur 27)** et **65 % de la population**."},
+    {id:"f-18", type:"judge", from:"Épisode 7", notion:"La CJUE et le contentieux préjudiciel", see:"e7-06",
+     case:"Le juge qui doute",
+     facts:["Un tribunal français doit appliquer un règlement européen.", "Il ne sait pas comment interpréter un article.", "Il veut un avis avant de juger."],
+     q:"Qui peut-il saisir ?",
+     verdicts:[{t:"La CJUE, à Luxembourg (contentieux préjudiciel).", ok:true}, {t:"La Cour européenne des droits de l'homme.", ok:false}, {t:"Le Conseil européen.", ok:false}],
+     sol:"Le **contentieux préjudiciel** : la CJUE est saisie par les juridictions nationales pour donner un avis sur l'interprétation du droit de l'Union."},
+    {id:"f-19", type:"vf", from:"Épisode 7", notion:"Le monopole de l'initiative de la Commission", see:"e7-02",
+     items:[{t:"Seule la Commission européenne peut proposer des textes au vote.", a:true, ex:"Vrai : c'est son monopole de l'initiative législative."}]},
+    {id:"f-20", type:"error", from:"Épisode 6", notion:"Le Parlement européen", see:"e6-08",
+     intro:"Une de ces phrases sur le Parlement européen est fausse. Laquelle ?",
+     segs:[
+      {t:"Ses membres sont élus pour 5 ans au suffrage universel direct."},
+      {t:"Il siège à Strasbourg."},
+      {t:"Il ne peut jamais renverser la Commission.", bad:true, fix:"Faux : la Commission est responsable devant le Parlement, qui peut voter une motion de censure pour la renverser."},
+      {t:"Il compte 720 députés depuis 2024."}],
+     ex:"Le Parlement contrôle la Commission : à sa formation, puis par la motion de censure."}
+   ]},
+  {id:"fin-02", type:"narr", kind:"cliff", title:"Le verdict", bg:"tribunal",
+   vis:[
+    {c:"char", who:"juge", x:42, mood:"happy"},
+    {c:"char", who:"lea", x:6, mood:"happy"},
+    {c:"char", who:"karim", x:20, mood:"happy"},
+    {c:"char", who:"plume", x:80, mood:"happy", small:true},
+    {c:"stamp", x:60, y:14, at:1, t:"Verdict", s:"prêt·e pour l'examen"},
+    {c:"title", x:4, y:4, w:92, at:3, k:"Fin de la série", t:"Merci d'avoir joué !"}
+   ],
+   lines:[
+    "@juge La cour a délibéré. Léa, Karim… et toi, qui as répondu à leur place.",
+    "@juge Vous connaissez la règle du jeu, la pyramide, le patrimoine, les contrats, la responsabilité, et les institutions européennes. Verdict : prêts pour l'examen !",
+    "Ton classeur contient toutes les cartes à retenir. Relis-les avant le partiel, et relance le Grand Procès autant de fois que tu veux.",
+    "Merci d'avoir suivi Droit en Série. Et n'oublie pas : en droit, comme au Croc'Truck, tout est une question de bonne recette."
+   ]}
+  ]
+}
 ];
 /*DATA-END*/
 </script>
@@ -723,9 +2667,9 @@ const TYPES = {
   error:{n:"Trouve l'erreur", i:"🔍"}, choice:{n:"À toi de choisir", i:"🎬"}, boss:{n:"Mini-boss", i:"👾"},
   narr:{n:"Scène", i:"🎬"}, card:{n:"Carte à retenir", i:"🃏"}
 };
-const NAMES = {plume:"Plume", lea:"Léa", karim:"Karim", agent:"L'agent", client:"Le client", juge:"La juge"};
-const SPK_COLORS = {plume:"#9b8cff", lea:"#ffd23f", karim:"#4fd1a5", agent:"#7fb0ff", client:"#ff9a6b", juge:"#e9e9e9"};
-const PITCH = {plume:1, lea:1.22, karim:0.85, agent:0.75, client:0.95, juge:1.05};
+const NAMES = {plume:"Plume", lea:"Léa", karim:"Karim", agent:"L'agent", client:"Le client", juge:"La juge", noe:"Noé", vendeur:"Le vendeur", ines:"Inès", boulanger:"Le boulanger"};
+const SPK_COLORS = {plume:"#9b8cff", lea:"#ffd23f", karim:"#4fd1a5", agent:"#7fb0ff", client:"#ff9a6b", juge:"#e9e9e9", noe:"#ff8fd0", vendeur:"#c9a26b", ines:"#6fb6ff", boulanger:"#ffd9a0"};
+const PITCH = {plume:1, lea:1.22, karim:0.85, agent:0.75, client:0.95, juge:1.05, noe:1.1, vendeur:0.8, ines:1.12, boulanger:0.9};
 const LEVELS = ["Stagiaire","Clerc","Juriste junior","Avocat·e","Magistrat·e","Conseiller·e d'État","Grand·e juriste"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -736,9 +2680,10 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- normalisation des données ---------- */
 const QX = {};   // index de toutes les questions (pour la répétition espacée)
+const SCENE = {}; // id de scène → {ep, i}
 EPISODES.forEach((ep, ei) => {
   ep.scenes.forEach((s, si) => {
-    s.ep = ei; s.idx = si;
+    s.ep = ei; s.idx = si; SCENE[s.id] = {ep:ei, i:si};
     if (s.type === "card" && !s.lines) s.lines = ["Carte à retenir : " + plain(s.card.t) + "."];
     if (s.lines) s.lines = s.lines.map(l => { const m = /^@(\w+)\s+/.exec(l); return m ? {who:m[1], t:l.slice(m[0].length)} : {who:"plume", t:l}; });
     if (IA_TYPES.has(s.type) && s.type !== "boss") {
@@ -755,6 +2700,7 @@ EPISODES.forEach((ep, ei) => {
 const lineDur = t => Math.max(1.8, plain(t).length / CPS + 0.4);   // secondes à 1×
 function sceneDur(s) {
   if (s.lines && (s.type === "narr" || s.type === "card")) return s.lines.reduce((a, l) => a + lineDur(l.t) + 0.3, 0) + (s.type === "card" ? 1.8 : 0.5);
+  if (s.type === "boss") return s.qs.length * 20;
   const est = {boss:100, dnd:60, match:45, judge:40, vf:40, choice:30, error:30, order:40, qcm:25};   // temps de jeu moyen estimé
   return est[s.type] || 30;
 }
@@ -776,7 +2722,11 @@ const PEOPLE = {
   karim:{skin:"#c68b5e", hair:"#1d1715", style:"cap", cap:"#16a39a", beard:1, top:"#3f8f5b", legs:"#3a3a52", shoe:"#f2f2f2"},
   agent:{skin:"#e9b996", hair:"#4a4a4a", style:"kepi", top:"#26478c", legs:"#1c2c55", shoe:"#111", badge:1},
   client:{skin:"#f0c9a0", hair:"#a06a3a", style:"short", top:"#e8eefc", tie:"#c2185b", legs:"#3b3f58", shoe:"#222"},
-  juge:{skin:"#d9a27c", hair:"#3a2a20", style:"bob", top:"#1b1b1b", legs:"#1b1b1b", shoe:"#111", jabot:1}
+  juge:{skin:"#d9a27c", hair:"#3a2a20", style:"bob", top:"#1b1b1b", legs:"#1b1b1b", shoe:"#111", jabot:1},
+  noe:{skin:"#f3c9a8", hair:"#6b3e22", style:"short", top:"#ff6fb5", legs:"#4a6fa5", shoe:"#f2f2f2", hood:1},
+  vendeur:{skin:"#e2a982", hair:"#7a7a7a", style:"short", top:"#8a6a3f", legs:"#3b3326", shoe:"#222", must:1},
+  ines:{skin:"#8d5a3b", hair:"#1a1210", style:"bob", top:"#1f4fa8", legs:"#24304d", shoe:"#111", eu:1},
+  boulanger:{skin:"#f0c9a0", hair:"#c98b4a", style:"short", top:"#f6f6f6", legs:"#5a5a6e", shoe:"#222", toque:1, must:1}
 };
 function personSVG(who, mood) {
   const p = PEOPLE[who] || PEOPLE.client; mood = mood || "happy";
@@ -802,6 +2752,10 @@ function personSVG(who, mood) {
   const apron = p.apron ? `<path d="M37 100 L63 100 L66 146 L34 146 Z" fill="${p.apron}"/><path d="M37 100 L44 86 M63 100 L56 86" stroke="${p.apron}" stroke-width="3"/><circle cx="50" cy="118" r="7" fill="#fff" opacity=".9"/><text x="50" y="122" font-size="10" text-anchor="middle" font-weight="900" fill="${p.apron}">C</text>` : "";
   const badge = p.badge ? `<path d="M60 100 l2.5 5 5.5 .8 -4 3.9 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -3.9 5.5 -.8z" fill="#e0b13c"/>` : "";
   const tie = p.tie ? `<path d="M48 88 L52 88 L54 112 L50 118 L46 112 Z" fill="${p.tie}"/>` : "";
+  const must = p.must ? `<path d="M40 63 Q50 57 60 63 Q55 66 50 63 Q45 66 40 63Z" fill="${p.hair}"/>` : "";
+  const hood = p.hood ? `<path d="M30 92 Q50 104 70 92 L70 98 Q50 110 30 98 Z" fill="#d94f97"/>` : "";
+  const toque = p.toque ? `<path d="M30 34 Q24 16 38 14 Q42 4 52 8 Q62 2 66 14 Q78 16 70 34 Z" fill="#fff" stroke="#ddd" stroke-width="1.5"/><rect x="31" y="30" width="38" height="8" fill="#fff" stroke="#ddd" stroke-width="1.5"/>` : "";
+  const eu = p.eu ? `<circle cx="61" cy="102" r="5" fill="#003399"/><circle cx="61" cy="102" r="3" fill="none" stroke="#ffcc00" stroke-width="1.2" stroke-dasharray="1 1.3"/>` : "";
   const jabot = p.jabot ? `<path d="M44 86 L56 86 L53 104 L50 100 L47 104 Z" fill="#fff"/>` : "";
   return `<svg viewBox="0 0 100 200" aria-hidden="true">
   ${hairBack}
@@ -810,11 +2764,11 @@ function personSVG(who, mood) {
   <rect x="18" y="92" width="11" height="46" rx="5.5" fill="${p.top}" transform="rotate(8 23 92)"/><rect x="71" y="92" width="11" height="46" rx="5.5" fill="${p.top}" transform="rotate(-8 77 92)"/>
   <circle cx="20" cy="139" r="5.5" fill="${p.skin}"/><circle cx="80" cy="139" r="5.5" fill="${p.skin}"/>
   <path d="M29 94 Q50 80 71 94 L72 146 L28 146 Z" fill="${p.top}"/>
-  ${apron}${badge}${tie}${jabot}
+  ${apron}${badge}${tie}${jabot}${hood}${eu}
   <rect x="45" y="72" width="10" height="12" fill="${p.skin}"/>
   <circle cx="27" cy="54" r="5" fill="${p.skin}"/><circle cx="73" cy="54" r="5" fill="${p.skin}"/>
   <circle cx="50" cy="52" r="23" fill="${p.skin}"/>
-  ${beard}${hairFront}
+  ${beard}${hairFront}${must}${toque}
   <g class="eyes"><circle cx="42" cy="53" r="3" fill="#1d1b33"/><circle cx="58" cy="53" r="3" fill="#1d1b33"/><circle cx="43" cy="52" r="1" fill="#fff"/><circle cx="59" cy="52" r="1" fill="#fff"/></g>
   ${brows[mood] || ""}
   <circle cx="36" cy="61" r="3.6" fill="#ff7b7b" opacity=".3"/><circle cx="64" cy="61" r="3.6" fill="#ff7b7b" opacity=".3"/>
@@ -870,6 +2824,29 @@ function bgSVG(kind) {
     hs.forEach((h, k) => { b += `<rect x="${k * 230}" y="${700 - h}" width="210" height="${h}" fill="#161b44"/>`; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) if ((k + r + c) % 3) b += `<rect x="${k * 230 + 30 + c * 60}" y="${720 - h + r * 70}" width="28" height="36" fill="#ffd86b" opacity=".7"/>`; });
     return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f2e"/><stop offset="1" stop-color="#2a2f6b"/></linearGradient></defs><rect width="1600" height="900" fill="url(#gn)"/>${st}<circle cx="1360" cy="140" r="60" fill="#fff6d0"/><circle cx="1385" cy="125" r="56" fill="#141a45"/>${b}<rect y="700" width="1600" height="200" fill="#2a2640"/><path d="M0 760 H1600" stroke="#3b3658" stroke-width="6"/></svg>`;
   }
+  if (kind === "tribunal") {
+    let cols = ""; for (let k = 0; k < 6; k++) cols += `<rect x="${120 + k * 260}" y="120" width="60" height="560" fill="#d8c9a8"/><rect x="${108 + k * 260}" y="110" width="84" height="22" fill="#c7b58f"/><rect x="${108 + k * 260}" y="672" width="84" height="22" fill="#c7b58f"/>`;
+    return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><rect width="1600" height="900" fill="#5a3b2a"/><rect width="1600" height="700" fill="#efe3c8"/>${cols}
+    <path d="M0 0 H1600 V100 H0Z" fill="#c7b58f"/><path d="M560 40 L800 -40 L1040 40 Z" fill="#b39d72"/>
+    <circle cx="800" cy="300" r="78" fill="#fff8e6" stroke="#b39d72" stroke-width="10"/><path d="M800 250 V350 M760 270 H840 M752 270 l-22 46 h44 z M848 270 l-22 46 h44 z" stroke="#7a5233" stroke-width="7" fill="none"/>
+    <rect x="0" y="690" width="1600" height="30" fill="#7a5233"/><rect x="0" y="720" width="1600" height="180" fill="#6b4630"/><path d="M0 780 H1600 M0 840 H1600" stroke="#5a3b2a" stroke-width="6"/></svg>`;
+  }
+  if (kind === "europe") {
+    let stars = ""; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; stars += `<circle cx="${1290 + Math.cos(a) * 46}" cy="${200 + Math.sin(a) * 46}" r="7" fill="#ffcc00"/>`; }
+    let win = ""; for (let r = 0; r < 7; r++) for (let c = 0; c < 14; c++) win += `<rect x="${250 + c * 56}" y="${250 + r * 56}" width="38" height="34" fill="#9ec9ec" opacity=".85"/>`;
+    return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc6ff"/><stop offset="1" stop-color="#e6f3ff"/></linearGradient></defs><rect width="1600" height="900" fill="url(#ge)"/>
+    <g fill="#fff" opacity=".85"><ellipse cx="260" cy="110" rx="90" ry="26"/><ellipse cx="700" cy="70" rx="70" ry="22"/></g>
+    <rect x="220" y="210" width="840" height="480" fill="#c9d3df"/><rect x="220" y="200" width="840" height="20" fill="#a9b6c6"/>${win}
+    <rect x="1270" y="130" width="8" height="560" fill="#666"/><rect x="1278" y="140" width="0" height="0"/><rect x="1220" y="140" width="0" height="0"/>
+    <rect x="1180" y="140" width="220" height="130" fill="#003399" transform="translate(-0 0)"/>${stars}
+    <rect y="690" width="1600" height="210" fill="#bdbdbd"/><rect y="690" width="1600" height="12" fill="#9a9a9a"/><path d="M0 790 H1600" stroke="#a7a7a7" stroke-width="5"/></svg>`;
+  }
+  if (kind === "hemicycle") {
+    let seats = ""; for (let r = 0; r < 6; r++) { const R = 260 + r * 70, n = 14 + r * 4; for (let k = 0; k <= n; k++) { const a = Math.PI + k / n * Math.PI; seats += `<circle cx="${800 + Math.cos(a) * R * 1.6}" cy="${840 + Math.sin(a) * R * 0.75}" r="13" fill="${["#3d5fb8","#c94d4d","#4caf7a","#e0a83a","#7d5bc4","#5aa9c9"][(k + r) % 6]}"/>`; } }
+    return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><rect width="1600" height="900" fill="#1f2a5a"/><path d="M0 0 H1600 V300 Q800 120 0 300Z" fill="#2b3a7a"/>${seats}
+    <rect x="690" y="560" width="220" height="120" rx="12" fill="#e8e1d0"/><rect x="760" y="520" width="80" height="44" fill="#003399"/><circle cx="800" cy="542" r="14" fill="none" stroke="#ffcc00" stroke-width="3" stroke-dasharray="3 4"/>
+    <rect y="760" width="1600" height="140" fill="#2a2246"/></svg>`;
+  }
   // place du marché
   let b = ""; const cols = ["#f2b5a0","#f7d9a8","#bfd8c2","#c9c3f0","#f3c6d8","#a8d4f0","#f2c48f"]; const hs = [360, 290, 420, 330, 390, 300, 370];
   hs.forEach((h, k) => { b += `<rect x="${k * 230}" y="${690 - h}" width="215" height="${h}" fill="${cols[k]}"/><rect x="${k * 230}" y="${690 - h}" width="215" height="16" fill="rgba(0,0,0,.1)"/>`; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) b += `<rect x="${k * 230 + 28 + c * 62}" y="${720 - h + r * 72}" width="30" height="40" rx="4" fill="#7fb3d9" opacity=".75"/>`; });
@@ -915,6 +2892,12 @@ function mkEl(o) {
     case "mnemo": place(d, o); d.innerHTML = md(o.t); break;
     case "icon": place(d, o); d.style.fontSize = (o.size || 8) + "cqw"; if (o.anim) d.classList.add(o.anim); d.textContent = o.e; break;
     case "quote": place(d, o); d.innerHTML = md(o.t); break;
+    case "pyr": place(d, o); { const n = o.items.length;
+      d.innerHTML = o.items.map((it, k) => `<div class="lv${it.hl ? " hl" : ""}" data-at="${it.at || 0}" style="width:${n > 1 ? 38 + k * 62 / (n - 1) : 100}%">${md(it.t)}${it.s ? `<small>${md(it.s)}</small>` : ""}</div>`).join(""); } break;
+    case "tl": place(d, o); d.style.gridTemplateColumns = `repeat(${o.items.length},1fr)`;
+      d.innerHTML = o.items.map(it => `<div class="st" data-at="${it.at || 0}"><b>${esc(it.y)}</b><span><i>${md(it.t)}</i>${it.s ? "<br>" + md(it.s) : ""}</span></div>`).join(""); break;
+    case "tbl": { const t = document.createElement("table"); t.className = "el tbl" + (o.cls ? " " + o.cls : ""); atAttr(t, o.at, o.until); place(t, o);
+      t.innerHTML = `<thead><tr>${o.head.map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${o.rows.map(r => `<tr data-at="${r.at || 0}">${r.c.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody>`; return t; }
   }
   return d;
 }
@@ -1264,7 +3247,8 @@ function introSay(s) {
   if (s.type === "judge") return "Tu es le juge. " + s.facts.join(" ") + " " + s.q;
   if (s.type === "choice") return s.sit + " " + (s.q || "");
   if (s.type === "vf") return "Vrai ou faux ? À toi de jouer !";
-  if (s.type === "boss") return "Mini-boss ! Cinq questions pour vaincre " + (EPISODES[s.ep].boss || "le boss") + ".";
+  if (s.type === "boss" && s.final) return "Le Grand Procès commence ! " + s.qs.length + " questions sur les deux saisons. Choisis ton mode, et que la justice soit avec toi.";
+  if (s.type === "boss") return "Mini-boss ! " + s.qs.length + " questions pour vaincre " + (EPISODES[s.ep].boss || "le boss") + ".";
   return s.q || s.intro || s.title;
 }
 function closeIA() { if (!E.ia) return; E.ia = false; E.iaTok++; panel.hidden = true; panel.innerHTML = ""; $("#playerView").classList.remove("ia"); stopSpeech(); }
@@ -1273,7 +3257,7 @@ function feedback(host, ok, html, next, qid, opt) {
   const gain = qid ? award(qid, ok, opt.review) : 0;
   const fb = document.createElement("div"); fb.className = "fb " + (ok ? "ok" : "ko");
   const head = ok ? (opt.okHead || "✅ Bien vu !") + (gain ? ` +${gain} XP` : "") + (S.streak >= 3 ? ` · 🔥 ${S.streak}` : "") : (opt.koHead || "🤔 Pas tout à fait…");
-  const again = !ok && !opt.review ? `<p class="again">↻ Pas de panique : cette question reviendra plus tard${opt.inBoss ? " (au Grand Procès)" : " (au mini-boss)"}.</p>` : "";
+  const again = !ok && !opt.review ? `<p class="again">${opt.final ? "📌 Pas de panique : à la fin, tu pourras revoir la scène qui explique cette notion." : `↻ Pas de panique : cette question reviendra plus tard${opt.inBoss ? " (au Grand Procès)" : " (au mini-boss)"}.`}</p>` : "";
   fb.innerHTML = `<h4>${head}</h4><div>${html}</div>${again}<div class="act"><button class="btn main nx">${opt.label || "Continuer ▶"}</button></div>`;
   host.appendChild(fb);
   sfx(ok ? "ok" : "ko"); if (ok && gain) confetti();
@@ -1461,6 +3445,7 @@ IA.order = (q, host, done, o) => {
 };
 
 IA.boss = (s, host, done) => {
+  if (s.final) return grandProces(s, host, done);
   const ep = EPISODES[s.ep];
   const review = S.missed.filter(id => QX[id] && QX[id].ep === s.ep && !QX[id].boss);
   let k = 0, score = 0;
@@ -1477,7 +3462,7 @@ IA.boss = (s, host, done) => {
   const finish = () => {
     S.done[s.id] = true;
     const fresh = giveBadge(ep.badge.id, ep.badge.e, ep.badge.name);
-    bq.innerHTML = `<div class="summary"><div class="big">${score >= 4 ? "🏆" : score >= 3 ? "💪" : "🌱"}</div><h3>${score}/${s.qs.length} contre ${esc(ep.boss)} !</h3><p>${score >= 4 ? "Le Flou Juridique s'évapore. Bravo !" : "Le boss est sonné. Chaque erreur est une révision gratuite : elle reviendra au Grand Procès."}</p><div class="badge"><span class="e">${ep.badge.e}</span><b>${esc(ep.badge.name)}</b><small>${fresh ? "Nouveau badge !" : "Déjà obtenu"}</small></div><div class="act" style="justify-content:center"></div></div>`;
+    bq.innerHTML = `<div class="summary"><div class="big">${score >= 0.8 * s.qs.length ? "🏆" : score >= 0.6 * s.qs.length ? "💪" : "🌱"}</div><h3>${score}/${s.qs.length} contre ${esc(ep.boss)} !</h3><p>${score >= 0.8 * s.qs.length ? esc(ep.boss) + " est vaincu. Bravo !" : "Le boss est sonné. Chaque erreur est une révision gratuite : elle reviendra au Grand Procès."}</p><div class="badge"><span class="e">${ep.badge.e}</span><b>${esc(ep.badge.name)}</b><small>${fresh ? "Nouveau badge !" : "Déjà obtenu"}</small></div><div class="act" style="justify-content:center"></div></div>`;
     const act = bq.querySelector(".act");
     const live = review.filter(id => S.missed.includes(id));
     if (live.length) { const b = btn("btn main", `⚔️ Revanche : ${live.length} question${live.length > 1 ? "s" : ""} ratée${live.length > 1 ? "s" : ""}`); b.onclick = () => runReview(live); act.appendChild(b); const sk = btn("btn", "Passer"); sk.onclick = () => done(); act.appendChild(sk); }
@@ -1499,6 +3484,60 @@ IA.boss = (s, host, done) => {
   step();
 };
 
+/* ---------- le Grand Procès (épisode final) ---------- */
+function sceneBefore(ep, i) { const sc = EPISODES[ep].scenes; for (let k = i; k >= 0; k--) if (sc[k].type === "narr") return k; return i; }
+function grandProces(s, host, done) {
+  const ep = EPISODES[s.ep];
+  let k = 0, score = 0, chrono = false, t0 = 0, tick = null; const wrong = [];
+  const fmtT = ms => { const x = Math.round(ms / 1000); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+  host.innerHTML = `<div class="bossbar"><span class="mon" aria-hidden="true">⚖️</span><div style="flex:1"><b>${esc(ep.boss)}</b><div class="hp"><i></i></div></div><span class="clock" hidden>⏱️ <b>0:00</b></span></div><div class="bq"></div>`;
+  const hp = host.querySelector(".hp i"), bq = host.querySelector(".bq"), clock = host.querySelector(".clock");
+  const tok = E.iaTok;
+  const run = () => { if (tok !== E.iaTok) return clearInterval(tick); clock.querySelector("b").textContent = fmtT(performance.now() - t0); };
+  bq.innerHTML = `<div class="summary"><div class="big">🏛️</div><h3>${s.qs.length} questions · les 7 épisodes</h3><p>Une erreur ne te coûte rien : à la fin, tu verras les notions à revoir, avec un bouton pour revoir la scène.</p><p>Mode chrono <b>facultatif</b> : un chronomètre tourne, sans aucune pénalité. Bats ton record !${S.finalBest ? ` (record : ${fmtT(S.finalBest)})` : ""}</p><div class="act" style="justify-content:center"><button class="btn main" id="gpGo">▶ Commencer</button><button class="btn" id="gpChrono">⏱️ Commencer en mode chrono</button></div></div>`;
+  const start = c => { chrono = c; if (c) { clock.hidden = false; t0 = performance.now(); tick = setInterval(run, 500); } step(); };
+  bq.querySelector("#gpGo").onclick = () => start(false);
+  bq.querySelector("#gpChrono").onclick = () => start(true);
+  const step = () => {
+    if (k >= s.qs.length) return finish();
+    const q = s.qs[k]; const T = TYPES[q.type];
+    bq.innerHTML = `<div class="qn">Question ${k + 1}/${s.qs.length} · ${T.i} ${T.n}${q.from ? " · " + esc(q.from) : ""}</div><div class="qh"></div>`;
+    sayFree(introSay(q));
+    IA[q.type](q, bq.querySelector(".qh"), ok => { if (ok) score++; else wrong.push(q); hp.style.width = (100 - (k + 1) / s.qs.length * 100) + "%"; k++; step(); }, {inBoss:true, final:true});
+    panel.scrollTop = 0;
+  };
+  const finish = () => {
+    clearInterval(tick); const time = chrono ? performance.now() - t0 : 0;
+    let rec = false; if (chrono && score >= s.qs.length / 2 && (!S.finalBest || time < S.finalBest)) { S.finalBest = Math.round(time); rec = true; }
+    S.done[s.id] = true; S.finalScore = Math.max(S.finalScore || 0, score); save();
+    const pct = score / s.qs.length;
+    const fresh = giveBadge(ep.badge.id, ep.badge.e, ep.badge.name);
+    if (pct >= 0.9) giveBadge("b-fin-or", "🥇", "Félicitations du jury");
+    const mention = pct >= 0.9 ? "Félicitations du jury" : pct >= 0.75 ? "Mention très bien" : pct >= 0.6 ? "Mention bien" : pct >= 0.5 ? "Admis·e" : "Encore un petit effort";
+    const missedHtml = wrong.length ? `<h3 style="margin-top:18px">📌 Les notions à revoir</h3><ul class="miss">${wrong.map((q, j) => `<li><span>${md(q.notion || q.from || "")}</span><button class="btn" data-j="${j}">🎬 Revoir cette scène</button></li>`).join("")}</ul>` : `<p>Aucune erreur. Respect, Maître.</p>`;
+    const season = S.missed.filter(id => QX[id] && QX[id].ep !== s.ep);
+    bq.innerHTML = `<div class="summary"><div class="big">${pct >= 0.75 ? "🏆" : pct >= 0.5 ? "⚖️" : "🌱"}</div><h3>${score}/${s.qs.length} · ${mention}</h3>${chrono ? `<p>⏱️ Temps : <b>${fmtT(time)}</b>${rec ? " · 🎉 nouveau record !" : S.finalBest ? ` · record : ${fmtT(S.finalBest)}` : ""}</p>` : ""}
+      <div class="badge"><span class="e">${ep.badge.e}</span><b>${esc(ep.badge.name)}</b><small>${fresh ? "Nouveau badge !" : "Déjà obtenu"}</small></div>${missedHtml}<div class="act" style="justify-content:center"></div></div>`;
+    bq.querySelectorAll(".miss button").forEach(b => b.onclick = () => { const q = wrong[+b.dataset.j]; const t = SCENE[q.see]; if (t) goto(t.ep, sceneBefore(t.ep, t.i), true); });
+    const act = bq.querySelector(".act");
+    if (season.length) { const b = btn("btn main", `⚔️ Rattrapage : ${Math.min(season.length, 8)} question${season.length > 1 ? "s" : ""} ratée${season.length > 1 ? "s" : ""} pendant la saison`); b.onclick = () => rattrapage(season.slice(0, 8)); act.appendChild(b); }
+    const c = btn(season.length ? "btn" : "btn main", "Continuer ▶"); c.onclick = () => done(); act.appendChild(c);
+    sayFree(`${score} sur ${s.qs.length}. ${mention} !`);
+  };
+  const rattrapage = ids => {
+    let j = 0; host.querySelector(".bossbar").hidden = true;
+    const nx = () => {
+      if (j >= ids.length) { bq.innerHTML = `<div class="summary"><div class="big">⚔️</div><h3>Rattrapage terminé !</h3><p>Ce qui reste raté reviendra si tu rejoues le Grand Procès.</p><div class="act" style="justify-content:center"><button class="btn main">Continuer ▶</button></div></div>`; bq.querySelector("button").onclick = () => done(); return; }
+      const q = QX[ids[j]]; const T = TYPES[q.type];
+      bq.innerHTML = `<div class="qn">⚔️ Rattrapage ${j + 1}/${ids.length} · ${T.i} ${T.n} · Épisode ${EPISODES[q.ep].num}</div><div class="qh"></div>`;
+      sayFree(introSay(q));
+      IA[q.type](q, bq.querySelector(".qh"), () => { j++; nx(); }, {review:true});
+      panel.scrollTop = 0;
+    };
+    nx();
+  };
+}
+
 /* ---------- fin d'épisode ---------- */
 function showEnd() {
   halt(); setPlaying(false);
@@ -1511,7 +3550,7 @@ function showEnd() {
   panel.innerHTML = `<div class="pin summary"><div class="big">🎬</div><h2>Épisode ${ep.num} terminé !</h2><p>${esc(ep.title)} — ${esc(ep.chapter)}</p>
    <div class="stats"><div class="stat"><b>${S.xp}</b>XP au total</div><div class="stat"><b>${right}/${qs.length}</b>bonnes du 1er coup</div><div class="stat"><b>${got}/${cards.length}</b>cartes gagnées</div><div class="stat"><b>${S.best}</b>meilleure série 🔥</div></div>
    <div class="badge${S.badges.includes(ep.badge.id) ? "" : " locked"}"><span class="e">${ep.badge.e}</span><b>${esc(ep.badge.name)}</b></div>
-   <div class="act" style="justify-content:center">${nextEp && !nextEp.soon ? `<button class="btn main" id="eNext">▶ Épisode ${nextEp.num}</button>` : `<button class="btn" disabled>🔒 Épisode ${nextEp ? nextEp.num : ""} : bientôt</button>`}<button class="btn" id="eBook">📒 Ouvrir le classeur</button><button class="btn" id="eAgain">↺ Revoir l'épisode</button><button class="btn" id="eHome">🏠 Menu</button></div></div>`;
+   <div class="act" style="justify-content:center">${nextEp && !nextEp.soon ? `<button class="btn main" id="eNext">▶ ${nextEp.season === 3 ? "Le Grand Procès" : "Épisode " + nextEp.num}</button>` : nextEp ? `<button class="btn" disabled>🔒 Épisode ${nextEp.num} : bientôt</button>` : `<span class="btn" style="cursor:default">🏁 Tu as terminé la série !</span>`}<button class="btn" id="eBook">📒 Ouvrir le classeur</button><button class="btn" id="eAgain">↺ Revoir l'épisode</button><button class="btn" id="eHome">🏠 Menu</button></div></div>`;
   if ($("#eNext")) $("#eNext").onclick = () => goto(E.ep + 1, 0, true);
   $("#eBook").onclick = () => openDrawer("book");
   $("#eAgain").onclick = () => goto(E.ep, 0, true);
