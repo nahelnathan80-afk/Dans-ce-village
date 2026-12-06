@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0f26">
 <title>Droit en Série — ton cours de droit en vidéo interactive</title>
 <style>
@@ -1481,7 +1481,11 @@ function openDrawer(kind) {
     body.querySelectorAll(".sw").forEach(b => b.onclick = () => { const k = b.dataset.k; S.settings[k] = !S.settings[k]; b.setAttribute("aria-checked", S.settings[k]); save(); applySettings(); });
     if ($("#vSel")) $("#vSel").onchange = e => { S.settings.voiceName = e.target.value; save(); loadVoices(); };
     $("#vTest").onclick = () => { if (!S.settings.voice) { S.settings.voice = true; save(); applySettings(); openDrawer("set"); } sayFree("Bonjour ! Moi c'est Plume, ton prof de droit à plumes."); };
-    $("#rst").onclick = () => { if (confirm("Effacer toute ta progression (XP, cartes, badges) ?")) { S = defaults(); save(); updateHUD(); closeDrawer(); showView("home"); } };
+    $("#rst").onclick = e => {   // double confirmation dans la page (pas de confirm(), bloqué dans certains lecteurs)
+      const b = e.currentTarget;
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "⚠️ Sûr ? Toucher encore"; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "♻️ Tout effacer"; } }, 4000); return; }
+      S = defaults(); save(); updateHUD(); closeDrawer(true); showView("home"); toast("♻️ Progression effacée");
+    };
   }
   setTimeout(() => $("#drClose").focus(), 30);
 }
