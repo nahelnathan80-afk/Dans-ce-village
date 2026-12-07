@@ -339,3 +339,23 @@ README.md                  format du scénario + guide iPad
     - `"carte_postale"`.
 - Leçon : un personnage qui tourne le dos à la caméra (orientation 180) avec `regarde: camera` donne des gros plans de dos.
   Dans ce cas, il ne faut pas mettre de `regarde`.
+
+---
+
+## 17. Épisode 13 « Merci Mamie » (07/12/2026)
+
+- ✅ **Final poussé** (`f6ab5c3`) : `output/ep13-merci-mamie/ep13-merci-mamie.mp4`, 1080×1920, 79,1 s, 25,8 Mo, -14,1 LUFS.
+  Toute la checklist est OK.
+- Suite de l'ép. 12 : Samy et Lina reviennent à la cité pour le Nouvel An. Les fenêtres du B dessinent un cœur, avec deux cartons « MERCI » et « MAMIE ! ».
+- **Nouvelle voix : XTTS-v2**, voix « Sofia Hellen ».
+  - L'utilisateur a accepté la licence CPML : usage **non commercial uniquement**.
+  - Elle tourne dans `/opt/xtts-venv`, installé par `scripts/setup_xtts.sh` ; modèle dans `.models/xtts`.
+  - Outil `tools/xtts_say.py`.
+  - Dans le scénario : `"voix_off": {"moteur": "xtts", "voix": "Sofia Hellen", "vitesse_xtts": 1.0}`.
+  - 3 prises par phrase : je garde celle que whisper comprend le mieux, avec les silences de début et de fin coupés.
+  - `voix.texte_tts` permet une orthographe « phonétique » optionnelle.
+  - Mots difficiles pour XTTS : « neuvième », « s'est éteint », « une par une » en fin de phrase. Mieux vaut reformuler.
+- Nouveaux éléments réutilisables :
+  - `effets_ecran: ["feux_artifice"]` et le son `feux` ;
+  - `"palier": {"cartons": true}`, avec les ancres `pile_cartons` et `devant_porte`.
+- Compte à rebours au format `temps` : les valeurs sont en **minutes**, donc 360 s'affiche « 6:00 », soit 6 h 00.
